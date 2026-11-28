@@ -6,6 +6,12 @@ extension JsonMap on Map<String, dynamic> {
   /// Optional number, or null when missing.
   int? intOrNull(String key) => (this[key] as num?)?.toInt();
 
+  /// Required number, read as a double.
+  double doubleOf(String key) => (this[key] as num).toDouble();
+
+  /// Optional number read as a double, or null when missing.
+  double? doubleOrNull(String key) => (this[key] as num?)?.toDouble();
+
   /// Text value, or [fallback] when missing.
   String stringOf(String key, {String fallback = ''}) =>
       this[key] as String? ?? fallback;

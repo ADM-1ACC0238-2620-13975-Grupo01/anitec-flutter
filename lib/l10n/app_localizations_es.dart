@@ -8,7 +8,7 @@ import 'app_localizations.dart';
 /// The translations for Spanish Castilian (`es`).
 class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
-  /// Returns the localized application name.
+
   @override
   String get appName => 'AniTec';
 
@@ -17,10 +17,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commonLoading => 'Cargando…';
-  /// Localized translation getter for the "Show password" action label.
+
   @override
   String get commonShowPassword => 'Mostrar contraseña';
-  /// Localized translation getter for the "Hide password" action label.
+
   @override
   String get commonHidePassword => 'Ocultar contraseña';
 
@@ -43,6 +43,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorConflict => 'Este elemento ya existe.';
+
+  @override
+  String get errorOutOfDate =>
+      'Este elemento cambió en otro lugar. Revisa la nueva versión antes de guardar.';
 
   @override
   String get errorServer =>
@@ -99,10 +103,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get authInvalidCredentials => 'Usuario o contraseña incorrectos.';
 
   @override
-  String get authVeterinarianNotSupported =>
-      'Esta app es solo para ganaderos. Las cuentas de veterinario aún no están disponibles aquí.';
-
-  @override
   String get authUnsupportedRole => 'Este tipo de cuenta no es compatible.';
 
   @override
@@ -134,7 +134,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get termsSectionDataBody =>
-      'Almacenamos solo los datos necesarios para prestar el servicio: tu perfil, tus animales, fincas, registros sanitarios, actividades e información de suscripción. Los veterinarios solo ven a los ganaderos vinculados con ellos. No vendemos datos personales.';
+      'Almacenamos solo los datos necesarios para prestar el servicio: tu perfil, tus animales, fincas, registros sanitarios, actividades e información de suscripción. Los veterinarios solo ven a los ganaderos que aceptaron su solicitud, y el ganadero puede revocar ese acceso cuando quiera. No vendemos datos personales.';
 
   @override
   String get termsSectionEthicsTitle => '4. Uso profesional y ético';

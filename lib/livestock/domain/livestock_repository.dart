@@ -2,9 +2,18 @@
 
 import 'livestock.dart';
 
-/// Reads livestock from the API. Failures surface as `AppException`.
+/// Livestock the signed-in user may see, read from the local cache and kept fresh from the API.
 abstract interface class LivestockRepository {
-  Future<List<Herd>> fetchHerds();
+  /// Cached farms, updated after every refresh or change.
+  Stream<List<Herd>> watchHerds();
 
-  Future<List<Animal>> fetchAnimals();
+  /// Cached corrals.
+  Stream<List<Corral>> watchCorrals();
+
+  /// Cached animals, including the ones created offline (negative ids).
+  Stream<List<Animal>> watchAnimals();
+
+  /// Replaces the cached farms, corrals and animals with the ones the user may see. A veterinarian's
+  /// clients must be refreshed first. Failures surface as `AppException`.
+  Future<void> refresh();
 }

@@ -4,6 +4,10 @@ import 'dart:typed_data';
 import 'package:anitec_flutter/activities/domain/activities_repository.dart';
 import 'package:anitec_flutter/activities/domain/activity.dart';
 import 'package:anitec_flutter/core/session/session_controller.dart';
+import 'package:anitec_flutter/core/sync/data_refresher.dart';
+import 'package:anitec_flutter/devices/domain/devices_repository.dart';
+import 'package:anitec_flutter/financial/domain/financial_repository.dart';
+import 'package:anitec_flutter/veterinary/domain/veterinary_repository.dart';
 import 'package:anitec_flutter/core/session/session_store.dart';
 import 'package:anitec_flutter/core/session/user_session.dart';
 import 'package:anitec_flutter/iam/domain/auth_repository.dart';
@@ -21,6 +25,12 @@ class MockSanitaryRepository extends Mock implements SanitaryRepository {}
 class MockActivitiesRepository extends Mock implements ActivitiesRepository {}
 
 class MockAuthRepository extends Mock implements AuthRepository {}
+
+class MockVeterinaryRepository extends Mock implements VeterinaryRepository {}
+
+class MockFinancialRepository extends Mock implements FinancialRepository {}
+
+class MockDevicesRepository extends Mock implements DevicesRepository {}
 
 class InMemorySessionStore implements SessionStore {
   InMemorySessionStore([this.session]);
@@ -194,19 +204,93 @@ const activities = [
   ),
 ];
 
-/// A fully stubbed set of repositories returning the fixtures above.
-({
-  MockLivestockRepository livestock,
-  MockSanitaryRepository sanitary,
-  MockActivitiesRepository activities,
-})
-stubRepositories() {
+/// The repositories of the app as mocks, returning the fixtures above as the local cache.
+///
+/// The cache holds only what the user may see, so the streams carry the fixtures after the visibility
+/// rules; `refresh` does nothing until a test stubs it.
+class StubRepos {
+  StubRepos._(
+    this.livestock,
+    this.sanitary,
+    this.activities,
+    this.veterinary,
+    this.financial,
+    this.devices,
+  );
+
+  final MockLivestockRepository livestock;
+  final MockSanitaryRepository sanitary;
+  final MockActivitiesRepository activities;
+  final MockVeterinaryRepository veterinary;
+  final MockFinancialRepository financial;
+  final MockDevicesRepository devices;
+
+  /// Refresher over these mocks for the signed-in user.
+  DataRefresher refresher([UserSession? user = rancherSession]) =>
+      DataRefresher(
+        session: () => user,
+        veterinary: veterinary,
+        livestock: livestock,
+        sanitary: sanitary,
+        activities: activities,
+        financial: financial,
+        devices: devices,
+      );
+}
+
+/// A fully stubbed set of repositories whose cache holds Ana's data.
+StubRepos stubRepositories() {
   final livestock = MockLivestockRepository();
   final sanitary = MockSanitaryRepository();
   final activitiesRepo = MockActivitiesRepository();
-  when(livestock.fetchHerds).thenAnswer((_) async => herds);
-  when(livestock.fetchAnimals).thenAnswer((_) async => animals);
-  when(sanitary.fetchEvents).thenAnswer((_) async => events);
-  when(activitiesRepo.fetchActivities).thenAnswer((_) async => activities);
-  return (livestock: livestock, sanitary: sanitary, activities: activitiesRepo);
+  final veterinary = MockVeterinaryRepository();
+  final financial = MockFinancialRepository();
+  final devices = MockDevicesRepository();
+  final myHerds = LivestockScope.visibleHerds(
+    UserRole.rancher,
+    7,
+    const {},
+    herds,
+  );
+  final myAnimals = LivestockScope.visibleAnimals(animals, myHerds);
+  when(livestock.watchHerds).thenAnswer((_) => Stream.value(myHerds));
+  when(livestock.watchCorrals).thenAnswer((_) => Stream.value(const []));
+  when(livestock.watchAnimals).thenAnswer((_) => Stream.value(myAnimals));
+  when(sanitary.watchEvents).thenAnswer(
+    (_) => Stream.value(
+      SanitaryScope.visibleEvents(events, {for (final a in myAnimals) a.id}),
+    ),
+  );
+  when(activitiesRepo.watchActivities).thenAnswer(
+    (_) => Stream.value(
+      ActivityScope.visible(activities, UserRole.rancher, 7, const {}),
+    ),
+  );
+  for (final refresh in [
+    livestock.refresh,
+    sanitary.refresh,
+    activitiesRepo.refresh,
+    veterinary.refresh,
+    financial.refresh,
+    devices.refresh,
+  ]) {
+    when(refresh).thenAnswer((_) async {});
+  }
+  return StubRepos._(
+    livestock,
+    sanitary,
+    activitiesRepo,
+    veterinary,
+    financial,
+    devices,
+  );
+}
+
+/// Makes the cache of [repos] empty, as on the first launch.
+void emptyCache(StubRepos repos) {
+  when(repos.livestock.watchHerds).thenAnswer((_) => Stream.value(const []));
+  when(repos.livestock.watchAnimals).thenAnswer((_) => Stream.value(const []));
+  when(repos.sanitary.watchEvents).thenAnswer((_) => Stream.value(const []));
+  when(repos.activities.watchActivities)
+      .thenAnswer((_) => Stream.value(const []));
 }

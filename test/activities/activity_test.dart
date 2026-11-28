@@ -1,4 +1,5 @@
 import 'package:anitec_flutter/activities/domain/activity.dart';
+import 'package:anitec_flutter/core/session/user_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Activity activity(String date, {String status = ActivityStatuses.pending}) =>
@@ -75,6 +76,14 @@ void main() {
         status: '',
       ),
     ];
-    expect(ActivityScope.visibleToRancher(all, 7).map((a) => a.id), [1]);
+    expect(
+      ActivityScope.visible(
+        all,
+        UserRole.rancher,
+        7,
+        const {},
+      ).map((a) => a.id),
+      [1],
+    );
   });
 }

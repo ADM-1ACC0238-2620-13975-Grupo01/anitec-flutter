@@ -69,9 +69,9 @@ void main() {
     tester,
   ) async {
     final repos = stubRepositories();
-    when(repos.livestock.fetchHerds).thenAnswer(
-      (_) => Future.delayed(const Duration(seconds: 5), () => herds),
-    );
+    emptyCache(repos);
+    when(repos.livestock.refresh)
+        .thenAnswer((_) => Future.delayed(const Duration(seconds: 5)));
     await pumpScreen(tester, const HomeScreen(), repos: repos);
     await tester.pump();
 
@@ -86,10 +86,7 @@ void main() {
 
   testWidgets('empty states when the rancher has no data', (tester) async {
     final repos = stubRepositories();
-    when(repos.livestock.fetchHerds).thenAnswer((_) async => []);
-    when(repos.livestock.fetchAnimals).thenAnswer((_) async => []);
-    when(repos.sanitary.fetchEvents).thenAnswer((_) async => []);
-    when(repos.activities.fetchActivities).thenAnswer((_) async => []);
+    emptyCache(repos);
     await pumpScreen(tester, const HomeScreen(), repos: repos);
     await tester.pumpAndSettle();
 
@@ -104,8 +101,8 @@ void main() {
     tester,
   ) async {
     final repos = stubRepositories();
-    when(repos.livestock.fetchHerds)
-        .thenThrow(const AppException(NetworkError()));
+    emptyCache(repos);
+    when(repos.livestock.refresh).thenThrow(const AppException(NetworkError()));
     await pumpScreen(tester, const HomeScreen(), repos: repos);
     await tester.pumpAndSettle();
 
@@ -117,7 +114,7 @@ void main() {
     );
     expect(find.text('Hello, Ana Pérez'), findsNothing);
 
-    when(repos.livestock.fetchHerds).thenAnswer((_) async => herds);
+    when(repos.livestock.refresh).thenAnswer((_) async {});
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
 
@@ -133,8 +130,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('You are offline'), findsNothing);
 
-    when(repos.sanitary.fetchEvents)
-        .thenThrow(const AppException(NetworkError()));
+    when(repos.sanitary.refresh).thenThrow(const AppException(NetworkError()));
     await pullToRefresh(tester);
     await tester.pumpAndSettle();
 
@@ -144,7 +140,7 @@ void main() {
     );
     expect(metricValue('Animals', '3'), findsOneWidget);
 
-    when(repos.sanitary.fetchEvents).thenAnswer((_) async => events);
+    when(repos.sanitary.refresh).thenAnswer((_) async {});
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
     expect(find.textContaining('You are offline'), findsNothing);
@@ -157,7 +153,7 @@ void main() {
     await pumpScreen(tester, const HomeScreen(), repos: repos, height: 900);
     await tester.pumpAndSettle();
 
-    when(repos.activities.fetchActivities)
+    when(repos.activities.refresh)
         .thenThrow(const AppException(ServerError(500)));
     await pullToRefresh(tester);
     await tester.pumpAndSettle();
@@ -177,7 +173,7 @@ void main() {
     await pullToRefresh(tester);
     await tester.pumpAndSettle();
 
-    verify(repos.livestock.fetchAnimals).called(1);
+    verify(repos.livestock.refresh).called(1);
   });
 
   testWidgets('the farm selector narrows the counters to one farm', (

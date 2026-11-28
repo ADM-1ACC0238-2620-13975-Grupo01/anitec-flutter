@@ -1,13 +1,16 @@
 import 'package:anitec_flutter/activities/activities_providers.dart';
 import 'package:anitec_flutter/app/anitec_app.dart';
 import 'package:anitec_flutter/app/home/home_controller.dart';
+import 'package:anitec_flutter/core/database/app_database.dart';
 import 'package:anitec_flutter/core/designsystem/theme.dart';
+import 'package:anitec_flutter/core/sync/sync_providers.dart';
 import 'package:anitec_flutter/core/i18n/locale_controller.dart';
 import 'package:anitec_flutter/core/session/session_controller.dart';
 import 'package:anitec_flutter/iam/iam_providers.dart';
 import 'package:anitec_flutter/l10n/app_localizations.dart';
 import 'package:anitec_flutter/livestock/livestock_providers.dart';
 import 'package:anitec_flutter/sanitary/sanitary_providers.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,12 +30,7 @@ void useTallScreen(WidgetTester tester, {double height = 2400}) {
 
 Future<List<Override>> baseOverrides({
   Map<String, Object> preferences = const {},
-  required ({
-    MockLivestockRepository livestock,
-    MockSanitaryRepository sanitary,
-    MockActivitiesRepository activities,
-  })
-  repos,
+  required StubRepos repos,
 }) async {
   SharedPreferences.setMockInitialValues(preferences);
   return [
@@ -42,6 +40,13 @@ Future<List<Override>> baseOverrides({
     livestockRepositoryProvider.overrideWithValue(repos.livestock),
     sanitaryRepositoryProvider.overrideWithValue(repos.sanitary),
     activitiesRepositoryProvider.overrideWithValue(repos.activities),
+    dataRefresherProvider.overrideWithValue(repos.refresher()),
+    // Signing out clears the local database; each test gets a private in-memory one.
+    appDatabaseProvider.overrideWith((ref) {
+      final database = AppDatabase(NativeDatabase.memory());
+      ref.onDispose(database.close);
+      return database;
+    }),
     clockProvider.overrideWithValue(() => today),
   ];
 }
@@ -50,12 +55,7 @@ Future<List<Override>> baseOverrides({
 Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
-  required ({
-    MockLivestockRepository livestock,
-    MockSanitaryRepository sanitary,
-    MockActivitiesRepository activities,
-  })
-  repos,
+  required StubRepos repos,
   Locale locale = const Locale('en'),
   double height = 2400,
 }) async {
@@ -88,12 +88,7 @@ Future<void> pumpScreen(
 /// The whole app with the real router and session, but fake network.
 Future<ProviderContainer> pumpApp(
   WidgetTester tester, {
-  required ({
-    MockLivestockRepository livestock,
-    MockSanitaryRepository sanitary,
-    MockActivitiesRepository activities,
-  })
-  repos,
+  required StubRepos repos,
   required MockAuthRepository auth,
   InMemorySessionStore? store,
   Map<String, Object> preferences = const {},

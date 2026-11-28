@@ -4,7 +4,7 @@ import '../../activities/domain/activity.dart';
 import '../../livestock/domain/livestock.dart';
 import '../../sanitary/domain/health_event.dart';
 
-/// What the dashboard loaded, already restricted to the signed-in rancher.
+/// What the dashboard shows, already restricted to what the signed-in user may see.
 class HomeData {
   const HomeData({
     required this.herds,
@@ -22,28 +22,23 @@ class HomeData {
   /// Day of the load; "upcoming" and "overdue" are relative to it.
   final DateTime today;
 
-  /// Applies the client-side visibility rules to what the API returned for everyone.
-  factory HomeData.scoped({
-    required int userId,
+  /// Builds the data from the local cache, which already holds only what the user may see. Archived
+  /// animals are kept on the server but do not count in the herd, like in the Android app.
+  factory HomeData.fromCache({
     required List<Herd> herds,
     required List<Animal> animals,
     required List<HealthEvent> events,
     required List<Activity> activities,
     required DateTime today,
   }) {
-    final visibleHerds = LivestockScope.visibleHerds(userId, herds);
-    // Archived animals are kept on the server but do not count in the herd, like in the Android app.
-    final visibleAnimals = LivestockScope.visibleAnimals(
-      animals,
-      visibleHerds,
-    ).where((animal) => !animal.isArchived).toList();
+    final active = animals.where((animal) => !animal.isArchived).toList();
     return HomeData(
-      herds: visibleHerds,
-      animals: visibleAnimals,
+      herds: herds,
+      animals: active,
       events: SanitaryScope.visibleEvents(events, {
-        for (final animal in visibleAnimals) animal.id,
+        for (final animal in active) animal.id,
       }),
-      activities: ActivityScope.visibleToRancher(activities, userId),
+      activities: activities,
       today: today,
     );
   }
@@ -72,8 +67,10 @@ class HomeSummary {
 
   /// Null for "all farms". A selection that is no longer among the herds falls back to null.
   final int? selectedHerdId;
+
   /// Active animals in the selected farm or in all farms.
   final int animalCount;
+
   /// Animals in observation or in treatment.
   final int attentionCount;
   final int recordCount;

@@ -66,8 +66,7 @@ abstract class AppLocalizations {
     : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
-  /// Retrieves the closest [AppLocalizations] instance instance from the given [BuildContext].
-  /// Throws an assertion error if localizations are not found in the widget tree.
+
   static AppLocalizations of(BuildContext context) {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
@@ -165,6 +164,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This item already exists.'**
   String get errorConflict;
+
+  /// No description provided for @errorOutOfDate.
+  ///
+  /// In en, this message translates to:
+  /// **'This item was changed somewhere else. Review the new version before saving.'**
+  String get errorOutOfDate;
 
   /// No description provided for @errorServer.
   ///
@@ -268,12 +273,6 @@ abstract class AppLocalizations {
   /// **'Invalid username or password.'**
   String get authInvalidCredentials;
 
-  /// No description provided for @authVeterinarianNotSupported.
-  ///
-  /// In en, this message translates to:
-  /// **'This app is for ranchers only. Veterinarian accounts are not supported here yet.'**
-  String get authVeterinarianNotSupported;
-
   /// No description provided for @authUnsupportedRole.
   ///
   /// In en, this message translates to:
@@ -331,7 +330,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSectionDataBody.
   ///
   /// In en, this message translates to:
-  /// **'We store only the data needed to provide the service: your profile, your animals, farms, health records, activities and subscription information. Veterinarians can see only the ranchers who have been linked to them. We do not sell personal data.'**
+  /// **'We store only the data needed to provide the service: your profile, your animals, farms, health records, activities and subscription information. Veterinarians can see only the ranchers who accepted their request, and a rancher can revoke that access at any time. We do not sell personal data.'**
   String get termsSectionDataBody;
 
   /// No description provided for @termsSectionEthicsTitle.

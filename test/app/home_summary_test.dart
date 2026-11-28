@@ -1,21 +1,39 @@
 import 'package:anitec_flutter/activities/domain/activity.dart';
 import 'package:anitec_flutter/app/home/home_summary.dart';
+import 'package:anitec_flutter/core/session/user_session.dart';
+import 'package:anitec_flutter/livestock/domain/livestock.dart';
 import 'package:anitec_flutter/sanitary/domain/health_event.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fakes.dart' as fx;
 
-HomeData scopedFor(int userId) => HomeData.scoped(
-  userId: userId,
-  herds: fx.herds,
-  animals: fx.animals,
-  events: fx.events,
-  activities: fx.activities,
-  today: fx.today,
-);
+/// The dashboard data of a rancher, built the way the cache is: the visibility rules first.
+HomeData scopedFor(int userId) {
+  final herds = LivestockScope.visibleHerds(
+    UserRole.rancher,
+    userId,
+    const {},
+    fx.herds,
+  );
+  final animals = LivestockScope.visibleAnimals(fx.animals, herds);
+  return HomeData.fromCache(
+    herds: herds,
+    animals: animals,
+    events: SanitaryScope.visibleEvents(fx.events, {
+      for (final animal in animals) animal.id,
+    }),
+    activities: ActivityScope.visible(
+      fx.activities,
+      UserRole.rancher,
+      userId,
+      const {},
+    ),
+    today: fx.today,
+  );
+}
 
 void main() {
-  group('HomeData.scoped', () {
+  group('HomeData.fromCache', () {
     test('keeps only what belongs to the rancher', () {
       final data = scopedFor(7);
       expect(data.herds.map((h) => h.id), [1, 2]);

@@ -1,3 +1,4 @@
+import 'package:anitec_flutter/core/session/user_session.dart';
 import 'package:anitec_flutter/livestock/domain/animal_status.dart';
 import 'package:anitec_flutter/livestock/domain/livestock.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,18 +37,33 @@ void main() {
 
   group('LivestockScope', () {
     test('a rancher only sees the herds they own', () {
-      final visible = LivestockScope.visibleHerds(7, fx.herds);
+      final visible = LivestockScope.visibleHerds(
+        UserRole.rancher,
+        7,
+        const {},
+        fx.herds,
+      );
       expect(visible.map((h) => h.id), [1, 2]);
     });
 
     test('animals are restricted to the visible herds', () {
-      final visibleHerds = LivestockScope.visibleHerds(7, fx.herds);
+      final visibleHerds = LivestockScope.visibleHerds(
+        UserRole.rancher,
+        7,
+        const {},
+        fx.herds,
+      );
       final visible = LivestockScope.visibleAnimals(fx.animals, visibleHerds);
       expect(visible.map((a) => a.name), ['Luna', 'Mora', 'Tita']);
     });
 
     test('a rancher without herds sees no animals', () {
-      final visibleHerds = LivestockScope.visibleHerds(1234, fx.herds);
+      final visibleHerds = LivestockScope.visibleHerds(
+        UserRole.rancher,
+        1234,
+        const {},
+        fx.herds,
+      );
       expect(visibleHerds, isEmpty);
       expect(LivestockScope.visibleAnimals(fx.animals, visibleHerds), isEmpty);
     });

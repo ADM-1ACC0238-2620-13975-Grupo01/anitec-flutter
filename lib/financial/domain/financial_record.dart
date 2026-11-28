@@ -1,0 +1,93 @@
+// Feature context: income and expense domain data.
+
+/// An income or an expense of a rancher. Dates are ISO (`yyyy-MM-dd`).
+class FinancialRecord {
+  const FinancialRecord({
+    required this.id,
+    required this.ownerId,
+    required this.type,
+    required this.category,
+    required this.amount,
+    required this.date,
+    this.description = '',
+    this.version = 1,
+  });
+
+  final int id;
+  final int ownerId;
+
+  /// Raw API text; see [FinancialTypes].
+  final String type;
+
+  /// Raw API text; see [FinancialCategories].
+  final String category;
+  final double amount;
+  final String date;
+  final String description;
+
+  /// Version on the server; an edit sends it as `If-Match`.
+  final int version;
+
+  bool get isIncome =>
+      type.toLowerCase() == FinancialTypes.income.toLowerCase();
+
+  bool get isExpense =>
+      type.toLowerCase() == FinancialTypes.expense.toLowerCase();
+}
+
+/// Types of record, in the Spanish text the API stores.
+abstract final class FinancialTypes {
+  static const income = 'Ingreso';
+  static const expense = 'Egreso';
+  static const all = [income, expense];
+}
+
+/// Categories offered by the apps; the API stores them as free text.
+abstract final class FinancialCategories {
+  static const milkSale = 'Venta de leche';
+  static const cattleSale = 'Venta de ganado';
+  static const feed = 'Alimento';
+  static const veterinary = 'Veterinaria';
+  static const transport = 'Transporte';
+  static const other = 'Otros';
+  static const all = [milkSale, cattleSale, feed, veterinary, transport, other];
+}
+
+/// Totals of a list of records.
+class FinancialSummary {
+  const FinancialSummary({required this.income, required this.expenses});
+
+  final double income;
+  final double expenses;
+
+  double get balance => _fromCents(_toCents(income) - _toCents(expenses));
+}
+
+/// Client-side rules for financial records.
+abstract final class FinancialScope {
+  /// The API returns every rancher's records, so the client keeps only the signed-in rancher's.
+  static List<FinancialRecord> visible(
+    List<FinancialRecord> records,
+    int userId,
+  ) => records.where((record) => record.ownerId == userId).toList();
+
+  /// Totals are added in cents so that decimals do not drift.
+  static FinancialSummary summarize(List<FinancialRecord> records) {
+    int total(Iterable<FinancialRecord> selected) =>
+        selected.fold(0, (sum, record) => sum + _toCents(record.amount));
+    return FinancialSummary(
+      income: _fromCents(total(records.where((r) => r.isIncome))),
+      expenses: _fromCents(total(records.where((r) => r.isExpense))),
+    );
+  }
+
+  /// Amounts must be positive and carry at most two decimals.
+  static bool isValidAmount(double amount) =>
+      amount.isFinite &&
+      amount > 0 &&
+      (amount * 100 - (amount * 100).round()).abs() < 1e-6;
+}
+
+int _toCents(double amount) => (amount * 100).round();
+
+double _fromCents(int cents) => cents / 100;

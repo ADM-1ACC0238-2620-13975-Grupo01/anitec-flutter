@@ -2,6 +2,7 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../database/app_database.dart';
 import 'session_store.dart';
 import 'user_session.dart';
 
@@ -65,9 +66,11 @@ class SessionController extends Notifier<SessionState> {
     state = SignedIn(session);
   }
 
-  /// Deletes the stored session and signs the user out.
+  /// Deletes the stored session and the local data, and signs the user out. Nothing of one user may
+  /// remain on the device for the next one.
   Future<void> signOut() async {
     await ref.read(sessionStoreProvider).clear();
+    await ref.read(appDatabaseProvider).clearAll();
     state = const SignedOut();
   }
 
@@ -75,6 +78,7 @@ class SessionController extends Notifier<SessionState> {
   Future<void> onUnauthorized() async {
     if (state is! SignedIn) return;
     await ref.read(sessionStoreProvider).clear();
+    await ref.read(appDatabaseProvider).clearAll();
     state = const SignedOut(expired: true);
   }
 }

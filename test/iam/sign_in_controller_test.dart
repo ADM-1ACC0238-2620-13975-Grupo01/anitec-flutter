@@ -1,5 +1,6 @@
 import 'package:anitec_flutter/core/network/app_error.dart';
 import 'package:anitec_flutter/core/session/session_controller.dart';
+import 'package:anitec_flutter/core/session/user_session.dart';
 import 'package:anitec_flutter/iam/iam_providers.dart';
 import 'package:anitec_flutter/iam/presentation/sign_in_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,17 +67,18 @@ void main() {
     verify(() => auth.signIn('ana', 'secret')).called(1);
   });
 
-  test('a veterinarian gets a message and no session is kept', () async {
+  test('a veterinarian starts a session too', () async {
     when(() => auth.signIn('vet', 'secret'))
         .thenAnswer((_) async => veterinarianSession);
     fill('vet');
 
     await controller().submit();
 
-    expect(state().failure, isA<VeterinarianNotSupported>());
-    expect(state().loading, isFalse);
-    expect(container.read(sessionControllerProvider), isA<SignedOut>());
-    expect(store.session, isNull);
+    expect(state().failure, isNull);
+    final session = container.read(sessionControllerProvider);
+    expect(session, isA<SignedIn>());
+    expect((session as SignedIn).session.role, UserRole.veterinarian);
+    expect(store.session?.token, 'token-vet');
   });
 
   test('wrong credentials (400) are reported as such', () async {

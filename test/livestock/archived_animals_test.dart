@@ -1,4 +1,5 @@
 import 'package:anitec_flutter/app/home/home_summary.dart';
+import 'package:anitec_flutter/core/session/user_session.dart';
 import 'package:anitec_flutter/livestock/domain/animal_status.dart';
 import 'package:anitec_flutter/livestock/domain/livestock.dart';
 import 'package:anitec_flutter/sanitary/domain/health_event.dart';
@@ -37,14 +38,24 @@ void main() {
       ),
     ];
 
-    HomeData scoped() => HomeData.scoped(
-      userId: 7,
-      herds: fx.herds,
-      animals: animals,
-      events: events,
-      activities: fx.activities,
-      today: fx.today,
-    );
+    HomeData scoped() {
+      final herds = LivestockScope.visibleHerds(
+        UserRole.rancher,
+        7,
+        const {},
+        fx.herds,
+      );
+      final visible = LivestockScope.visibleAnimals(animals, herds);
+      return HomeData.fromCache(
+        herds: herds,
+        animals: visible,
+        events: SanitaryScope.visibleEvents(events, {
+          for (final animal in visible) animal.id,
+        }),
+        activities: fx.activities,
+        today: fx.today,
+      );
+    }
 
     test('their animals, records and counters do not appear', () {
       final data = scoped();

@@ -1,10 +1,11 @@
-import 'package:anitec_flutter/activities/activities_providers.dart';
 import 'package:anitec_flutter/app/home/home_controller.dart';
 import 'package:anitec_flutter/core/network/app_error.dart';
 import 'package:anitec_flutter/core/session/session_controller.dart';
+import 'package:anitec_flutter/core/sync/sync_providers.dart';
 import 'package:anitec_flutter/livestock/domain/livestock.dart';
 import 'package:anitec_flutter/livestock/livestock_providers.dart';
 import 'package:anitec_flutter/sanitary/sanitary_providers.dart';
+import 'package:anitec_flutter/activities/activities_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -12,12 +13,7 @@ import 'package:mocktail/mocktail.dart';
 import '../support/fakes.dart';
 
 void main() {
-  late ({
-    MockLivestockRepository livestock,
-    MockSanitaryRepository sanitary,
-    MockActivitiesRepository activities,
-  })
-  repos;
+  late StubRepos repos;
   late ProviderContainer container;
 
   setUp(() {
@@ -30,13 +26,14 @@ void main() {
         livestockRepositoryProvider.overrideWithValue(repos.livestock),
         sanitaryRepositoryProvider.overrideWithValue(repos.sanitary),
         activitiesRepositoryProvider.overrideWithValue(repos.activities),
+        dataRefresherProvider.overrideWithValue(repos.refresher()),
         clockProvider.overrideWithValue(() => today),
       ],
     );
     addTearDown(container.dispose);
   });
 
-  /// Keeps the dashboard alive, which also starts its first load.
+  /// Keeps the dashboard alive, which also starts its first refresh.
   void open() => container.listen(homeControllerProvider, (_, _) {});
 
   HomeState state() => container.read(homeControllerProvider);
@@ -45,10 +42,9 @@ void main() {
 
   Future<void> loaded() => Future<void>.delayed(Duration.zero);
 
-  test('starts loading and then shows the rancher\'s data', () async {
+  test('starts refreshing and then shows the rancher\'s data', () async {
     open();
     expect(state().refreshing, isTrue);
-    expect(state().data, isNull);
 
     await loaded();
 
@@ -60,6 +56,19 @@ void main() {
     expect(summary.upcomingCount, 1);
     expect(state().data!.today, today);
   });
+
+  test(
+    'shows the cached data at once, without waiting for the refresh',
+    () async {
+      when(repos.livestock.refresh)
+          .thenAnswer((_) => Future<void>.delayed(const Duration(seconds: 30)));
+      open();
+      await loaded();
+
+      expect(state().refreshing, isTrue);
+      expect(state().summary!.animalCount, 3);
+    },
+  );
 
   test(
     'selecting a farm narrows the summary and null goes back to all',
@@ -76,9 +85,9 @@ void main() {
     },
   );
 
-  test('a failed first load leaves no data and keeps the error', () async {
-    when(repos.livestock.fetchHerds)
-        .thenThrow(const AppException(NetworkError()));
+  test('a failed first refresh with an empty cache keeps the error', () async {
+    emptyCache(repos);
+    when(repos.livestock.refresh).thenThrow(const AppException(NetworkError()));
     open();
 
     await loaded();
@@ -88,12 +97,23 @@ void main() {
     expect(state().refreshing, isFalse);
   });
 
+  test('an empty cache after a successful refresh shows zeros', () async {
+    emptyCache(repos);
+    open();
+
+    await loaded();
+
+    expect(state().data, isNotNull);
+    expect(state().summary!.animalCount, 0);
+    expect(state().error, isNull);
+  });
+
   test(
     'a failed refresh keeps the data on screen and clears on success',
     () async {
       open();
       await loaded();
-      when(repos.sanitary.fetchEvents)
+      when(repos.sanitary.refresh)
           .thenThrow(const AppException(ServerError(500)));
 
       await controller().refresh();
@@ -101,42 +121,36 @@ void main() {
       expect(state().error, isA<ServerError>());
       expect(state().summary!.animalCount, 3);
 
-      when(repos.sanitary.fetchEvents).thenAnswer((_) async => events);
+      when(repos.sanitary.refresh).thenAnswer((_) async {});
       await controller().refresh();
 
       expect(state().error, isNull);
     },
   );
 
-  test('refresh picks up new data', () async {
+  test('a change in the cache reaches the dashboard', () async {
     open();
     await loaded();
-    when(repos.livestock.fetchAnimals).thenAnswer(
-      (_) async => [
-        ...animals,
+    when(repos.livestock.watchAnimals).thenAnswer(
+      (_) => Stream.value([
+        ...animals.where((a) => a.herdId != 3),
         const Animal(id: 10, name: 'Nueva', status: 'Saludable', herdId: 1),
-      ],
+      ]),
     );
-
-    await controller().refresh();
+    container.invalidate(homeControllerProvider);
+    open();
+    await loaded();
 
     expect(state().summary!.animalCount, 4);
   });
 
-  test(
-    'refresh calls every endpoint once and ignores overlapping calls',
-    () async {
-      open();
-      await loaded();
-      var calls = 0;
-      when(repos.livestock.fetchHerds).thenAnswer((_) async {
-        calls++;
-        return herds;
-      });
+  test('refresh calls every module once and joins overlapping calls', () async {
+    open();
+    await loaded();
+    clearInteractions(repos.livestock);
 
-      await Future.wait([controller().refresh(), controller().refresh()]);
+    await Future.wait([controller().refresh(), controller().refresh()]);
 
-      expect(calls, 1);
-    },
-  );
+    verify(repos.livestock.refresh).called(1);
+  });
 }

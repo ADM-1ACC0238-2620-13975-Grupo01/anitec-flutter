@@ -14,6 +14,7 @@ class HealthEvent {
     this.prescription = '',
     this.followUp = '',
     this.nextDueDate,
+    this.version = 1,
   });
 
   final int id;
@@ -33,6 +34,9 @@ class HealthEvent {
 
   /// Date of the next dose or check-up, if one is needed.
   final String? nextDueDate;
+
+  /// Version on the server; an edit sends it as `If-Match`.
+  final int version;
 
   /// Open events carry a next due date; the dashboard counts them as pending follow-ups.
   bool get hasFollowUp => nextDueDate != null;

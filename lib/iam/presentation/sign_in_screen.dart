@@ -19,9 +19,11 @@ class SignInScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<SignInScreen> createState() => _SignInScreenState();
 }
+
 /// State class for [SignInScreen] managing local UI state such as password visibility.
 class _SignInScreenState extends ConsumerState<SignInScreen> {
   bool _passwordVisible = false;
+
   /// Builds the sign-in screen UI, initializing localization, theme data,
   /// controller states, session expiration checks, and validation error messages.
   @override
@@ -148,11 +150,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       ),
     );
   }
+
   /// Resolves a [SignInFailure] to its corresponding localized error message string.
   String _failureMessage(AppLocalizations l10n, SignInFailure failure) =>
       switch (failure) {
         InvalidCredentials() => l10n.authInvalidCredentials,
-        VeterinarianNotSupported() => l10n.authVeterinarianNotSupported,
         RequestFailed(:final error) => appErrorMessage(l10n, error),
       };
 }

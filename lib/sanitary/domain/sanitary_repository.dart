@@ -2,7 +2,12 @@
 
 import 'health_event.dart';
 
-/// Reads health records from the API. Failures surface as `AppException`.
+/// Health records the signed-in user may see, read from the local cache.
 abstract interface class SanitaryRepository {
-  Future<List<HealthEvent>> fetchEvents();
+  /// Cached health records, updated after every refresh or change.
+  Stream<List<HealthEvent>> watchEvents();
+
+  /// Replaces the cached records with the ones of the animals the user can see. Run it after the
+  /// livestock refresh. Failures surface as `AppException`.
+  Future<void> refresh();
 }

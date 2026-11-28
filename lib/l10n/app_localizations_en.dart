@@ -46,6 +46,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorConflict => 'This item already exists.';
 
   @override
+  String get errorOutOfDate =>
+      'This item was changed somewhere else. Review the new version before saving.';
+
+  @override
   String get errorServer => 'The server had a problem. Please try again later.';
 
   @override
@@ -99,10 +103,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authInvalidCredentials => 'Invalid username or password.';
 
   @override
-  String get authVeterinarianNotSupported =>
-      'This app is for ranchers only. Veterinarian accounts are not supported here yet.';
-
-  @override
   String get authUnsupportedRole => 'This account type is not supported.';
 
   @override
@@ -134,7 +134,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsSectionDataBody =>
-      'We store only the data needed to provide the service: your profile, your animals, farms, health records, activities and subscription information. Veterinarians can see only the ranchers who have been linked to them. We do not sell personal data.';
+      'We store only the data needed to provide the service: your profile, your animals, farms, health records, activities and subscription information. Veterinarians can see only the ranchers who accepted their request, and a rancher can revoke that access at any time. We do not sell personal data.';
 
   @override
   String get termsSectionEthicsTitle => '4. Professional and ethical use';

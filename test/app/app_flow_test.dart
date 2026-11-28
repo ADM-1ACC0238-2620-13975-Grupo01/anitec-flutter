@@ -67,26 +67,6 @@ void main() {
     expect(store.session?.token, 'token-ana');
   });
 
-  testWidgets('a veterinarian is told this app is for ranchers', (
-    tester,
-  ) async {
-    when(() => auth.signIn('vet', 'secret'))
-        .thenAnswer((_) async => veterinarianSession);
-    final store = InMemorySessionStore();
-    await pumpApp(tester, repos: stubRepositories(), auth: auth, store: store);
-
-    await signIn(tester, 'vet');
-
-    expect(
-      find.text(
-        'This app is for ranchers only. Veterinarian accounts are not supported here yet.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Welcome back'), findsOneWidget);
-    expect(store.session, isNull);
-  });
-
   testWidgets('wrong credentials show the invalid credentials message', (
     tester,
   ) async {

@@ -32,6 +32,41 @@ final class ConflictError extends AppError {
   const ConflictError();
 }
 
+/// HTTP 412: the record changed on the server after the user opened it (US-032). Nothing was saved.
+final class OutOfDateError extends AppError {
+  const OutOfDateError({
+    this.currentVersion,
+    this.serverCopy,
+    this.differences = const [],
+  });
+
+  /// Version the server holds now.
+  final int? currentVersion;
+
+  /// Copy of the record the server holds now, as the API sends it.
+  final Map<String, dynamic>? serverCopy;
+
+  /// Labelled fields that differ between the user's edit and [serverCopy].
+  final List<FieldDifference> differences;
+
+  OutOfDateError withDifferences(List<FieldDifference> differences) =>
+      OutOfDateError(
+        currentVersion: currentVersion,
+        serverCopy: serverCopy,
+        differences: differences,
+      );
+}
+
+/// One field that differs between the edit the user made and the copy the server holds now.
+class FieldDifference {
+  const FieldDifference(this.key, this.mine, this.server);
+
+  /// API name of the field, for example `weight`; the screen maps it to a localized label.
+  final String key;
+  final String mine;
+  final String server;
+}
+
 /// HTTP 400: the server rejected the input. The sign-in endpoint also answers wrong credentials this way.
 final class ValidationError extends AppError {
   const ValidationError();
@@ -76,6 +111,16 @@ Future<T> guardApi<T>(Future<T> Function() block) async {
   }
 }
 
+/// Reads the 412 body `{message, currentVersion, current}`; a body of another shape still gives the error.
+AppError _outOfDate(Object? body) {
+  if (body is! Map) return const OutOfDateError();
+  final current = body['current'];
+  return OutOfDateError(
+    currentVersion: (body['currentVersion'] as num?)?.toInt(),
+    serverCopy: current is Map ? current.cast<String, dynamic>() : null,
+  );
+}
+
 /// Maps a Dio failure to an [AppError]: transport problems first, then the HTTP status.
 AppError _fromDio(DioException e) {
   final status = e.response?.statusCode;
@@ -94,6 +139,7 @@ AppError _fromDio(DioException e) {
     403 => const ForbiddenError(),
     404 => const NotFoundError(),
     409 => const ConflictError(),
+    412 => _outOfDate(e.response?.data),
     >= 500 && <= 599 => ServerError(status),
     _ => UnknownError('HTTP $status'),
   };
