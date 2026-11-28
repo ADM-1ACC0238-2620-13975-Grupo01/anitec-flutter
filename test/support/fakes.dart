@@ -59,11 +59,12 @@ class SignedInSessionController extends SessionController {
 
 /// One recorded request.
 class RecordedRequest {
-  RecordedRequest(this.method, this.path, this.headers);
+  RecordedRequest(this.method, this.path, this.headers, [this.body]);
 
   final String method;
   final String path;
   final Map<String, dynamic> headers;
+  final Object? body;
 }
 
 /// Answers requests from a table keyed by `"METHOD path"`; anything else is a 404.
@@ -77,6 +78,9 @@ class FakeAdapter implements HttpClientAdapter {
   /// When set, every request fails as if the device were offline.
   bool offline = false;
 
+  /// Decides the answer of a request before the table is consulted; return null to use the table.
+  (int, Object?)? Function(RequestOptions options)? handler;
+
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
@@ -84,7 +88,12 @@ class FakeAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(
-      RecordedRequest(options.method, options.path, options.headers),
+      RecordedRequest(
+        options.method,
+        options.path,
+        options.headers,
+        options.data,
+      ),
     );
     if (offline) {
       throw DioException.connectionError(
@@ -93,7 +102,9 @@ class FakeAdapter implements HttpClientAdapter {
       );
     }
     final (status, body) =
-        responses['${options.method} ${options.path}'] ?? (404, null);
+        handler?.call(options) ??
+        responses['${options.method} ${options.path}'] ??
+        (404, null);
     return ResponseBody.fromString(
       jsonEncode(body),
       status,
