@@ -1,5 +1,7 @@
 // Feature context: animal health event domain data.
 
+import '../../core/util/iso_date.dart';
+
 /// A health record of one animal. Dates are ISO (`yyyy-MM-dd`).
 class HealthEvent {
   const HealthEvent({
@@ -49,6 +51,66 @@ abstract final class HealthTypes {
   static const treatment = 'Tratamiento';
   static const diagnosis = 'Diagnostico';
   static const checkup = 'Revision';
+  static const all = [incident, vaccine, treatment, diagnosis, checkup];
+}
+
+/// Values of a health event before it is saved (create or edit).
+class HealthEventDraft {
+  const HealthEventDraft({
+    required this.animalId,
+    required this.type,
+    required this.date,
+    required this.description,
+    required this.veterinarian,
+    this.diagnosis = '',
+    this.treatment = '',
+    this.prescription = '',
+    this.followUp = '',
+    this.nextDueDate,
+    this.baseVersion,
+  });
+
+  final int animalId;
+  final String type;
+  final String date;
+  final String description;
+  final String veterinarian;
+  final String diagnosis;
+  final String treatment;
+  final String prescription;
+  final String followUp;
+  final String? nextDueDate;
+
+  /// Version of the record the edit started from; null for a new record.
+  final int? baseVersion;
+
+  /// The JSON body of `health-events`. Every field is always sent; the server rejects a missing one.
+  Map<String, dynamic> toJson() => {
+    'animalId': animalId,
+    'type': type,
+    'date': date,
+    'description': description,
+    'veterinarian': veterinarian,
+    'diagnosis': diagnosis,
+    'treatment': treatment,
+    'prescription': prescription,
+    'followUp': followUp,
+    'nextDueDate': nextDueDate,
+  };
+}
+
+/// Rules of the check that follows a health record (US-019).
+abstract final class FollowUpRules {
+  /// The next check is optional. When it is given it must be a real day after the day of the record, so
+  /// a follow-up is never scheduled for the day of the visit itself or before it (US-019 scenario 2).
+  static bool isValidNextCheck(String recordDate, String nextCheck) {
+    if (nextCheck.trim().isEmpty) return true;
+    final next = parseApiDay(nextCheck);
+    if (next == null) return false;
+    final record = parseApiDay(recordDate);
+    if (record == null) return true;
+    return next.isAfter(record);
+  }
 }
 
 /// Client-side visibility rules for health records.

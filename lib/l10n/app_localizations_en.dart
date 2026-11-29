@@ -1030,4 +1030,239 @@ class AppLocalizationsEn extends AppLocalizations {
   String livestockCorralConfirmDeleteWithAnimals(String name, int count) {
     return 'Delete the corral $name? Its $count animals will be left without a corral.';
   }
+
+  @override
+  String get sanitaryEmpty => 'No health records yet.';
+
+  @override
+  String get sanitaryNoMatches => 'No records match the filters.';
+
+  @override
+  String get sanitaryNew => 'New record';
+
+  @override
+  String get sanitaryFilterAllTypes => 'All';
+
+  @override
+  String get sanitaryFilterAnimal => 'Animal';
+
+  @override
+  String get sanitaryFilterAllAnimals => 'All animals';
+
+  @override
+  String get sanitaryEdit => 'Edit';
+
+  @override
+  String get sanitaryDelete => 'Delete';
+
+  @override
+  String get sanitaryMoreActions => 'More actions';
+
+  @override
+  String get sanitaryDeleteTitle => 'Confirm deletion';
+
+  @override
+  String get sanitaryDeleteConfirm =>
+      'Delete this health record? This cannot be undone.';
+
+  @override
+  String get sanitaryDeleted => 'Record deleted';
+
+  @override
+  String get sanitaryFormNew => 'New health record';
+
+  @override
+  String get sanitaryFormEdit => 'Edit health record';
+
+  @override
+  String get sanitaryFormSubtitle =>
+      'Register an incident, vaccine, treatment or check-up.';
+
+  @override
+  String get sanitaryNoAnimals =>
+      'Register an animal first to add health records.';
+
+  @override
+  String get sanitaryAnimal => 'Animal';
+
+  @override
+  String get sanitarySelect => 'Select';
+
+  @override
+  String get sanitaryDate => 'Date';
+
+  @override
+  String get sanitaryNextDueOptional => 'Next due date (optional)';
+
+  @override
+  String get sanitaryNextDueInvalid =>
+      'The next check must be a day after the date of the record.';
+
+  @override
+  String get sanitaryChooseDate => 'Choose date';
+
+  @override
+  String get sanitaryClearDate => 'Clear date';
+
+  @override
+  String get sanitarySave => 'Save';
+
+  @override
+  String get sanitarySaveError => 'The record could not be saved.';
+
+  @override
+  String get sanitarySaved => 'Record saved';
+
+  @override
+  String get sanitarySavedOffline =>
+      'Saved on this device. It will sync when you are back online.';
+
+  @override
+  String sanitaryFollowUpActivityTitle(String animal) {
+    return 'Follow-up check: $animal';
+  }
+
+  @override
+  String get activitiesEmpty => 'No activities scheduled.';
+
+  @override
+  String get activitiesNoMatches => 'No activities match the filter.';
+
+  @override
+  String get activitiesNew => 'New activity';
+
+  @override
+  String get activitiesFilterAll => 'All';
+
+  @override
+  String get activitiesFilterOpen => 'Open';
+
+  @override
+  String get activitiesFilterAttended => 'Attended';
+
+  @override
+  String get activitiesFilterCancelled => 'Cancelled';
+
+  @override
+  String get activitiesStatusCancelled => 'Cancelled';
+
+  @override
+  String get activitiesAttend => 'Mark as attended';
+
+  @override
+  String get activitiesReschedule => 'Reschedule';
+
+  @override
+  String get activitiesEdit => 'Edit';
+
+  @override
+  String get activitiesDelete => 'Delete';
+
+  @override
+  String get activitiesMoreActions => 'More actions';
+
+  @override
+  String get activitiesCancelAction => 'Cancel activity';
+
+  @override
+  String activitiesCancelConfirm(String title) {
+    return 'Cancel $title? It stays in your list as cancelled and you will get no more reminders for it.';
+  }
+
+  @override
+  String get activitiesKeep => 'Keep it';
+
+  @override
+  String get activitiesDeleteTitle => 'Confirm deletion';
+
+  @override
+  String activitiesDeleteConfirm(String title) {
+    return 'Delete the activity \"$title\"? This cannot be undone.';
+  }
+
+  @override
+  String get activitiesAttendedMessage => 'Activity marked as attended';
+
+  @override
+  String get activitiesRescheduledMessage => 'Activity rescheduled';
+
+  @override
+  String get activitiesCancelledMessage => 'Activity cancelled';
+
+  @override
+  String get activitiesDeletedMessage => 'Activity deleted';
+
+  @override
+  String get activitiesDatePast => 'The date cannot be in the past.';
+
+  @override
+  String get activitiesChooseDate => 'Choose date';
+
+  @override
+  String get activitiesFormNew => 'New activity';
+
+  @override
+  String get activitiesFormEdit => 'Edit activity';
+
+  @override
+  String get activitiesFormSubtitle =>
+      'Schedule a task for the farm or for a client.';
+
+  @override
+  String get activitiesTitleLabel => 'Title';
+
+  @override
+  String get activitiesDateLabel => 'Date';
+
+  @override
+  String get activitiesPriorityLabel => 'Priority';
+
+  @override
+  String get activitiesClientLabel => 'Client';
+
+  @override
+  String get activitiesSelect => 'Select';
+
+  @override
+  String get activitiesNoClients =>
+      'You have no active clients yet. A rancher must accept your request before you can schedule activities for them.';
+
+  @override
+  String get activitiesSave => 'Save';
+
+  @override
+  String get activitiesSaveError => 'The activity could not be saved.';
+
+  @override
+  String get activitiesSaved => 'Activity saved';
+
+  @override
+  String get activitiesSavedOffline =>
+      'Saved on this device. It will sync when you are back online.';
+
+  @override
+  String get remindersTitle => 'Activity reminders';
+
+  @override
+  String get remindersSubtitle =>
+      'A notification at 8:00 on the day of each pending activity.';
+
+  @override
+  String get remindersBlocked =>
+      'Notifications are turned off for AniTec on this device, so reminders will not appear. Your activities are still saved.';
+
+  @override
+  String get remindersEnable => 'Turn on notifications';
+
+  @override
+  String get remindersChannelName => 'Activity reminders';
+
+  @override
+  String get remindersChannelDescription =>
+      'Reminders of the activities due today.';
+
+  @override
+  String remindersText(String type, String priority) {
+    return 'Today · $type · $priority priority';
+  }
 }

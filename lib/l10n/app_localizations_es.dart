@@ -1036,6 +1036,241 @@ class AppLocalizationsEs extends AppLocalizations {
   String livestockCorralConfirmDeleteWithAnimals(String name, int count) {
     return '¿Eliminar el corral $name? Sus $count animales quedarán sin corral.';
   }
+
+  @override
+  String get sanitaryEmpty => 'Aún no hay registros sanitarios.';
+
+  @override
+  String get sanitaryNoMatches => 'Ningún registro coincide con los filtros.';
+
+  @override
+  String get sanitaryNew => 'Nuevo registro';
+
+  @override
+  String get sanitaryFilterAllTypes => 'Todos';
+
+  @override
+  String get sanitaryFilterAnimal => 'Animal';
+
+  @override
+  String get sanitaryFilterAllAnimals => 'Todos los animales';
+
+  @override
+  String get sanitaryEdit => 'Editar';
+
+  @override
+  String get sanitaryDelete => 'Eliminar';
+
+  @override
+  String get sanitaryMoreActions => 'Más acciones';
+
+  @override
+  String get sanitaryDeleteTitle => 'Confirmar eliminación';
+
+  @override
+  String get sanitaryDeleteConfirm =>
+      '¿Eliminar este registro sanitario? Esta acción no se puede deshacer.';
+
+  @override
+  String get sanitaryDeleted => 'Registro eliminado';
+
+  @override
+  String get sanitaryFormNew => 'Nuevo registro sanitario';
+
+  @override
+  String get sanitaryFormEdit => 'Editar registro sanitario';
+
+  @override
+  String get sanitaryFormSubtitle =>
+      'Registra una incidencia, vacuna, tratamiento o revisión.';
+
+  @override
+  String get sanitaryNoAnimals =>
+      'Registra primero un animal para añadir registros sanitarios.';
+
+  @override
+  String get sanitaryAnimal => 'Animal';
+
+  @override
+  String get sanitarySelect => 'Seleccionar';
+
+  @override
+  String get sanitaryDate => 'Fecha';
+
+  @override
+  String get sanitaryNextDueOptional => 'Próxima fecha (opcional)';
+
+  @override
+  String get sanitaryNextDueInvalid =>
+      'El próximo control debe ser un día posterior a la fecha del registro.';
+
+  @override
+  String get sanitaryChooseDate => 'Elegir fecha';
+
+  @override
+  String get sanitaryClearDate => 'Borrar fecha';
+
+  @override
+  String get sanitarySave => 'Guardar';
+
+  @override
+  String get sanitarySaveError => 'No se pudo guardar el registro.';
+
+  @override
+  String get sanitarySaved => 'Registro guardado';
+
+  @override
+  String get sanitarySavedOffline =>
+      'Guardado en este dispositivo. Se sincronizará cuando vuelvas a tener conexión.';
+
+  @override
+  String sanitaryFollowUpActivityTitle(String animal) {
+    return 'Control de seguimiento: $animal';
+  }
+
+  @override
+  String get activitiesEmpty => 'No hay actividades programadas.';
+
+  @override
+  String get activitiesNoMatches => 'Ninguna actividad coincide con el filtro.';
+
+  @override
+  String get activitiesNew => 'Nueva actividad';
+
+  @override
+  String get activitiesFilterAll => 'Todas';
+
+  @override
+  String get activitiesFilterOpen => 'Abiertas';
+
+  @override
+  String get activitiesFilterAttended => 'Atendidas';
+
+  @override
+  String get activitiesFilterCancelled => 'Canceladas';
+
+  @override
+  String get activitiesStatusCancelled => 'Cancelado';
+
+  @override
+  String get activitiesAttend => 'Marcar como atendida';
+
+  @override
+  String get activitiesReschedule => 'Reprogramar';
+
+  @override
+  String get activitiesEdit => 'Editar';
+
+  @override
+  String get activitiesDelete => 'Eliminar';
+
+  @override
+  String get activitiesMoreActions => 'Más acciones';
+
+  @override
+  String get activitiesCancelAction => 'Cancelar actividad';
+
+  @override
+  String activitiesCancelConfirm(String title) {
+    return '¿Cancelar $title? Seguirá en tu lista como cancelada y no recibirás más recordatorios de ella.';
+  }
+
+  @override
+  String get activitiesKeep => 'Conservarla';
+
+  @override
+  String get activitiesDeleteTitle => 'Confirmar eliminación';
+
+  @override
+  String activitiesDeleteConfirm(String title) {
+    return '¿Eliminar la actividad \"$title\"? Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get activitiesAttendedMessage => 'Actividad marcada como atendida';
+
+  @override
+  String get activitiesRescheduledMessage => 'Actividad reprogramada';
+
+  @override
+  String get activitiesCancelledMessage => 'Actividad cancelada';
+
+  @override
+  String get activitiesDeletedMessage => 'Actividad eliminada';
+
+  @override
+  String get activitiesDatePast => 'La fecha no puede estar en el pasado.';
+
+  @override
+  String get activitiesChooseDate => 'Elegir fecha';
+
+  @override
+  String get activitiesFormNew => 'Nueva actividad';
+
+  @override
+  String get activitiesFormEdit => 'Editar actividad';
+
+  @override
+  String get activitiesFormSubtitle =>
+      'Programa una tarea para la finca o para un cliente.';
+
+  @override
+  String get activitiesTitleLabel => 'Título';
+
+  @override
+  String get activitiesDateLabel => 'Fecha';
+
+  @override
+  String get activitiesPriorityLabel => 'Prioridad';
+
+  @override
+  String get activitiesClientLabel => 'Cliente';
+
+  @override
+  String get activitiesSelect => 'Seleccionar';
+
+  @override
+  String get activitiesNoClients =>
+      'Aún no tienes clientes activos. Un ganadero debe aceptar tu solicitud antes de que puedas programarle actividades.';
+
+  @override
+  String get activitiesSave => 'Guardar';
+
+  @override
+  String get activitiesSaveError => 'No se pudo guardar la actividad.';
+
+  @override
+  String get activitiesSaved => 'Actividad guardada';
+
+  @override
+  String get activitiesSavedOffline =>
+      'Guardada en este dispositivo. Se sincronizará cuando vuelvas a tener conexión.';
+
+  @override
+  String get remindersTitle => 'Recordatorios de actividades';
+
+  @override
+  String get remindersSubtitle =>
+      'Una notificación a las 8:00 el día de cada actividad pendiente.';
+
+  @override
+  String get remindersBlocked =>
+      'Las notificaciones están desactivadas para AniTec en este dispositivo, por lo que los recordatorios no aparecerán. Tus actividades siguen guardadas.';
+
+  @override
+  String get remindersEnable => 'Activar notificaciones';
+
+  @override
+  String get remindersChannelName => 'Recordatorios de actividades';
+
+  @override
+  String get remindersChannelDescription =>
+      'Recordatorios de las actividades de hoy.';
+
+  @override
+  String remindersText(String type, String priority) {
+    return 'Hoy · $type · prioridad $priority';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

@@ -4,18 +4,25 @@ import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 
 import '../../core/database/app_database.dart';
+import '../../core/network/api_headers.dart';
 import '../../core/network/app_error.dart';
+import '../../core/network/conflicts.dart';
 import '../../core/network/json_reader.dart';
+import '../../core/outbox/offline_create.dart';
+import '../../core/outbox/outbox.dart';
 import '../domain/health_event.dart';
 import '../domain/sanitary_repository.dart';
 import 'sanitary_mappers.dart';
 
-/// [SanitaryRepository] that reads the local database and refreshes it from `health-events`.
+/// [SanitaryRepository] that reads the local database and talks to `health-events`.
 class SanitaryRepositoryImpl implements SanitaryRepository {
-  const SanitaryRepositoryImpl(this._dio, this._db);
+  /// [queue] parks the creates made offline; the app passes the shared one that also starts a sync.
+  SanitaryRepositoryImpl(this._dio, this._db, {OutboxQueue? queue})
+    : _queue = queue ?? OutboxQueue(_db);
 
   final Dio _dio;
   final AppDatabase _db;
+  final OutboxQueue _queue;
 
   @override
   Stream<List<HealthEvent>> watchEvents() =>
@@ -45,5 +52,58 @@ class SanitaryRepositoryImpl implements SanitaryRepository {
         ], mode: InsertMode.insertOrReplace),
       );
     });
+  }
+
+  Future<void> _store(HealthEvent event) => _db
+      .into(_db.healthEvents)
+      .insert(event.toCompanion(), mode: InsertMode.insertOrReplace);
+
+  @override
+  Future<CreateResult<HealthEvent>> create(HealthEventDraft draft) =>
+      createOrQueue<HealthEvent>(
+        dio: _dio,
+        queue: _queue,
+        kind: OutboxKinds.createHealthEvent,
+        path: 'health-events',
+        body: draft.toJson(),
+        parse: healthEventFromJson,
+        cacheCreated: _store,
+        // The offline copy shows in the list under its negative id until the outbox sends it.
+        cacheLocal: (localId, body) async =>
+            _store(healthEventFromJson({...body, 'id': localId})),
+      );
+
+  @override
+  Future<HealthEvent> update(int id, HealthEventDraft draft) async {
+    final body = draft.toJson();
+    final saved = await explainingConflict<HealthEvent>(
+      () => guardApi(() async {
+        final response = await _dio.put<Map<String, dynamic>>(
+          'health-events/$id',
+          data: body,
+          options: ApiHeaders.ifMatch(draft.baseVersion),
+        );
+        return healthEventFromJson(response.data!);
+      }),
+      mine: body,
+      keepServerCopy: (server) async => _store(healthEventFromJson(server)),
+    );
+    await _store(saved);
+    return saved;
+  }
+
+  @override
+  Future<void> delete(int id, {int? version}) async {
+    await explainingConflict<void>(
+      () => guardApi(
+        () => _dio.delete<Object?>(
+          'health-events/$id',
+          options: ApiHeaders.ifMatch(version),
+        ),
+      ),
+      mine: const {},
+      keepServerCopy: (server) async => _store(healthEventFromJson(server)),
+    );
+    await (_db.delete(_db.healthEvents)..where((t) => t.id.equals(id))).go();
   }
 }

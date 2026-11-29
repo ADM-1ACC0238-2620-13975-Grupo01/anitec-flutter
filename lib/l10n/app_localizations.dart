@@ -1922,6 +1922,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete the corral {name}? Its {count} animals will be left without a corral.'**
   String livestockCorralConfirmDeleteWithAnimals(String name, int count);
+
+  /// No description provided for @sanitaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No health records yet.'**
+  String get sanitaryEmpty;
+
+  /// No description provided for @sanitaryNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No records match the filters.'**
+  String get sanitaryNoMatches;
+
+  /// No description provided for @sanitaryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get sanitaryNew;
+
+  /// No description provided for @sanitaryFilterAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sanitaryFilterAllTypes;
+
+  /// No description provided for @sanitaryFilterAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal'**
+  String get sanitaryFilterAnimal;
+
+  /// No description provided for @sanitaryFilterAllAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'All animals'**
+  String get sanitaryFilterAllAnimals;
+
+  /// No description provided for @sanitaryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sanitaryEdit;
+
+  /// No description provided for @sanitaryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get sanitaryDelete;
+
+  /// No description provided for @sanitaryMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get sanitaryMoreActions;
+
+  /// No description provided for @sanitaryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm deletion'**
+  String get sanitaryDeleteTitle;
+
+  /// No description provided for @sanitaryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this health record? This cannot be undone.'**
+  String get sanitaryDeleteConfirm;
+
+  /// No description provided for @sanitaryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted'**
+  String get sanitaryDeleted;
+
+  /// No description provided for @sanitaryFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New health record'**
+  String get sanitaryFormNew;
+
+  /// No description provided for @sanitaryFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit health record'**
+  String get sanitaryFormEdit;
+
+  /// No description provided for @sanitaryFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register an incident, vaccine, treatment or check-up.'**
+  String get sanitaryFormSubtitle;
+
+  /// No description provided for @sanitaryNoAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Register an animal first to add health records.'**
+  String get sanitaryNoAnimals;
+
+  /// No description provided for @sanitaryAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal'**
+  String get sanitaryAnimal;
+
+  /// No description provided for @sanitarySelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get sanitarySelect;
+
+  /// No description provided for @sanitaryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get sanitaryDate;
+
+  /// No description provided for @sanitaryNextDueOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due date (optional)'**
+  String get sanitaryNextDueOptional;
+
+  /// No description provided for @sanitaryNextDueInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The next check must be a day after the date of the record.'**
+  String get sanitaryNextDueInvalid;
+
+  /// No description provided for @sanitaryChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get sanitaryChooseDate;
+
+  /// No description provided for @sanitaryClearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get sanitaryClearDate;
+
+  /// No description provided for @sanitarySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sanitarySave;
+
+  /// No description provided for @sanitarySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The record could not be saved.'**
+  String get sanitarySaveError;
+
+  /// No description provided for @sanitarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Record saved'**
+  String get sanitarySaved;
+
+  /// No description provided for @sanitarySavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. It will sync when you are back online.'**
+  String get sanitarySavedOffline;
+
+  /// No description provided for @sanitaryFollowUpActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up check: {animal}'**
+  String sanitaryFollowUpActivityTitle(String animal);
+
+  /// No description provided for @activitiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities scheduled.'**
+  String get activitiesEmpty;
+
+  /// No description provided for @activitiesNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities match the filter.'**
+  String get activitiesNoMatches;
+
+  /// No description provided for @activitiesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity'**
+  String get activitiesNew;
+
+  /// No description provided for @activitiesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get activitiesFilterAll;
+
+  /// No description provided for @activitiesFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get activitiesFilterOpen;
+
+  /// No description provided for @activitiesFilterAttended.
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get activitiesFilterAttended;
+
+  /// No description provided for @activitiesFilterCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get activitiesFilterCancelled;
+
+  /// No description provided for @activitiesStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get activitiesStatusCancelled;
+
+  /// No description provided for @activitiesAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as attended'**
+  String get activitiesAttend;
+
+  /// No description provided for @activitiesReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get activitiesReschedule;
+
+  /// No description provided for @activitiesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get activitiesEdit;
+
+  /// No description provided for @activitiesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get activitiesDelete;
+
+  /// No description provided for @activitiesMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get activitiesMoreActions;
+
+  /// No description provided for @activitiesCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel activity'**
+  String get activitiesCancelAction;
+
+  /// No description provided for @activitiesCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {title}? It stays in your list as cancelled and you will get no more reminders for it.'**
+  String activitiesCancelConfirm(String title);
+
+  /// No description provided for @activitiesKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get activitiesKeep;
+
+  /// No description provided for @activitiesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm deletion'**
+  String get activitiesDeleteTitle;
+
+  /// No description provided for @activitiesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the activity \"{title}\"? This cannot be undone.'**
+  String activitiesDeleteConfirm(String title);
+
+  /// No description provided for @activitiesAttendedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity marked as attended'**
+  String get activitiesAttendedMessage;
+
+  /// No description provided for @activitiesRescheduledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity rescheduled'**
+  String get activitiesRescheduledMessage;
+
+  /// No description provided for @activitiesCancelledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity cancelled'**
+  String get activitiesCancelledMessage;
+
+  /// No description provided for @activitiesDeletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity deleted'**
+  String get activitiesDeletedMessage;
+
+  /// No description provided for @activitiesDatePast.
+  ///
+  /// In en, this message translates to:
+  /// **'The date cannot be in the past.'**
+  String get activitiesDatePast;
+
+  /// No description provided for @activitiesChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get activitiesChooseDate;
+
+  /// No description provided for @activitiesFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity'**
+  String get activitiesFormNew;
+
+  /// No description provided for @activitiesFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit activity'**
+  String get activitiesFormEdit;
+
+  /// No description provided for @activitiesFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule a task for the farm or for a client.'**
+  String get activitiesFormSubtitle;
+
+  /// No description provided for @activitiesTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get activitiesTitleLabel;
+
+  /// No description provided for @activitiesDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get activitiesDateLabel;
+
+  /// No description provided for @activitiesPriorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get activitiesPriorityLabel;
+
+  /// No description provided for @activitiesClientLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get activitiesClientLabel;
+
+  /// No description provided for @activitiesSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get activitiesSelect;
+
+  /// No description provided for @activitiesNoClients.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active clients yet. A rancher must accept your request before you can schedule activities for them.'**
+  String get activitiesNoClients;
+
+  /// No description provided for @activitiesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get activitiesSave;
+
+  /// No description provided for @activitiesSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity could not be saved.'**
+  String get activitiesSaveError;
+
+  /// No description provided for @activitiesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity saved'**
+  String get activitiesSaved;
+
+  /// No description provided for @activitiesSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. It will sync when you are back online.'**
+  String get activitiesSavedOffline;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification at 8:00 on the day of each pending activity.'**
+  String get remindersSubtitle;
+
+  /// No description provided for @remindersBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for AniTec on this device, so reminders will not appear. Your activities are still saved.'**
+  String get remindersBlocked;
+
+  /// No description provided for @remindersEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get remindersEnable;
+
+  /// No description provided for @remindersChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity reminders'**
+  String get remindersChannelName;
+
+  /// No description provided for @remindersChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders of the activities due today.'**
+  String get remindersChannelDescription;
+
+  /// No description provided for @remindersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {type} · {priority} priority'**
+  String remindersText(String type, String priority);
 }
 
 class _AppLocalizationsDelegate
