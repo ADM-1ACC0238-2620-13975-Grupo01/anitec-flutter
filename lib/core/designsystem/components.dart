@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'colors.dart';
 import 'status_colors.dart';
 import 'theme.dart';
 
@@ -12,6 +13,7 @@ class AniTecPanel extends StatelessWidget {
   });
 
   final Widget child;
+
   /// Space between the border and [child].
   final EdgeInsetsGeometry padding;
 
@@ -48,7 +50,7 @@ class SectionChip extends StatelessWidget {
     return Text(
       text.toUpperCase(),
       style: theme.textTheme.labelSmall?.copyWith(
-        color: theme.colorScheme.primary,
+        color: AniTecColors.greenText,
       ),
     );
   }
@@ -95,8 +97,10 @@ class MetricCard extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
+
   /// Optional small text under the value.
   final String? caption;
+
   /// Color of the value; the theme's tertiary color when null.
   final Color? valueColor;
 
@@ -140,6 +144,7 @@ class RecordCard extends StatelessWidget {
   });
 
   final String title;
+
   /// Short line under the title, such as a date.
   final String kicker;
   final Widget trailing;

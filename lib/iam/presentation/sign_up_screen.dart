@@ -156,6 +156,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         children: [
                           Checkbox(
                             key: const Key('terms'),
+                            semanticLabel: l10n.authAcceptTerms,
                             value: state.termsAccepted,
                             onChanged: state.loading
                                 ? null

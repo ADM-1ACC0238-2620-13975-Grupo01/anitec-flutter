@@ -45,22 +45,27 @@ class MoreScreen extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.translate),
               title: Text(l10n.moreLanguage),
-              trailing: SegmentedButton<AppLanguage>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(
-                    value: AppLanguage.english,
-                    label: Text(l10n.languageEnglish),
-                  ),
-                  ButtonSegment(
-                    value: AppLanguage.spanish,
-                    label: Text(l10n.languageSpanish),
-                  ),
-                ],
-                selected: {language},
-                onSelectionChanged: (selection) => ref
-                    .read(languageControllerProvider.notifier)
-                    .select(selection.single),
+              // Under the title, not as the trailing widget: with large text the two options would
+              // take the whole width of the row.
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: SegmentedButton<AppLanguage>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(
+                      value: AppLanguage.english,
+                      label: Text(l10n.languageEnglish),
+                    ),
+                    ButtonSegment(
+                      value: AppLanguage.spanish,
+                      label: Text(l10n.languageSpanish),
+                    ),
+                  ],
+                  selected: {language},
+                  onSelectionChanged: (selection) => ref
+                      .read(languageControllerProvider.notifier)
+                      .select(selection.single),
+                ),
               ),
             ),
             ListTile(

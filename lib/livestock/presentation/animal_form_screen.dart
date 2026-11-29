@@ -240,11 +240,11 @@ class _FormBodyState extends ConsumerState<_FormBody> {
               onChanged: controller.setCorral,
             ),
             if (state.corralsOfHerd.isEmpty)
-              Row(
+              // A Wrap so that, with large text, the button moves under the message.
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(l10n.livestockNoCorralsForHerd, style: muted),
-                  ),
+                  Text(l10n.livestockNoCorralsForHerd, style: muted),
                   TextButton(
                     onPressed: () => context.push(corralNewLocation),
                     child: Text(l10n.livestockCreateCorral),
@@ -500,26 +500,25 @@ class _PhotoSection extends ConsumerWidget {
               ],
             ),
           ),
-        Row(
+        // A Wrap, not a Row: with large text the two buttons go one under the other instead of
+        // overflowing.
+        Wrap(
           spacing: 8,
+          runSpacing: 8,
           children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: state.uploading
-                    ? null
-                    : () => controller.pickPhoto(PhotoSource.camera),
-                icon: const Icon(Icons.add_a_photo_outlined),
-                label: Text(l10n.livestockPhotoTake),
-              ),
+            OutlinedButton.icon(
+              onPressed: state.uploading
+                  ? null
+                  : () => controller.pickPhoto(PhotoSource.camera),
+              icon: const Icon(Icons.add_a_photo_outlined),
+              label: Text(l10n.livestockPhotoTake),
             ),
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: state.uploading
-                    ? null
-                    : () => controller.pickPhoto(PhotoSource.gallery),
-                icon: const Icon(Icons.photo_library_outlined),
-                label: Text(l10n.livestockPhotoChoose),
-              ),
+            OutlinedButton.icon(
+              onPressed: state.uploading
+                  ? null
+                  : () => controller.pickPhoto(PhotoSource.gallery),
+              icon: const Icon(Icons.photo_library_outlined),
+              label: Text(l10n.livestockPhotoChoose),
             ),
           ],
         ),

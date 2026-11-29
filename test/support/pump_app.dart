@@ -10,6 +10,8 @@ import 'package:anitec_flutter/core/session/session_controller.dart';
 import 'package:anitec_flutter/iam/iam_providers.dart';
 import 'package:anitec_flutter/l10n/app_localizations.dart';
 import 'package:anitec_flutter/livestock/livestock_providers.dart';
+import 'package:anitec_flutter/subscriptions/domain/checkout_ports.dart';
+import 'package:anitec_flutter/subscriptions/subscriptions_providers.dart';
 import 'package:anitec_flutter/sanitary/sanitary_providers.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -54,6 +56,8 @@ Future<List<Override>> baseOverrides({
       return database;
     }),
     clockProvider.overrideWithValue(() => today),
+    // The deep link plugin does not exist in tests; no link ever opens the app.
+    deepLinkSourceProvider.overrideWithValue(const _NoLinks()),
   ];
 }
 
@@ -130,4 +134,12 @@ MockOutboxProcessor _idleProcessor() {
   when(processor.retryFailed).thenAnswer((_) async {});
   when(processor.discardFailed).thenAnswer((_) async {});
   return processor;
+}
+
+/// Links that open the app: none.
+class _NoLinks implements DeepLinkSource {
+  const _NoLinks();
+
+  @override
+  Stream<String> get links => const Stream<String>.empty();
 }

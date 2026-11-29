@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/designsystem/colors.dart';
 import '../../core/designsystem/components.dart';
 import '../../core/designsystem/status_colors.dart';
 import '../../core/session/session_controller.dart';
@@ -220,7 +221,7 @@ class _FoundPanel extends StatelessWidget {
           Text(
             l10n.scannerFound,
             style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.primary,
+              color: AniTecColors.greenText,
             ),
           ),
           Text(animal.name, style: theme.textTheme.headlineSmall),
