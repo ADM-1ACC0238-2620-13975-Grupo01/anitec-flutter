@@ -245,5 +245,14 @@
   "activitiesSave": "Save",
   "activitiesSaveError": "The activity could not be saved.",
   "activitiesSaved": "Activity saved",
-  "activitiesSavedOffline": "Saved on this device. It will sync when you are back online."
+  "activitiesSavedOffline": "Saved on this device. It will sync when you are back online.",
+
+  "remindersTitle": "Activity reminders",
+  "remindersSubtitle": "A notification at 8:00 on the day of each pending activity.",
+  "remindersBlocked": "Notifications are turned off for AniTec on this device, so reminders will not appear. Your activities are still saved.",
+  "remindersEnable": "Turn on notifications",
+  "remindersChannelName": "Activity reminders",
+  "remindersChannelDescription": "Reminders of the activities due today.",
+  "remindersText": "Today · {type} · {priority} priority",
+  "@remindersText": {"placeholders": {"type": {"type": "String"}, "priority": {"type": "String"}}}
 }

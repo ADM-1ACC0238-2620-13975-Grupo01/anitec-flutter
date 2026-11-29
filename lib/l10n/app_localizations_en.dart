@@ -739,4 +739,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get activitiesSavedOffline =>
       'Saved on this device. It will sync when you are back online.';
+
+  @override
+  String get remindersTitle => 'Activity reminders';
+
+  @override
+  String get remindersSubtitle =>
+      'A notification at 8:00 on the day of each pending activity.';
+
+  @override
+  String get remindersBlocked =>
+      'Notifications are turned off for AniTec on this device, so reminders will not appear. Your activities are still saved.';
+
+  @override
+  String get remindersEnable => 'Turn on notifications';
+
+  @override
+  String get remindersChannelName => 'Activity reminders';
+
+  @override
+  String get remindersChannelDescription =>
+      'Reminders of the activities due today.';
+
+  @override
+  String remindersText(String type, String priority) {
+    return 'Today · $type · $priority priority';
+  }
 }

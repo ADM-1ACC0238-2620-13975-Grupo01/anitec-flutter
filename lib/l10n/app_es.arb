@@ -236,5 +236,13 @@
   "activitiesSave": "Guardar",
   "activitiesSaveError": "No se pudo guardar la actividad.",
   "activitiesSaved": "Actividad guardada",
-  "activitiesSavedOffline": "Guardada en este dispositivo. Se sincronizará cuando vuelvas a tener conexión."
+  "activitiesSavedOffline": "Guardada en este dispositivo. Se sincronizará cuando vuelvas a tener conexión.",
+
+  "remindersTitle": "Recordatorios de actividades",
+  "remindersSubtitle": "Una notificación a las 8:00 el día de cada actividad pendiente.",
+  "remindersBlocked": "Las notificaciones están desactivadas para AniTec en este dispositivo, por lo que los recordatorios no aparecerán. Tus actividades siguen guardadas.",
+  "remindersEnable": "Activar notificaciones",
+  "remindersChannelName": "Recordatorios de actividades",
+  "remindersChannelDescription": "Recordatorios de las actividades de hoy.",
+  "remindersText": "Hoy · {type} · prioridad {priority}"
 }

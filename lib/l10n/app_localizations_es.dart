@@ -739,6 +739,32 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get activitiesSavedOffline =>
       'Guardada en este dispositivo. Se sincronizará cuando vuelvas a tener conexión.';
+
+  @override
+  String get remindersTitle => 'Recordatorios de actividades';
+
+  @override
+  String get remindersSubtitle =>
+      'Una notificación a las 8:00 el día de cada actividad pendiente.';
+
+  @override
+  String get remindersBlocked =>
+      'Las notificaciones están desactivadas para AniTec en este dispositivo, por lo que los recordatorios no aparecerán. Tus actividades siguen guardadas.';
+
+  @override
+  String get remindersEnable => 'Activar notificaciones';
+
+  @override
+  String get remindersChannelName => 'Recordatorios de actividades';
+
+  @override
+  String get remindersChannelDescription =>
+      'Recordatorios de las actividades de hoy.';
+
+  @override
+  String remindersText(String type, String priority) {
+    return 'Hoy · $type · prioridad $priority';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

@@ -3,6 +3,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../app/more/more_entry.dart';
+import '../reminders/reminders_routes.dart';
 import 'presentation/activity_form_screen.dart';
 
 /// Path of the activity form; reminders and other modules link to it.
@@ -25,4 +26,6 @@ final List<RouteBase> activitiesRoutes = <RouteBase>[
 ];
 
 /// Rows this module adds to the "More" tab.
-final List<MoreEntry> activitiesMoreEntries = <MoreEntry>[];
+final List<MoreEntry> activitiesMoreEntries = <MoreEntry>[
+  ...remindersMoreEntries,
+];

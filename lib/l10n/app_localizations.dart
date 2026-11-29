@@ -1442,6 +1442,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved on this device. It will sync when you are back online.'**
   String get activitiesSavedOffline;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification at 8:00 on the day of each pending activity.'**
+  String get remindersSubtitle;
+
+  /// No description provided for @remindersBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for AniTec on this device, so reminders will not appear. Your activities are still saved.'**
+  String get remindersBlocked;
+
+  /// No description provided for @remindersEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get remindersEnable;
+
+  /// No description provided for @remindersChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity reminders'**
+  String get remindersChannelName;
+
+  /// No description provided for @remindersChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders of the activities due today.'**
+  String get remindersChannelDescription;
+
+  /// No description provided for @remindersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · {type} · {priority} priority'**
+  String remindersText(String type, String priority);
 }
 
 class _AppLocalizationsDelegate
