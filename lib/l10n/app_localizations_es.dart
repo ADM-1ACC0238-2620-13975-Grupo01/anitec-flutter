@@ -567,6 +567,60 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sanitaryDeleted => 'Registro eliminado';
+
+  @override
+  String get sanitaryFormNew => 'Nuevo registro sanitario';
+
+  @override
+  String get sanitaryFormEdit => 'Editar registro sanitario';
+
+  @override
+  String get sanitaryFormSubtitle =>
+      'Registra una incidencia, vacuna, tratamiento o revisión.';
+
+  @override
+  String get sanitaryNoAnimals =>
+      'Registra primero un animal para añadir registros sanitarios.';
+
+  @override
+  String get sanitaryAnimal => 'Animal';
+
+  @override
+  String get sanitarySelect => 'Seleccionar';
+
+  @override
+  String get sanitaryDate => 'Fecha';
+
+  @override
+  String get sanitaryNextDueOptional => 'Próxima fecha (opcional)';
+
+  @override
+  String get sanitaryNextDueInvalid =>
+      'El próximo control debe ser un día posterior a la fecha del registro.';
+
+  @override
+  String get sanitaryChooseDate => 'Elegir fecha';
+
+  @override
+  String get sanitaryClearDate => 'Borrar fecha';
+
+  @override
+  String get sanitarySave => 'Guardar';
+
+  @override
+  String get sanitarySaveError => 'No se pudo guardar el registro.';
+
+  @override
+  String get sanitarySaved => 'Registro guardado';
+
+  @override
+  String get sanitarySavedOffline =>
+      'Guardado en este dispositivo. Se sincronizará cuando vuelvas a tener conexión.';
+
+  @override
+  String sanitaryFollowUpActivityTitle(String animal) {
+    return 'Control de seguimiento: $animal';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

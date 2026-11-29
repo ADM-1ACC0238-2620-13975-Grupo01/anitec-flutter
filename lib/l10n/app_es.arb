@@ -181,5 +181,22 @@
   "sanitaryMoreActions": "Más acciones",
   "sanitaryDeleteTitle": "Confirmar eliminación",
   "sanitaryDeleteConfirm": "¿Eliminar este registro sanitario? Esta acción no se puede deshacer.",
-  "sanitaryDeleted": "Registro eliminado"
+  "sanitaryDeleted": "Registro eliminado",
+
+  "sanitaryFormNew": "Nuevo registro sanitario",
+  "sanitaryFormEdit": "Editar registro sanitario",
+  "sanitaryFormSubtitle": "Registra una incidencia, vacuna, tratamiento o revisión.",
+  "sanitaryNoAnimals": "Registra primero un animal para añadir registros sanitarios.",
+  "sanitaryAnimal": "Animal",
+  "sanitarySelect": "Seleccionar",
+  "sanitaryDate": "Fecha",
+  "sanitaryNextDueOptional": "Próxima fecha (opcional)",
+  "sanitaryNextDueInvalid": "El próximo control debe ser un día posterior a la fecha del registro.",
+  "sanitaryChooseDate": "Elegir fecha",
+  "sanitaryClearDate": "Borrar fecha",
+  "sanitarySave": "Guardar",
+  "sanitarySaveError": "No se pudo guardar el registro.",
+  "sanitarySaved": "Registro guardado",
+  "sanitarySavedOffline": "Guardado en este dispositivo. Se sincronizará cuando vuelvas a tener conexión.",
+  "sanitaryFollowUpActivityTitle": "Control de seguimiento: {animal}"
 }

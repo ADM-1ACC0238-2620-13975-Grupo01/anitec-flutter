@@ -567,4 +567,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sanitaryDeleted => 'Record deleted';
+
+  @override
+  String get sanitaryFormNew => 'New health record';
+
+  @override
+  String get sanitaryFormEdit => 'Edit health record';
+
+  @override
+  String get sanitaryFormSubtitle =>
+      'Register an incident, vaccine, treatment or check-up.';
+
+  @override
+  String get sanitaryNoAnimals =>
+      'Register an animal first to add health records.';
+
+  @override
+  String get sanitaryAnimal => 'Animal';
+
+  @override
+  String get sanitarySelect => 'Select';
+
+  @override
+  String get sanitaryDate => 'Date';
+
+  @override
+  String get sanitaryNextDueOptional => 'Next due date (optional)';
+
+  @override
+  String get sanitaryNextDueInvalid =>
+      'The next check must be a day after the date of the record.';
+
+  @override
+  String get sanitaryChooseDate => 'Choose date';
+
+  @override
+  String get sanitaryClearDate => 'Clear date';
+
+  @override
+  String get sanitarySave => 'Save';
+
+  @override
+  String get sanitarySaveError => 'The record could not be saved.';
+
+  @override
+  String get sanitarySaved => 'Record saved';
+
+  @override
+  String get sanitarySavedOffline =>
+      'Saved on this device. It will sync when you are back online.';
+
+  @override
+  String sanitaryFollowUpActivityTitle(String animal) {
+    return 'Follow-up check: $animal';
+  }
 }

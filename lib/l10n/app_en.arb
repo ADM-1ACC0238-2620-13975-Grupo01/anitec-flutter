@@ -187,5 +187,23 @@
   "sanitaryMoreActions": "More actions",
   "sanitaryDeleteTitle": "Confirm deletion",
   "sanitaryDeleteConfirm": "Delete this health record? This cannot be undone.",
-  "sanitaryDeleted": "Record deleted"
+  "sanitaryDeleted": "Record deleted",
+
+  "sanitaryFormNew": "New health record",
+  "sanitaryFormEdit": "Edit health record",
+  "sanitaryFormSubtitle": "Register an incident, vaccine, treatment or check-up.",
+  "sanitaryNoAnimals": "Register an animal first to add health records.",
+  "sanitaryAnimal": "Animal",
+  "sanitarySelect": "Select",
+  "sanitaryDate": "Date",
+  "sanitaryNextDueOptional": "Next due date (optional)",
+  "sanitaryNextDueInvalid": "The next check must be a day after the date of the record.",
+  "sanitaryChooseDate": "Choose date",
+  "sanitaryClearDate": "Clear date",
+  "sanitarySave": "Save",
+  "sanitarySaveError": "The record could not be saved.",
+  "sanitarySaved": "Record saved",
+  "sanitarySavedOffline": "Saved on this device. It will sync when you are back online.",
+  "sanitaryFollowUpActivityTitle": "Follow-up check: {animal}",
+  "@sanitaryFollowUpActivityTitle": {"placeholders": {"animal": {"type": "String"}}}
 }

@@ -1124,6 +1124,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record deleted'**
   String get sanitaryDeleted;
+
+  /// No description provided for @sanitaryFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New health record'**
+  String get sanitaryFormNew;
+
+  /// No description provided for @sanitaryFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit health record'**
+  String get sanitaryFormEdit;
+
+  /// No description provided for @sanitaryFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register an incident, vaccine, treatment or check-up.'**
+  String get sanitaryFormSubtitle;
+
+  /// No description provided for @sanitaryNoAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Register an animal first to add health records.'**
+  String get sanitaryNoAnimals;
+
+  /// No description provided for @sanitaryAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal'**
+  String get sanitaryAnimal;
+
+  /// No description provided for @sanitarySelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get sanitarySelect;
+
+  /// No description provided for @sanitaryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get sanitaryDate;
+
+  /// No description provided for @sanitaryNextDueOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due date (optional)'**
+  String get sanitaryNextDueOptional;
+
+  /// No description provided for @sanitaryNextDueInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The next check must be a day after the date of the record.'**
+  String get sanitaryNextDueInvalid;
+
+  /// No description provided for @sanitaryChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get sanitaryChooseDate;
+
+  /// No description provided for @sanitaryClearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get sanitaryClearDate;
+
+  /// No description provided for @sanitarySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get sanitarySave;
+
+  /// No description provided for @sanitarySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The record could not be saved.'**
+  String get sanitarySaveError;
+
+  /// No description provided for @sanitarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Record saved'**
+  String get sanitarySaved;
+
+  /// No description provided for @sanitarySavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. It will sync when you are back online.'**
+  String get sanitarySavedOffline;
+
+  /// No description provided for @sanitaryFollowUpActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up check: {animal}'**
+  String sanitaryFollowUpActivityTitle(String animal);
 }
 
 class _AppLocalizationsDelegate
