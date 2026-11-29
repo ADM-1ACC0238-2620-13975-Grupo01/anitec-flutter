@@ -1569,6 +1569,413 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get veterinaryAnimalStatusArchived => 'Archivado';
+
+  @override
+  String get financialNavTitle => 'Finanzas';
+
+  @override
+  String get financialTitle => 'Gestión financiera';
+
+  @override
+  String get financialSubtitle => 'Ingresos, egresos y rentabilidad.';
+
+  @override
+  String get financialNew => 'Nuevo movimiento';
+
+  @override
+  String get financialEmpty => 'No hay movimientos financieros registrados.';
+
+  @override
+  String get financialEmptyFiltered =>
+      'Ningún movimiento coincide con los filtros.';
+
+  @override
+  String get financialIncome => 'Ingresos';
+
+  @override
+  String get financialExpenses => 'Egresos';
+
+  @override
+  String get financialBalance => 'Balance';
+
+  @override
+  String get financialSummaryFiltered => 'Totales de los movimientos filtrados';
+
+  @override
+  String get financialType => 'Tipo';
+
+  @override
+  String get financialCategory => 'Categoría';
+
+  @override
+  String get financialAmount => 'Monto';
+
+  @override
+  String get financialDate => 'Fecha';
+
+  @override
+  String get financialDescription => 'Descripción';
+
+  @override
+  String get financialDescriptionHint =>
+      'Detalle, comprobante o motivo del movimiento';
+
+  @override
+  String get financialDetail => 'Detalle';
+
+  @override
+  String get financialDetailTitle => 'Detalle del movimiento';
+
+  @override
+  String get financialConfirmDeleteTitle => 'Confirmar eliminación';
+
+  @override
+  String get financialConfirmDelete => '¿Deseas eliminar este movimiento?';
+
+  @override
+  String get financialFormNew => 'Registrar movimiento';
+
+  @override
+  String get financialFormEdit => 'Editar movimiento';
+
+  @override
+  String get financialFormSubtitle =>
+      'Registra ingresos o egresos para mantener actualizado el balance de producción.';
+
+  @override
+  String get financialAmountInvalid =>
+      'Ingresa un monto mayor que 0 con hasta dos decimales.';
+
+  @override
+  String get financialTypeIncome => 'Ingreso';
+
+  @override
+  String get financialTypeExpense => 'Egreso';
+
+  @override
+  String get financialCategoryMilk => 'Venta de leche';
+
+  @override
+  String get financialCategoryLivestock => 'Venta de ganado';
+
+  @override
+  String get financialCategoryFeed => 'Alimento';
+
+  @override
+  String get financialCategoryVeterinary => 'Veterinaria';
+
+  @override
+  String get financialCategoryTransport => 'Transporte';
+
+  @override
+  String get financialCategoryOther => 'Otros';
+
+  @override
+  String get financialEdit => 'Editar';
+
+  @override
+  String get financialDelete => 'Eliminar';
+
+  @override
+  String get financialSave => 'Guardar';
+
+  @override
+  String get financialClose => 'Cerrar';
+
+  @override
+  String get financialFilterTitle => 'Filtros';
+
+  @override
+  String get financialFilterAll => 'Todos';
+
+  @override
+  String get financialFilterDates => 'Rango de fechas';
+
+  @override
+  String financialFilterRange(String from, String to) {
+    return '$from a $to';
+  }
+
+  @override
+  String get financialFilterClear => 'Quitar filtros';
+
+  @override
+  String financialCurrencyAmount(String amount) {
+    return 'S/ $amount';
+  }
+
+  @override
+  String get financialSavedOffline =>
+      'Sin conexión: el movimiento se guardó en el dispositivo y se enviará después.';
+
+  @override
+  String get analyticsNavTitle => 'Analítica';
+
+  @override
+  String get analyticsTitle => 'Analítica';
+
+  @override
+  String get analyticsSubtitle => 'Indicadores y trazabilidad.';
+
+  @override
+  String get analyticsAnimals => 'Animales registrados';
+
+  @override
+  String get analyticsAlerts => 'Alertas sanitarias';
+
+  @override
+  String get analyticsRecords => 'Registros sanitarios';
+
+  @override
+  String get analyticsClients => 'Clientes asignados';
+
+  @override
+  String get analyticsPatients => 'Pacientes monitoreados';
+
+  @override
+  String analyticsActiveFarms(int count) {
+    return '$count fincas activas';
+  }
+
+  @override
+  String analyticsHealthyCount(int count) {
+    return '$count saludables';
+  }
+
+  @override
+  String analyticsBalance(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String analyticsFarmsFollowed(int count) {
+    return '$count fincas bajo seguimiento';
+  }
+
+  @override
+  String analyticsNeedAttention(int count) {
+    return '$count requieren atención';
+  }
+
+  @override
+  String analyticsPendingFollowUps(int count) {
+    return '$count seguimientos pendientes';
+  }
+
+  @override
+  String get analyticsChipProduction => 'Producción';
+
+  @override
+  String get analyticsChipHealth => 'Sanidad';
+
+  @override
+  String get analyticsChipClients => 'Clientes';
+
+  @override
+  String get analyticsChipFinance => 'Finanzas';
+
+  @override
+  String get analyticsChipActivities => 'Actividades';
+
+  @override
+  String get analyticsHerdStatus => 'Estado del hato';
+
+  @override
+  String get analyticsRecordsByType => 'Registros por tipo';
+
+  @override
+  String get analyticsAnimalsBySpecies => 'Animales por especie';
+
+  @override
+  String get analyticsRecordsOverTime => 'Registros sanitarios en el tiempo';
+
+  @override
+  String get analyticsFinances => 'Ingresos y egresos';
+
+  @override
+  String get analyticsVisitsByHerd => 'Atenciones sanitarias por finca';
+
+  @override
+  String get analyticsActivitiesByStatus => 'Actividades por estado';
+
+  @override
+  String get analyticsKindOther => 'Otros';
+
+  @override
+  String get analyticsNoData => 'Aún no hay datos.';
+
+  @override
+  String get analyticsStatusHealthy => 'Saludable';
+
+  @override
+  String get analyticsStatusObservation => 'En observación';
+
+  @override
+  String get analyticsStatusInTreatment => 'En tratamiento';
+
+  @override
+  String analyticsChartSummary(String title, String values) {
+    return '$title: $values';
+  }
+
+  @override
+  String get devicesNavTitle => 'Dispositivos IoT';
+
+  @override
+  String get devicesTitle => 'Dispositivos IoT';
+
+  @override
+  String get devicesSubtitle =>
+      'Lecturas básicas de sensores vinculados a fincas o animales.';
+
+  @override
+  String get devicesNew => 'Agregar dispositivo';
+
+  @override
+  String get devicesEmpty =>
+      'No hay dispositivos vinculados a tus fincas o animales.';
+
+  @override
+  String get devicesSerial => 'Número de serie';
+
+  @override
+  String get devicesLocation => 'Ubicación';
+
+  @override
+  String devicesLocationFarm(String name) {
+    return 'Finca: $name';
+  }
+
+  @override
+  String devicesLocationAnimal(String name) {
+    return 'Animal: $name';
+  }
+
+  @override
+  String get devicesUnassigned => 'Sin asignar';
+
+  @override
+  String get devicesReadings => 'Lecturas';
+
+  @override
+  String devicesReadingsCount(int count) {
+    return '$count registradas';
+  }
+
+  @override
+  String get devicesLatest => 'Última';
+
+  @override
+  String get devicesNoReadings => 'Sin lecturas';
+
+  @override
+  String get devicesLatestReading => 'Última lectura';
+
+  @override
+  String get devicesHistory => 'Historial';
+
+  @override
+  String get devicesHistoryTitle => 'Historial de lecturas';
+
+  @override
+  String get devicesHistoryEmpty =>
+      'Este dispositivo aún no ha reportado lecturas.';
+
+  @override
+  String get devicesConfirmDeleteTitle => 'Confirmar eliminación';
+
+  @override
+  String devicesConfirmDelete(String name) {
+    return '¿Eliminar el dispositivo \"$name\"? Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get devicesFormNew => 'Agregar dispositivo IoT';
+
+  @override
+  String get devicesFormEdit => 'Editar dispositivo IoT';
+
+  @override
+  String get devicesFormSubtitle =>
+      'Registra el dispositivo y asígnalo a una finca o a un animal.';
+
+  @override
+  String get devicesName => 'Nombre';
+
+  @override
+  String get devicesNameHint => 'Ej. Collar sensor 01';
+
+  @override
+  String get devicesType => 'Tipo';
+
+  @override
+  String get devicesSerialHint => 'Ej. IOT-ANI-001';
+
+  @override
+  String get devicesStatus => 'Estado';
+
+  @override
+  String get devicesAssignTo => 'Asignar a';
+
+  @override
+  String get devicesFarm => 'Finca';
+
+  @override
+  String get devicesAnimal => 'Animal';
+
+  @override
+  String get devicesSelect => 'Seleccionar';
+
+  @override
+  String get devicesTypeScale => 'Balanza';
+
+  @override
+  String get devicesTypeCollar => 'Collar inteligente';
+
+  @override
+  String get devicesTypeEarTag => 'Arete de identificación';
+
+  @override
+  String get devicesTypeThermalCamera => 'Cámara térmica';
+
+  @override
+  String get devicesTypeWeatherStation => 'Estación meteorológica';
+
+  @override
+  String get devicesTypeEnvironmental => 'Sensor ambiental';
+
+  @override
+  String get devicesStatusOnline => 'En línea';
+
+  @override
+  String get devicesStatusMaintenance => 'Mantenimiento';
+
+  @override
+  String get devicesStatusOffline => 'Fuera de línea';
+
+  @override
+  String get devicesMetricWeight => 'Peso';
+
+  @override
+  String get devicesMetricTemperature => 'Temperatura';
+
+  @override
+  String get devicesMetricHumidity => 'Humedad';
+
+  @override
+  String get devicesMetricHeartRate => 'Frecuencia cardíaca';
+
+  @override
+  String get devicesEdit => 'Editar';
+
+  @override
+  String get devicesDelete => 'Eliminar';
+
+  @override
+  String get devicesSave => 'Guardar';
+
+  @override
+  String get devicesCancel => 'Cancelar';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

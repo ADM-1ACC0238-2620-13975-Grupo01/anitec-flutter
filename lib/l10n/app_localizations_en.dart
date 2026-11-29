@@ -1564,4 +1564,410 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get veterinaryAnimalStatusArchived => 'Archived';
+
+  @override
+  String get financialNavTitle => 'Finance';
+
+  @override
+  String get financialTitle => 'Financial management';
+
+  @override
+  String get financialSubtitle => 'Income, expenses and profitability.';
+
+  @override
+  String get financialNew => 'New transaction';
+
+  @override
+  String get financialEmpty => 'No financial transactions registered.';
+
+  @override
+  String get financialEmptyFiltered => 'No transactions match the filters.';
+
+  @override
+  String get financialIncome => 'Income';
+
+  @override
+  String get financialExpenses => 'Expenses';
+
+  @override
+  String get financialBalance => 'Balance';
+
+  @override
+  String get financialSummaryFiltered => 'Totals of the filtered transactions';
+
+  @override
+  String get financialType => 'Type';
+
+  @override
+  String get financialCategory => 'Category';
+
+  @override
+  String get financialAmount => 'Amount';
+
+  @override
+  String get financialDate => 'Date';
+
+  @override
+  String get financialDescription => 'Description';
+
+  @override
+  String get financialDescriptionHint =>
+      'Transaction detail, receipt or reason';
+
+  @override
+  String get financialDetail => 'Details';
+
+  @override
+  String get financialDetailTitle => 'Transaction detail';
+
+  @override
+  String get financialConfirmDeleteTitle => 'Confirm deletion';
+
+  @override
+  String get financialConfirmDelete =>
+      'Do you want to delete this transaction?';
+
+  @override
+  String get financialFormNew => 'Register transaction';
+
+  @override
+  String get financialFormEdit => 'Edit transaction';
+
+  @override
+  String get financialFormSubtitle =>
+      'Record income or expenses to keep the production balance updated.';
+
+  @override
+  String get financialAmountInvalid =>
+      'Enter an amount greater than 0 with up to two decimals.';
+
+  @override
+  String get financialTypeIncome => 'Income';
+
+  @override
+  String get financialTypeExpense => 'Expense';
+
+  @override
+  String get financialCategoryMilk => 'Milk sales';
+
+  @override
+  String get financialCategoryLivestock => 'Livestock sales';
+
+  @override
+  String get financialCategoryFeed => 'Feed';
+
+  @override
+  String get financialCategoryVeterinary => 'Veterinary';
+
+  @override
+  String get financialCategoryTransport => 'Transport';
+
+  @override
+  String get financialCategoryOther => 'Other';
+
+  @override
+  String get financialEdit => 'Edit';
+
+  @override
+  String get financialDelete => 'Delete';
+
+  @override
+  String get financialSave => 'Save';
+
+  @override
+  String get financialClose => 'Close';
+
+  @override
+  String get financialFilterTitle => 'Filters';
+
+  @override
+  String get financialFilterAll => 'All';
+
+  @override
+  String get financialFilterDates => 'Date range';
+
+  @override
+  String financialFilterRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get financialFilterClear => 'Clear filters';
+
+  @override
+  String financialCurrencyAmount(String amount) {
+    return 'S/ $amount';
+  }
+
+  @override
+  String get financialSavedOffline =>
+      'No connection: the transaction is saved on this device and will be sent later.';
+
+  @override
+  String get analyticsNavTitle => 'Analytics';
+
+  @override
+  String get analyticsTitle => 'Analytics';
+
+  @override
+  String get analyticsSubtitle => 'Indicators and traceability.';
+
+  @override
+  String get analyticsAnimals => 'Registered animals';
+
+  @override
+  String get analyticsAlerts => 'Health alerts';
+
+  @override
+  String get analyticsRecords => 'Health records';
+
+  @override
+  String get analyticsClients => 'Assigned clients';
+
+  @override
+  String get analyticsPatients => 'Monitored patients';
+
+  @override
+  String analyticsActiveFarms(int count) {
+    return '$count active farms';
+  }
+
+  @override
+  String analyticsHealthyCount(int count) {
+    return '$count healthy';
+  }
+
+  @override
+  String analyticsBalance(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String analyticsFarmsFollowed(int count) {
+    return '$count farms followed';
+  }
+
+  @override
+  String analyticsNeedAttention(int count) {
+    return '$count need attention';
+  }
+
+  @override
+  String analyticsPendingFollowUps(int count) {
+    return '$count pending follow-ups';
+  }
+
+  @override
+  String get analyticsChipProduction => 'Production';
+
+  @override
+  String get analyticsChipHealth => 'Health';
+
+  @override
+  String get analyticsChipClients => 'Clients';
+
+  @override
+  String get analyticsChipFinance => 'Finance';
+
+  @override
+  String get analyticsChipActivities => 'Activities';
+
+  @override
+  String get analyticsHerdStatus => 'Herd status';
+
+  @override
+  String get analyticsRecordsByType => 'Records by type';
+
+  @override
+  String get analyticsAnimalsBySpecies => 'Animals by species';
+
+  @override
+  String get analyticsRecordsOverTime => 'Health records over time';
+
+  @override
+  String get analyticsFinances => 'Income and expenses';
+
+  @override
+  String get analyticsVisitsByHerd => 'Health visits by farm';
+
+  @override
+  String get analyticsActivitiesByStatus => 'Activities by status';
+
+  @override
+  String get analyticsKindOther => 'Other';
+
+  @override
+  String get analyticsNoData => 'No data yet.';
+
+  @override
+  String get analyticsStatusHealthy => 'Healthy';
+
+  @override
+  String get analyticsStatusObservation => 'Under observation';
+
+  @override
+  String get analyticsStatusInTreatment => 'In treatment';
+
+  @override
+  String analyticsChartSummary(String title, String values) {
+    return '$title: $values';
+  }
+
+  @override
+  String get devicesNavTitle => 'IoT devices';
+
+  @override
+  String get devicesTitle => 'IoT devices';
+
+  @override
+  String get devicesSubtitle =>
+      'Basic readings from sensors linked to farms or livestock animals.';
+
+  @override
+  String get devicesNew => 'Add device';
+
+  @override
+  String get devicesEmpty => 'No devices linked to your farms or animals.';
+
+  @override
+  String get devicesSerial => 'Serial number';
+
+  @override
+  String get devicesLocation => 'Location';
+
+  @override
+  String devicesLocationFarm(String name) {
+    return 'Farm: $name';
+  }
+
+  @override
+  String devicesLocationAnimal(String name) {
+    return 'Animal: $name';
+  }
+
+  @override
+  String get devicesUnassigned => 'Unassigned';
+
+  @override
+  String get devicesReadings => 'Readings';
+
+  @override
+  String devicesReadingsCount(int count) {
+    return '$count registered';
+  }
+
+  @override
+  String get devicesLatest => 'Latest';
+
+  @override
+  String get devicesNoReadings => 'No readings';
+
+  @override
+  String get devicesLatestReading => 'Last reading';
+
+  @override
+  String get devicesHistory => 'History';
+
+  @override
+  String get devicesHistoryTitle => 'Reading history';
+
+  @override
+  String get devicesHistoryEmpty =>
+      'This device has not reported any readings yet.';
+
+  @override
+  String get devicesConfirmDeleteTitle => 'Confirm deletion';
+
+  @override
+  String devicesConfirmDelete(String name) {
+    return 'Delete the device \"$name\"? This cannot be undone.';
+  }
+
+  @override
+  String get devicesFormNew => 'Add IoT device';
+
+  @override
+  String get devicesFormEdit => 'Edit IoT device';
+
+  @override
+  String get devicesFormSubtitle =>
+      'Register the device and assign it to a farm or livestock animal.';
+
+  @override
+  String get devicesName => 'Name';
+
+  @override
+  String get devicesNameHint => 'E.g. Sensor collar 01';
+
+  @override
+  String get devicesType => 'Type';
+
+  @override
+  String get devicesSerialHint => 'E.g. IOT-ANI-001';
+
+  @override
+  String get devicesStatus => 'Status';
+
+  @override
+  String get devicesAssignTo => 'Assign to';
+
+  @override
+  String get devicesFarm => 'Farm';
+
+  @override
+  String get devicesAnimal => 'Animal';
+
+  @override
+  String get devicesSelect => 'Select';
+
+  @override
+  String get devicesTypeScale => 'Scale';
+
+  @override
+  String get devicesTypeCollar => 'Smart collar';
+
+  @override
+  String get devicesTypeEarTag => 'Identification ear tag';
+
+  @override
+  String get devicesTypeThermalCamera => 'Thermal camera';
+
+  @override
+  String get devicesTypeWeatherStation => 'Weather station';
+
+  @override
+  String get devicesTypeEnvironmental => 'Environmental sensor';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusMaintenance => 'Maintenance';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String get devicesMetricWeight => 'Weight';
+
+  @override
+  String get devicesMetricTemperature => 'Temperature';
+
+  @override
+  String get devicesMetricHumidity => 'Humidity';
+
+  @override
+  String get devicesMetricHeartRate => 'Heart rate';
+
+  @override
+  String get devicesEdit => 'Edit';
+
+  @override
+  String get devicesDelete => 'Delete';
+
+  @override
+  String get devicesSave => 'Save';
+
+  @override
+  String get devicesCancel => 'Cancel';
 }

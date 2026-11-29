@@ -65,4 +65,83 @@ class DevicesRepositoryImpl implements DevicesRepository {
       );
     });
   }
+
+  @override
+  Future<Device> create(DeviceDraft draft) async {
+    final created = await guardApi(() async {
+      final response = await _dio.post<Map<String, dynamic>>(
+        'devices',
+        data: draft.toJson(),
+      );
+      return deviceFromJson(response.data!);
+    });
+    await _store(created);
+    return created;
+  }
+
+  @override
+  Future<Device> update(int id, DeviceDraft draft) async {
+    final saved = await guardApi(() async {
+      final response = await _dio.put<Map<String, dynamic>>(
+        'devices/$id',
+        data: draft.toJson(),
+      );
+      return deviceFromJson(response.data!);
+    });
+    // The answer carries no readings: keep the ones the cache holds for this device.
+    final kept = await (_db.select(
+      _db.devices,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    final device = Device(
+      id: saved.id,
+      name: saved.name,
+      type: saved.type,
+      serialNumber: saved.serialNumber,
+      status: saved.status,
+      herdId: saved.herdId,
+      animalId: saved.animalId,
+      reading: kept?.toDomain().reading,
+      readingCount: kept?.readingCount ?? 0,
+    );
+    await _store(device);
+    return device;
+  }
+
+  @override
+  Future<void> delete(int id) async {
+    await guardApi(() => _dio.delete<Object?>('devices/$id'));
+    await (_db.delete(_db.devices)..where((t) => t.id.equals(id))).go();
+  }
+
+  @override
+  Future<List<DeviceReading>> history(int deviceId) => guardApi(() async {
+    final response = await _dio.get<Object?>('devices/$deviceId/metrics');
+    final readings = [
+      for (final json in jsonList(response.data))
+        deviceMetricFromJson(json).reading,
+    ];
+    // Newest first; the timestamps are ISO text, so they sort as text.
+    return readings..sort((a, b) => b.recordedAt.compareTo(a.recordedAt));
+  });
+
+  @override
+  Future<DeviceReading?> latestReading(int deviceId) async {
+    try {
+      return await guardApi(() async {
+        final response = await _dio.get<Map<String, dynamic>>(
+          'devices/$deviceId/latest-metric',
+        );
+        return deviceMetricFromJson(response.data!).reading;
+      });
+    } on AppException catch (e) {
+      // The endpoint answers 404 both for a missing device and for one without readings; the device
+      // is in the cache, so a 404 here only means "no readings yet".
+      if (e.error is NotFoundError) return null;
+      rethrow;
+    }
+  }
+
+  Future<void> _store(Device device) => _db
+      .into(_db.devices)
+      .insert(device.toCompanion(), mode: InsertMode.insertOrReplace);
 }
