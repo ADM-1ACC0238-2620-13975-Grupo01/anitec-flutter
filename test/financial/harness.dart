@@ -52,6 +52,7 @@ Future<RoutesHarness> pumpRoutes(
   UserSession session = rancherSession,
   Locale locale = const Locale('en'),
   List<Override> overrides = const [],
+  Future<void> Function(AppDatabase db)? seed,
   double height = 2400,
 }) async {
   useTallScreen(tester, height: height);
@@ -70,6 +71,8 @@ Future<RoutesHarness> pumpRoutes(
   addTearDown(container.dispose);
   // The base overrides give each test a private in-memory database.
   final db = container.read(appDatabaseProvider);
+  // The database works in real time, outside the fake clock of the test.
+  if (seed != null) await tester.runAsync(() => seed(db));
   final router = GoRouter(
     initialLocation: '/start',
     routes: [
