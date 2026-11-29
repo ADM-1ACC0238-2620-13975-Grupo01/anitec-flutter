@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/designsystem/theme.dart';
 import '../core/i18n/locale_controller.dart';
 import '../l10n/app_localizations.dart';
+import '../reminders/reminders_providers.dart';
+import '../subscriptions/subscriptions_providers.dart';
 import 'router.dart';
 
 /// Root widget: applies the AniTec theme, the chosen language and the session-aware router.
@@ -15,6 +17,10 @@ class AniTecApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+    // Start-up hooks: activity reminders and the return from the Stripe checkout (deep link).
+    ref.watch(reminderBootstrapProvider);
+    ref.watch(checkoutReturnNavigationProvider(router));
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: buildAniTecTheme(),
@@ -26,7 +32,7 @@ class AniTecApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      routerConfig: ref.watch(routerProvider),
+      routerConfig: router,
     );
   }
 }
