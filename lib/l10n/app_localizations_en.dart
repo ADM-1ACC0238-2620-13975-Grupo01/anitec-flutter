@@ -530,4 +530,303 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldAmount => 'Amount';
+
+  @override
+  String get consentMoreTitle => 'Veterinarians';
+
+  @override
+  String get consentTitle => 'Veterinarian access';
+
+  @override
+  String get consentSubtitle =>
+      'Decide which veterinarians can see and record data about your animals.';
+
+  @override
+  String get consentEmpty => 'No veterinarian has asked for access yet.';
+
+  @override
+  String get consentSectionPending => 'Requests';
+
+  @override
+  String get consentSectionActive => 'With access';
+
+  @override
+  String get consentSectionClosed => 'Closed';
+
+  @override
+  String consentRequestedOn(String date) {
+    return 'Requested on $date';
+  }
+
+  @override
+  String get consentAccept => 'Accept';
+
+  @override
+  String get consentReject => 'Reject';
+
+  @override
+  String get consentRevoke => 'Revoke access';
+
+  @override
+  String consentRevokeConfirm(String name) {
+    return 'Revoke the access of $name? They will stop seeing and recording data about your animals. What they recorded before stays.';
+  }
+
+  @override
+  String get consentAcceptedMessage => 'Request accepted';
+
+  @override
+  String get consentRejectedMessage => 'Request rejected';
+
+  @override
+  String get consentRevokedMessage => 'Access revoked';
+
+  @override
+  String get consentStatusPending => 'Pending';
+
+  @override
+  String get consentStatusAccepted => 'Has access';
+
+  @override
+  String get consentStatusRejected => 'Rejected';
+
+  @override
+  String get consentStatusRevoked => 'Revoked';
+
+  @override
+  String get consentStatusClosed => 'Closed';
+
+  @override
+  String get veterinaryHomeSubtitle =>
+      'An overview of your clients and their animals.';
+
+  @override
+  String get veterinaryRequestAccess => 'Request access';
+
+  @override
+  String get veterinaryReviewRecords => 'Review records';
+
+  @override
+  String get veterinarySelectClient => 'Client';
+
+  @override
+  String get veterinaryAllClients => 'All clients';
+
+  @override
+  String get veterinaryMetricClients => 'Clients';
+
+  @override
+  String get veterinaryMetricAttention => 'Need attention';
+
+  @override
+  String get veterinaryMetricRecords => 'Clinical records';
+
+  @override
+  String get veterinaryMetricFollowUps => 'Pending follow-ups';
+
+  @override
+  String get veterinaryMetricUpcoming => 'Upcoming activities';
+
+  @override
+  String get veterinaryOverviewTitle => 'Your clients';
+
+  @override
+  String get veterinaryViewAll => 'View all';
+
+  @override
+  String get veterinaryClientsTitle => 'Clients';
+
+  @override
+  String get veterinaryClientsSubtitle =>
+      'Ranchers whose animals you look after.';
+
+  @override
+  String get veterinaryClientsEmpty =>
+      'You have no clients yet. Ask a rancher for access to start.';
+
+  @override
+  String get veterinaryAddClientSubtitle =>
+      'Ask a rancher for access to see their farms and animals. They decide whether to accept.';
+
+  @override
+  String get veterinarySearchRanchers => 'Search by name or username';
+
+  @override
+  String get veterinaryNoRanchers => 'No ranchers available to ask.';
+
+  @override
+  String get veterinaryRequestSent =>
+      'Request sent. You will see their data once they accept.';
+
+  @override
+  String get veterinaryWaitingAcceptance =>
+      'Waiting for the rancher to accept.';
+
+  @override
+  String get veterinaryRequestClosed => 'The rancher did not grant access.';
+
+  @override
+  String get veterinaryWithdrawRequest => 'Withdraw request';
+
+  @override
+  String veterinaryConfirmWithdraw(String name) {
+    return 'Withdraw your request to $name?';
+  }
+
+  @override
+  String get veterinaryRemoveClient => 'Remove client';
+
+  @override
+  String veterinaryConfirmRemove(String name) {
+    return 'Remove $name from your clients? You will stop seeing their farms, animals and records.';
+  }
+
+  @override
+  String get veterinaryNoAlerts => 'No alerts';
+
+  @override
+  String get veterinaryNoFarms => 'No farms';
+
+  @override
+  String get veterinaryViewPatients => 'View patients';
+
+  @override
+  String veterinaryFarmsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count farms',
+      one: '1 farm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String veterinaryAnimalsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count animals',
+      one: '1 animal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String veterinaryAlertsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alerts',
+      one: '1 alert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String veterinarySpeciesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count species',
+      one: '1 species',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String veterinaryRecordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String veterinaryFollowUpsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count follow-ups',
+      one: '1 follow-up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String veterinaryRanchersFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ranchers found',
+      one: '1 rancher found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get veterinaryPatientsPickClient =>
+      'Add a client to see their patients.';
+
+  @override
+  String veterinaryPatientsContext(String farms, String animals) {
+    return '$farms · $animals shown';
+  }
+
+  @override
+  String get veterinaryPatientsEmpty => 'No patients match.';
+
+  @override
+  String get veterinarySearchPatients => 'Search by name, tag or breed';
+
+  @override
+  String get veterinaryViewHistory => 'View history';
+
+  @override
+  String get veterinaryHistoryTitle => 'Clinical history';
+
+  @override
+  String get veterinaryHistoryRecordsTitle => 'Health records';
+
+  @override
+  String get veterinaryHistoryEmpty => 'This animal has no health records yet.';
+
+  @override
+  String get veterinaryHistoryActivitiesTitle => 'Client activities';
+
+  @override
+  String get veterinaryHistoryActivitiesEmpty =>
+      'No activities scheduled for this client.';
+
+  @override
+  String get veterinaryHistoryNewRecord => 'New record';
+
+  @override
+  String get veterinaryHistoryNewActivity => 'New activity';
+
+  @override
+  String get veterinaryHistoryNotFound => 'This animal is not available.';
+
+  @override
+  String veterinaryWeightKg(String weight) {
+    return '$weight kg';
+  }
+
+  @override
+  String get veterinaryAnimalStatusHealthy => 'Healthy';
+
+  @override
+  String get veterinaryAnimalStatusObservation => 'Under observation';
+
+  @override
+  String get veterinaryAnimalStatusInTreatment => 'In treatment';
+
+  @override
+  String get veterinaryAnimalStatusSold => 'Sold';
+
+  @override
+  String get veterinaryAnimalStatusArchived => 'Archived';
 }
