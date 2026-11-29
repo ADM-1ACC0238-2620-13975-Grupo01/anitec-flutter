@@ -234,7 +234,6 @@
   "analyticsHerdStatus": "Estado del hato",
   "analyticsRecordsByType": "Registros por tipo",
   "analyticsAnimalsBySpecies": "Animales por especie",
-  "analyticsChartTable": "Valores del gráfico",
   "analyticsRecordsOverTime": "Registros sanitarios en el tiempo",
   "analyticsFinances": "Ingresos y egresos",
   "analyticsVisitsByHerd": "Atenciones sanitarias por finca",

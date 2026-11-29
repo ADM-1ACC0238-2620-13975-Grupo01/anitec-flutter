@@ -248,7 +248,6 @@
   "analyticsHerdStatus": "Herd status",
   "analyticsRecordsByType": "Records by type",
   "analyticsAnimalsBySpecies": "Animals by species",
-  "analyticsChartTable": "Values of the chart",
   "analyticsRecordsOverTime": "Health records over time",
   "analyticsFinances": "Income and expenses",
   "analyticsVisitsByHerd": "Health visits by farm",

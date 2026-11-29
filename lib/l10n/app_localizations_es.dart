@@ -748,9 +748,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get analyticsAnimalsBySpecies => 'Animales por especie';
 
   @override
-  String get analyticsChartTable => 'Valores del gráfico';
-
-  @override
   String get analyticsRecordsOverTime => 'Registros sanitarios en el tiempo';
 
   @override
