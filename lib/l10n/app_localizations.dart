@@ -1052,6 +1052,876 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount'**
   String get fieldAmount;
+
+  /// No description provided for @livestockSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get livestockSave;
+
+  /// No description provided for @livestockEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get livestockEdit;
+
+  /// No description provided for @livestockDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get livestockDelete;
+
+  /// No description provided for @livestockSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get livestockSearch;
+
+  /// No description provided for @livestockConfirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm deletion'**
+  String get livestockConfirmDeleteTitle;
+
+  /// No description provided for @livestockSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by code, name, species, breed, farm or status'**
+  String get livestockSearchHint;
+
+  /// No description provided for @livestockFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get livestockFilters;
+
+  /// No description provided for @livestockFilterHerd.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get livestockFilterHerd;
+
+  /// No description provided for @livestockFilterCorral.
+  ///
+  /// In en, this message translates to:
+  /// **'Corral'**
+  String get livestockFilterCorral;
+
+  /// No description provided for @livestockFilterSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal type'**
+  String get livestockFilterSpecies;
+
+  /// No description provided for @livestockFilterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get livestockFilterStatus;
+
+  /// No description provided for @livestockAllHerds.
+  ///
+  /// In en, this message translates to:
+  /// **'All farms'**
+  String get livestockAllHerds;
+
+  /// No description provided for @livestockAllCorrals.
+  ///
+  /// In en, this message translates to:
+  /// **'All corrals'**
+  String get livestockAllCorrals;
+
+  /// No description provided for @livestockAllSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get livestockAllSpecies;
+
+  /// No description provided for @livestockAllStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'All statuses'**
+  String get livestockAllStatuses;
+
+  /// No description provided for @livestockClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get livestockClearFilters;
+
+  /// No description provided for @livestockAnimalsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} animals'**
+  String livestockAnimalsCount(int shown, int total);
+
+  /// No description provided for @livestockAnimalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No animals registered yet.'**
+  String get livestockAnimalsEmpty;
+
+  /// No description provided for @livestockAnimalsEmptySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No animals match your search.'**
+  String get livestockAnimalsEmptySearch;
+
+  /// No description provided for @livestockAnimalsArchivedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no archived animals.'**
+  String get livestockAnimalsArchivedEmpty;
+
+  /// No description provided for @livestockAnimalsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New animal'**
+  String get livestockAnimalsNew;
+
+  /// No description provided for @livestockTabActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get livestockTabActive;
+
+  /// No description provided for @livestockTabArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({count})'**
+  String livestockTabArchived(int count);
+
+  /// No description provided for @livestockSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String livestockSelectedCount(int count);
+
+  /// No description provided for @livestockSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get livestockSelectAll;
+
+  /// No description provided for @livestockClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get livestockClearSelection;
+
+  /// No description provided for @livestockChangeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Change status'**
+  String get livestockChangeStatus;
+
+  /// No description provided for @livestockArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get livestockArchive;
+
+  /// No description provided for @livestockRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore to the herd'**
+  String get livestockRestore;
+
+  /// No description provided for @livestockArchiveSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive selected'**
+  String get livestockArchiveSelected;
+
+  /// No description provided for @livestockRestoreSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore selected (change status)'**
+  String get livestockRestoreSelected;
+
+  /// No description provided for @livestockDeleteSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete selected'**
+  String get livestockDeleteSelected;
+
+  /// No description provided for @livestockStatusDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set status for selected animals'**
+  String get livestockStatusDialogTitle;
+
+  /// No description provided for @livestockConfirmDeleteOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}? This cannot be undone.'**
+  String livestockConfirmDeleteOne(String name);
+
+  /// No description provided for @livestockConfirmDeleteMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {count} animals? This cannot be undone.'**
+  String livestockConfirmDeleteMany(int count);
+
+  /// No description provided for @livestockConfirmStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {count} animals as {status}?'**
+  String livestockConfirmStatus(int count, String status);
+
+  /// No description provided for @livestockConfirmArchiveOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {name}? The record and its history are kept, but it leaves the herd counts. You can restore it later.'**
+  String livestockConfirmArchiveOne(String name);
+
+  /// No description provided for @livestockConfirmArchiveMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {count} animals? Their records and history are kept, but they leave the herd counts. You can restore them later.'**
+  String livestockConfirmArchiveMany(int count);
+
+  /// No description provided for @livestockSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get livestockSaved;
+
+  /// No description provided for @livestockArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived. You can find it under Archived.'**
+  String get livestockArchived;
+
+  /// No description provided for @livestockRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored to the herd as healthy.'**
+  String get livestockRestored;
+
+  /// No description provided for @livestockDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted.'**
+  String get livestockDeleted;
+
+  /// No description provided for @livestockPendingSelectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals waiting to sync cannot be changed yet.'**
+  String get livestockPendingSelectHint;
+
+  /// No description provided for @livestockDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal record'**
+  String get livestockDetailTitle;
+
+  /// No description provided for @livestockNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get livestockNoPhoto;
+
+  /// No description provided for @livestockNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This animal is not available.'**
+  String get livestockNotFound;
+
+  /// No description provided for @livestockFieldTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get livestockFieldTag;
+
+  /// No description provided for @livestockFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get livestockFieldName;
+
+  /// No description provided for @livestockFieldSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal type'**
+  String get livestockFieldSpecies;
+
+  /// No description provided for @livestockFieldBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed'**
+  String get livestockFieldBreed;
+
+  /// No description provided for @livestockFieldGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get livestockFieldGender;
+
+  /// No description provided for @livestockFieldBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date'**
+  String get livestockFieldBirthDate;
+
+  /// No description provided for @livestockFieldWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get livestockFieldWeight;
+
+  /// No description provided for @livestockFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get livestockFieldStatus;
+
+  /// No description provided for @livestockFieldHerd.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get livestockFieldHerd;
+
+  /// No description provided for @livestockFieldCorral.
+  ///
+  /// In en, this message translates to:
+  /// **'Corral'**
+  String get livestockFieldCorral;
+
+  /// No description provided for @livestockFieldSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get livestockFieldSource;
+
+  /// No description provided for @livestockFieldAgeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate age'**
+  String get livestockFieldAgeRange;
+
+  /// No description provided for @livestockFieldPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get livestockFieldPhoto;
+
+  /// No description provided for @livestockNoBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get livestockNoBirthDate;
+
+  /// No description provided for @livestockNoCorral.
+  ///
+  /// In en, this message translates to:
+  /// **'No corral'**
+  String get livestockNoCorral;
+
+  /// No description provided for @livestockSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get livestockSelect;
+
+  /// No description provided for @livestockFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Register animal'**
+  String get livestockFormNew;
+
+  /// No description provided for @livestockFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit animal'**
+  String get livestockFormEdit;
+
+  /// No description provided for @livestockFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the record to start tracking this animal.'**
+  String get livestockFormSubtitle;
+
+  /// No description provided for @livestockModeIndividual.
+  ///
+  /// In en, this message translates to:
+  /// **'Individual'**
+  String get livestockModeIndividual;
+
+  /// No description provided for @livestockModeBulk.
+  ///
+  /// In en, this message translates to:
+  /// **'Several (corral)'**
+  String get livestockModeBulk;
+
+  /// No description provided for @livestockQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of animals'**
+  String get livestockQuantity;
+
+  /// No description provided for @livestockBulkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One record is created per animal, with a code generated from the corral name.'**
+  String get livestockBulkHint;
+
+  /// No description provided for @livestockBatchName.
+  ///
+  /// In en, this message translates to:
+  /// **'Base name (optional)'**
+  String get livestockBatchName;
+
+  /// No description provided for @livestockBatchNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. polloComercio'**
+  String get livestockBatchNamePlaceholder;
+
+  /// No description provided for @livestockBatchNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each animal gets this name followed by a number (polloComercio-001, polloComercio-002…). Leave it empty to use the generated code.'**
+  String get livestockBatchNameHint;
+
+  /// No description provided for @livestockBatchNamePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Names: {first} … {last}. The numbering continues after the last one already used.'**
+  String livestockBatchNamePreview(String first, String last);
+
+  /// No description provided for @livestockBatchNamePreviewOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: {name}'**
+  String livestockBatchNamePreviewOne(String name);
+
+  /// No description provided for @livestockBulkPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We recommend a photo of the corral with all the animals, not of a single one.'**
+  String get livestockBulkPhotoHint;
+
+  /// No description provided for @livestockNoCorralsForHerd.
+  ///
+  /// In en, this message translates to:
+  /// **'This farm has no corrals yet.'**
+  String get livestockNoCorralsForHerd;
+
+  /// No description provided for @livestockCreateCorral.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a corral'**
+  String get livestockCreateCorral;
+
+  /// No description provided for @livestockChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get livestockChooseDate;
+
+  /// No description provided for @livestockClearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get livestockClearDate;
+
+  /// No description provided for @livestockInvalidWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid weight'**
+  String get livestockInvalidWeight;
+
+  /// No description provided for @livestockErrorPlacement.
+  ///
+  /// In en, this message translates to:
+  /// **'The corral does not belong to the selected farm.'**
+  String get livestockErrorPlacement;
+
+  /// No description provided for @livestockErrorBatchSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 1 and 500.'**
+  String get livestockErrorBatchSize;
+
+  /// No description provided for @livestockSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. It will be sent when you are back online.'**
+  String get livestockSavedOffline;
+
+  /// No description provided for @livestockBatchCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 animal registered.} other{{count} animals registered.}}'**
+  String livestockBatchCreated(int count);
+
+  /// No description provided for @livestockPhotoTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get livestockPhotoTake;
+
+  /// No description provided for @livestockPhotoChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get livestockPhotoChoose;
+
+  /// No description provided for @livestockPhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get livestockPhotoRemove;
+
+  /// No description provided for @livestockPhotoUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo…'**
+  String get livestockPhotoUploading;
+
+  /// No description provided for @livestockPhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be uploaded. Try again.'**
+  String get livestockPhotoError;
+
+  /// No description provided for @livestockPhotoCameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission was denied. You can still choose a photo from the gallery.'**
+  String get livestockPhotoCameraDenied;
+
+  /// No description provided for @livestockPhotoCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera is available on this device.'**
+  String get livestockPhotoCameraUnavailable;
+
+  /// No description provided for @livestockStatusHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get livestockStatusHealthy;
+
+  /// No description provided for @livestockStatusObservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Under observation'**
+  String get livestockStatusObservation;
+
+  /// No description provided for @livestockStatusInTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'In treatment'**
+  String get livestockStatusInTreatment;
+
+  /// No description provided for @livestockStatusSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get livestockStatusSold;
+
+  /// No description provided for @livestockStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get livestockStatusArchived;
+
+  /// No description provided for @livestockSpeciesCattle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cattle'**
+  String get livestockSpeciesCattle;
+
+  /// No description provided for @livestockSpeciesSheep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheep'**
+  String get livestockSpeciesSheep;
+
+  /// No description provided for @livestockSpeciesGoat.
+  ///
+  /// In en, this message translates to:
+  /// **'Goat'**
+  String get livestockSpeciesGoat;
+
+  /// No description provided for @livestockSpeciesPig.
+  ///
+  /// In en, this message translates to:
+  /// **'Pig'**
+  String get livestockSpeciesPig;
+
+  /// No description provided for @livestockSpeciesHorse.
+  ///
+  /// In en, this message translates to:
+  /// **'Horse'**
+  String get livestockSpeciesHorse;
+
+  /// No description provided for @livestockSpeciesChicken.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken'**
+  String get livestockSpeciesChicken;
+
+  /// No description provided for @livestockSpeciesDuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Duck'**
+  String get livestockSpeciesDuck;
+
+  /// No description provided for @livestockSpeciesHen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hen'**
+  String get livestockSpeciesHen;
+
+  /// No description provided for @livestockSpeciesTurkey.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkey'**
+  String get livestockSpeciesTurkey;
+
+  /// No description provided for @livestockSpeciesGuineaPig.
+  ///
+  /// In en, this message translates to:
+  /// **'Guinea pig'**
+  String get livestockSpeciesGuineaPig;
+
+  /// No description provided for @livestockSpeciesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get livestockSpeciesOther;
+
+  /// No description provided for @livestockGenderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get livestockGenderFemale;
+
+  /// No description provided for @livestockGenderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get livestockGenderMale;
+
+  /// No description provided for @livestockGenderMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get livestockGenderMixed;
+
+  /// No description provided for @livestockSourcePurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get livestockSourcePurchased;
+
+  /// No description provided for @livestockSourceBornOnFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Born on the farm'**
+  String get livestockSourceBornOnFarm;
+
+  /// No description provided for @livestockSourceDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation'**
+  String get livestockSourceDonation;
+
+  /// No description provided for @livestockSourceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get livestockSourceOther;
+
+  /// No description provided for @livestockAgeYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Young'**
+  String get livestockAgeYoung;
+
+  /// No description provided for @livestockAgeJuvenile.
+  ///
+  /// In en, this message translates to:
+  /// **'Juvenile'**
+  String get livestockAgeJuvenile;
+
+  /// No description provided for @livestockAgeAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get livestockAgeAdult;
+
+  /// No description provided for @livestockHerdTypePoultry.
+  ///
+  /// In en, this message translates to:
+  /// **'Poultry'**
+  String get livestockHerdTypePoultry;
+
+  /// No description provided for @livestockHerdsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farms'**
+  String get livestockHerdsTitle;
+
+  /// No description provided for @livestockHerdsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your farms and livestock units.'**
+  String get livestockHerdsSubtitle;
+
+  /// No description provided for @livestockHerdsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No farms registered yet.'**
+  String get livestockHerdsEmpty;
+
+  /// No description provided for @livestockHerdsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New farm'**
+  String get livestockHerdsNew;
+
+  /// No description provided for @livestockHerdFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New farm'**
+  String get livestockHerdFormNew;
+
+  /// No description provided for @livestockHerdFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit farm'**
+  String get livestockHerdFormEdit;
+
+  /// No description provided for @livestockHerdFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farms group your corrals and animals.'**
+  String get livestockHerdFormSubtitle;
+
+  /// No description provided for @livestockHerdName.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm name'**
+  String get livestockHerdName;
+
+  /// No description provided for @livestockHerdLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get livestockHerdLocation;
+
+  /// No description provided for @livestockHerdOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get livestockHerdOwner;
+
+  /// No description provided for @livestockHerdMainType.
+  ///
+  /// In en, this message translates to:
+  /// **'Main livestock'**
+  String get livestockHerdMainType;
+
+  /// No description provided for @livestockHerdConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the farm {name}?'**
+  String livestockHerdConfirmDelete(String name);
+
+  /// No description provided for @livestockHerdDeleteBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This farm still has corrals or animals. Move or delete them first.'**
+  String get livestockHerdDeleteBlocked;
+
+  /// No description provided for @livestockCountCorrals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 corral} other{{count} corrals}}'**
+  String livestockCountCorrals(int count);
+
+  /// No description provided for @livestockCountAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 animal} other{{count} animals}}'**
+  String livestockCountAnimals(int count);
+
+  /// No description provided for @livestockCorralsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrals'**
+  String get livestockCorralsTitle;
+
+  /// No description provided for @livestockCorralsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage the physical corrals inside your farms.'**
+  String get livestockCorralsSubtitle;
+
+  /// No description provided for @livestockCorralsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No corrals registered yet.'**
+  String get livestockCorralsEmpty;
+
+  /// No description provided for @livestockCorralsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New corral'**
+  String get livestockCorralsNew;
+
+  /// No description provided for @livestockCorralFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New corral'**
+  String get livestockCorralFormNew;
+
+  /// No description provided for @livestockCorralFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit corral'**
+  String get livestockCorralFormEdit;
+
+  /// No description provided for @livestockCorralFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals are registered inside a corral.'**
+  String get livestockCorralFormSubtitle;
+
+  /// No description provided for @livestockCorralName.
+  ///
+  /// In en, this message translates to:
+  /// **'Corral name'**
+  String get livestockCorralName;
+
+  /// No description provided for @livestockCorralHerd.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get livestockCorralHerd;
+
+  /// No description provided for @livestockCorralNoHerds.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a farm first to add corrals.'**
+  String get livestockCorralNoHerds;
+
+  /// No description provided for @livestockCorralConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the corral {name}?'**
+  String livestockCorralConfirmDelete(String name);
+
+  /// No description provided for @livestockCorralConfirmDeleteWithAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the corral {name}? Its {count} animals will be left without a corral.'**
+  String livestockCorralConfirmDeleteWithAnimals(String name, int count);
 }
 
 class _AppLocalizationsDelegate

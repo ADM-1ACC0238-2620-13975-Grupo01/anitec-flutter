@@ -10,10 +10,15 @@ enum AnimalStatus {
 
   /// Left the active herd but its record is kept; it does not count in the dashboard.
   archived('Archivado', {'archived'}),
+
   /// Empty or unrecognized status from the API.
   unknown('', {});
 
   const AnimalStatus(this.apiValue, this._aliases);
+
+  /// Statuses a rancher can choose from, in the order the web shows them. Archived is set with its own
+  /// action, not from the picker.
+  static const selectable = [healthy, observation, inTreatment, sold];
 
   /// Spanish text sent to the API.
   final String apiValue;

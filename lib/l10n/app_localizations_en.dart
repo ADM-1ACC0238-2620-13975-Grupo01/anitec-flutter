@@ -530,4 +530,504 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldAmount => 'Amount';
+
+  @override
+  String get livestockSave => 'Save';
+
+  @override
+  String get livestockEdit => 'Edit';
+
+  @override
+  String get livestockDelete => 'Delete';
+
+  @override
+  String get livestockSearch => 'Search';
+
+  @override
+  String get livestockConfirmDeleteTitle => 'Confirm deletion';
+
+  @override
+  String get livestockSearchHint =>
+      'Search by code, name, species, breed, farm or status';
+
+  @override
+  String get livestockFilters => 'Filters';
+
+  @override
+  String get livestockFilterHerd => 'Farm';
+
+  @override
+  String get livestockFilterCorral => 'Corral';
+
+  @override
+  String get livestockFilterSpecies => 'Animal type';
+
+  @override
+  String get livestockFilterStatus => 'Status';
+
+  @override
+  String get livestockAllHerds => 'All farms';
+
+  @override
+  String get livestockAllCorrals => 'All corrals';
+
+  @override
+  String get livestockAllSpecies => 'All types';
+
+  @override
+  String get livestockAllStatuses => 'All statuses';
+
+  @override
+  String get livestockClearFilters => 'Clear filters';
+
+  @override
+  String livestockAnimalsCount(int shown, int total) {
+    return '$shown of $total animals';
+  }
+
+  @override
+  String get livestockAnimalsEmpty => 'No animals registered yet.';
+
+  @override
+  String get livestockAnimalsEmptySearch => 'No animals match your search.';
+
+  @override
+  String get livestockAnimalsArchivedEmpty => 'There are no archived animals.';
+
+  @override
+  String get livestockAnimalsNew => 'New animal';
+
+  @override
+  String get livestockTabActive => 'Active';
+
+  @override
+  String livestockTabArchived(int count) {
+    return 'Archived ($count)';
+  }
+
+  @override
+  String livestockSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get livestockSelectAll => 'Select all';
+
+  @override
+  String get livestockClearSelection => 'Clear selection';
+
+  @override
+  String get livestockChangeStatus => 'Change status';
+
+  @override
+  String get livestockArchive => 'Archive';
+
+  @override
+  String get livestockRestore => 'Restore to the herd';
+
+  @override
+  String get livestockArchiveSelected => 'Archive selected';
+
+  @override
+  String get livestockRestoreSelected => 'Restore selected (change status)';
+
+  @override
+  String get livestockDeleteSelected => 'Delete selected';
+
+  @override
+  String get livestockStatusDialogTitle => 'Set status for selected animals';
+
+  @override
+  String livestockConfirmDeleteOne(String name) {
+    return 'Delete $name? This cannot be undone.';
+  }
+
+  @override
+  String livestockConfirmDeleteMany(int count) {
+    return 'Delete $count animals? This cannot be undone.';
+  }
+
+  @override
+  String livestockConfirmStatus(int count, String status) {
+    return 'Mark $count animals as $status?';
+  }
+
+  @override
+  String livestockConfirmArchiveOne(String name) {
+    return 'Archive $name? The record and its history are kept, but it leaves the herd counts. You can restore it later.';
+  }
+
+  @override
+  String livestockConfirmArchiveMany(int count) {
+    return 'Archive $count animals? Their records and history are kept, but they leave the herd counts. You can restore them later.';
+  }
+
+  @override
+  String get livestockSaved => 'Changes saved.';
+
+  @override
+  String get livestockArchived => 'Archived. You can find it under Archived.';
+
+  @override
+  String get livestockRestored => 'Restored to the herd as healthy.';
+
+  @override
+  String get livestockDeleted => 'Deleted.';
+
+  @override
+  String get livestockPendingSelectHint =>
+      'Animals waiting to sync cannot be changed yet.';
+
+  @override
+  String get livestockDetailTitle => 'Animal record';
+
+  @override
+  String get livestockNoPhoto => 'No photo';
+
+  @override
+  String get livestockNotFound => 'This animal is not available.';
+
+  @override
+  String get livestockFieldTag => 'Code';
+
+  @override
+  String get livestockFieldName => 'Name';
+
+  @override
+  String get livestockFieldSpecies => 'Animal type';
+
+  @override
+  String get livestockFieldBreed => 'Breed';
+
+  @override
+  String get livestockFieldGender => 'Sex';
+
+  @override
+  String get livestockFieldBirthDate => 'Birth date';
+
+  @override
+  String get livestockFieldWeight => 'Weight (kg)';
+
+  @override
+  String get livestockFieldStatus => 'Status';
+
+  @override
+  String get livestockFieldHerd => 'Farm';
+
+  @override
+  String get livestockFieldCorral => 'Corral';
+
+  @override
+  String get livestockFieldSource => 'Origin';
+
+  @override
+  String get livestockFieldAgeRange => 'Approximate age';
+
+  @override
+  String get livestockFieldPhoto => 'Photo';
+
+  @override
+  String get livestockNoBirthDate => 'No date';
+
+  @override
+  String get livestockNoCorral => 'No corral';
+
+  @override
+  String get livestockSelect => 'Select';
+
+  @override
+  String get livestockFormNew => 'Register animal';
+
+  @override
+  String get livestockFormEdit => 'Edit animal';
+
+  @override
+  String get livestockFormSubtitle =>
+      'Complete the record to start tracking this animal.';
+
+  @override
+  String get livestockModeIndividual => 'Individual';
+
+  @override
+  String get livestockModeBulk => 'Several (corral)';
+
+  @override
+  String get livestockQuantity => 'Number of animals';
+
+  @override
+  String get livestockBulkHint =>
+      'One record is created per animal, with a code generated from the corral name.';
+
+  @override
+  String get livestockBatchName => 'Base name (optional)';
+
+  @override
+  String get livestockBatchNamePlaceholder => 'e.g. polloComercio';
+
+  @override
+  String get livestockBatchNameHint =>
+      'Each animal gets this name followed by a number (polloComercio-001, polloComercio-002…). Leave it empty to use the generated code.';
+
+  @override
+  String livestockBatchNamePreview(String first, String last) {
+    return 'Names: $first … $last. The numbering continues after the last one already used.';
+  }
+
+  @override
+  String livestockBatchNamePreviewOne(String name) {
+    return 'Name: $name';
+  }
+
+  @override
+  String get livestockBulkPhotoHint =>
+      'We recommend a photo of the corral with all the animals, not of a single one.';
+
+  @override
+  String get livestockNoCorralsForHerd => 'This farm has no corrals yet.';
+
+  @override
+  String get livestockCreateCorral => 'Create a corral';
+
+  @override
+  String get livestockChooseDate => 'Choose date';
+
+  @override
+  String get livestockClearDate => 'Clear date';
+
+  @override
+  String get livestockInvalidWeight => 'Enter a valid weight';
+
+  @override
+  String get livestockErrorPlacement =>
+      'The corral does not belong to the selected farm.';
+
+  @override
+  String get livestockErrorBatchSize => 'Enter a number between 1 and 500.';
+
+  @override
+  String get livestockSavedOffline =>
+      'Saved on this device. It will be sent when you are back online.';
+
+  @override
+  String livestockBatchCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count animals registered.',
+      one: '1 animal registered.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livestockPhotoTake => 'Take photo';
+
+  @override
+  String get livestockPhotoChoose => 'Choose from gallery';
+
+  @override
+  String get livestockPhotoRemove => 'Remove photo';
+
+  @override
+  String get livestockPhotoUploading => 'Uploading photo…';
+
+  @override
+  String get livestockPhotoError =>
+      'The photo could not be uploaded. Try again.';
+
+  @override
+  String get livestockPhotoCameraDenied =>
+      'Camera permission was denied. You can still choose a photo from the gallery.';
+
+  @override
+  String get livestockPhotoCameraUnavailable =>
+      'No camera is available on this device.';
+
+  @override
+  String get livestockStatusHealthy => 'Healthy';
+
+  @override
+  String get livestockStatusObservation => 'Under observation';
+
+  @override
+  String get livestockStatusInTreatment => 'In treatment';
+
+  @override
+  String get livestockStatusSold => 'Sold';
+
+  @override
+  String get livestockStatusArchived => 'Archived';
+
+  @override
+  String get livestockSpeciesCattle => 'Cattle';
+
+  @override
+  String get livestockSpeciesSheep => 'Sheep';
+
+  @override
+  String get livestockSpeciesGoat => 'Goat';
+
+  @override
+  String get livestockSpeciesPig => 'Pig';
+
+  @override
+  String get livestockSpeciesHorse => 'Horse';
+
+  @override
+  String get livestockSpeciesChicken => 'Chicken';
+
+  @override
+  String get livestockSpeciesDuck => 'Duck';
+
+  @override
+  String get livestockSpeciesHen => 'Hen';
+
+  @override
+  String get livestockSpeciesTurkey => 'Turkey';
+
+  @override
+  String get livestockSpeciesGuineaPig => 'Guinea pig';
+
+  @override
+  String get livestockSpeciesOther => 'Other';
+
+  @override
+  String get livestockGenderFemale => 'Female';
+
+  @override
+  String get livestockGenderMale => 'Male';
+
+  @override
+  String get livestockGenderMixed => 'Mixed';
+
+  @override
+  String get livestockSourcePurchased => 'Purchased';
+
+  @override
+  String get livestockSourceBornOnFarm => 'Born on the farm';
+
+  @override
+  String get livestockSourceDonation => 'Donation';
+
+  @override
+  String get livestockSourceOther => 'Other';
+
+  @override
+  String get livestockAgeYoung => 'Young';
+
+  @override
+  String get livestockAgeJuvenile => 'Juvenile';
+
+  @override
+  String get livestockAgeAdult => 'Adult';
+
+  @override
+  String get livestockHerdTypePoultry => 'Poultry';
+
+  @override
+  String get livestockHerdsTitle => 'Farms';
+
+  @override
+  String get livestockHerdsSubtitle => 'Manage your farms and livestock units.';
+
+  @override
+  String get livestockHerdsEmpty => 'No farms registered yet.';
+
+  @override
+  String get livestockHerdsNew => 'New farm';
+
+  @override
+  String get livestockHerdFormNew => 'New farm';
+
+  @override
+  String get livestockHerdFormEdit => 'Edit farm';
+
+  @override
+  String get livestockHerdFormSubtitle =>
+      'Farms group your corrals and animals.';
+
+  @override
+  String get livestockHerdName => 'Farm name';
+
+  @override
+  String get livestockHerdLocation => 'Location';
+
+  @override
+  String get livestockHerdOwner => 'Owner';
+
+  @override
+  String get livestockHerdMainType => 'Main livestock';
+
+  @override
+  String livestockHerdConfirmDelete(String name) {
+    return 'Delete the farm $name?';
+  }
+
+  @override
+  String get livestockHerdDeleteBlocked =>
+      'This farm still has corrals or animals. Move or delete them first.';
+
+  @override
+  String livestockCountCorrals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corrals',
+      one: '1 corral',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String livestockCountAnimals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count animals',
+      one: '1 animal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get livestockCorralsTitle => 'Corrals';
+
+  @override
+  String get livestockCorralsSubtitle =>
+      'Manage the physical corrals inside your farms.';
+
+  @override
+  String get livestockCorralsEmpty => 'No corrals registered yet.';
+
+  @override
+  String get livestockCorralsNew => 'New corral';
+
+  @override
+  String get livestockCorralFormNew => 'New corral';
+
+  @override
+  String get livestockCorralFormEdit => 'Edit corral';
+
+  @override
+  String get livestockCorralFormSubtitle =>
+      'Animals are registered inside a corral.';
+
+  @override
+  String get livestockCorralName => 'Corral name';
+
+  @override
+  String get livestockCorralHerd => 'Farm';
+
+  @override
+  String get livestockCorralNoHerds => 'Create a farm first to add corrals.';
+
+  @override
+  String livestockCorralConfirmDelete(String name) {
+    return 'Delete the corral $name?';
+  }
+
+  @override
+  String livestockCorralConfirmDeleteWithAnimals(String name, int count) {
+    return 'Delete the corral $name? Its $count animals will be left without a corral.';
+  }
 }
