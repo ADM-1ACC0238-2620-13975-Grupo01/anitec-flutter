@@ -878,6 +878,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pending sync'**
   String get recordPendingSync;
+
+  /// No description provided for @conflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This item changed somewhere else'**
+  String get conflictTitle;
+
+  /// No description provided for @conflictBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was changed after you opened it. These are the fields that differ. Choose which version to keep.'**
+  String get conflictBody;
+
+  /// No description provided for @conflictMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours'**
+  String get conflictMine;
+
+  /// No description provided for @conflictServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get conflictServer;
+
+  /// No description provided for @conflictKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get conflictKeepMine;
+
+  /// No description provided for @conflictUseServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the server\'s version'**
+  String get conflictUseServer;
+
+  /// No description provided for @fieldTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get fieldTag;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Species'**
+  String get fieldSpecies;
+
+  /// No description provided for @fieldBreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Breed'**
+  String get fieldBreed;
+
+  /// No description provided for @fieldGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get fieldGender;
+
+  /// No description provided for @fieldBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date'**
+  String get fieldBirthDate;
+
+  /// No description provided for @fieldWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get fieldWeight;
+
+  /// No description provided for @fieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get fieldStatus;
+
+  /// No description provided for @fieldSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get fieldSource;
+
+  /// No description provided for @fieldAgeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Age range'**
+  String get fieldAgeRange;
+
+  /// No description provided for @fieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get fieldType;
+
+  /// No description provided for @fieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get fieldDate;
+
+  /// No description provided for @fieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fieldDescription;
+
+  /// No description provided for @fieldVeterinarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Veterinarian'**
+  String get fieldVeterinarian;
+
+  /// No description provided for @fieldDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis'**
+  String get fieldDiagnosis;
+
+  /// No description provided for @fieldTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'Treatment'**
+  String get fieldTreatment;
+
+  /// No description provided for @fieldPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get fieldPrescription;
+
+  /// No description provided for @fieldFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up notes'**
+  String get fieldFollowUp;
+
+  /// No description provided for @fieldNextDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due date'**
+  String get fieldNextDueDate;
+
+  /// No description provided for @fieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get fieldTitle;
+
+  /// No description provided for @fieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get fieldPriority;
+
+  /// No description provided for @fieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// No description provided for @fieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get fieldAmount;
 }
 
 class _AppLocalizationsDelegate

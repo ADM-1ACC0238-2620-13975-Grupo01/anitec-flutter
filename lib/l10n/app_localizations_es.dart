@@ -442,6 +442,94 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recordPendingSync => 'Pendiente de sincronizar';
+
+  @override
+  String get conflictTitle => 'Este elemento cambió en otro lugar';
+
+  @override
+  String get conflictBody =>
+      'Se cambió después de que lo abriste. Estos son los campos que difieren. Elige qué versión conservar.';
+
+  @override
+  String get conflictMine => 'Tuyo';
+
+  @override
+  String get conflictServer => 'Servidor';
+
+  @override
+  String get conflictKeepMine => 'Conservar la mía';
+
+  @override
+  String get conflictUseServer => 'Usar la del servidor';
+
+  @override
+  String get fieldTag => 'Código';
+
+  @override
+  String get fieldName => 'Nombre';
+
+  @override
+  String get fieldSpecies => 'Especie';
+
+  @override
+  String get fieldBreed => 'Raza';
+
+  @override
+  String get fieldGender => 'Sexo';
+
+  @override
+  String get fieldBirthDate => 'Fecha de nacimiento';
+
+  @override
+  String get fieldWeight => 'Peso';
+
+  @override
+  String get fieldStatus => 'Estado';
+
+  @override
+  String get fieldSource => 'Origen';
+
+  @override
+  String get fieldAgeRange => 'Rango de edad';
+
+  @override
+  String get fieldType => 'Tipo';
+
+  @override
+  String get fieldDate => 'Fecha';
+
+  @override
+  String get fieldDescription => 'Descripción';
+
+  @override
+  String get fieldVeterinarian => 'Veterinario';
+
+  @override
+  String get fieldDiagnosis => 'Diagnóstico';
+
+  @override
+  String get fieldTreatment => 'Tratamiento';
+
+  @override
+  String get fieldPrescription => 'Prescripción';
+
+  @override
+  String get fieldFollowUp => 'Notas de seguimiento';
+
+  @override
+  String get fieldNextDueDate => 'Próxima fecha';
+
+  @override
+  String get fieldTitle => 'Título';
+
+  @override
+  String get fieldPriority => 'Prioridad';
+
+  @override
+  String get fieldCategory => 'Categoría';
+
+  @override
+  String get fieldAmount => 'Monto';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

@@ -442,4 +442,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordPendingSync => 'Pending sync';
+
+  @override
+  String get conflictTitle => 'This item changed somewhere else';
+
+  @override
+  String get conflictBody =>
+      'It was changed after you opened it. These are the fields that differ. Choose which version to keep.';
+
+  @override
+  String get conflictMine => 'Yours';
+
+  @override
+  String get conflictServer => 'Server';
+
+  @override
+  String get conflictKeepMine => 'Keep mine';
+
+  @override
+  String get conflictUseServer => 'Use the server\'s version';
+
+  @override
+  String get fieldTag => 'Tag';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldSpecies => 'Species';
+
+  @override
+  String get fieldBreed => 'Breed';
+
+  @override
+  String get fieldGender => 'Gender';
+
+  @override
+  String get fieldBirthDate => 'Birth date';
+
+  @override
+  String get fieldWeight => 'Weight';
+
+  @override
+  String get fieldStatus => 'Status';
+
+  @override
+  String get fieldSource => 'Source';
+
+  @override
+  String get fieldAgeRange => 'Age range';
+
+  @override
+  String get fieldType => 'Type';
+
+  @override
+  String get fieldDate => 'Date';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldVeterinarian => 'Veterinarian';
+
+  @override
+  String get fieldDiagnosis => 'Diagnosis';
+
+  @override
+  String get fieldTreatment => 'Treatment';
+
+  @override
+  String get fieldPrescription => 'Prescription';
+
+  @override
+  String get fieldFollowUp => 'Follow-up notes';
+
+  @override
+  String get fieldNextDueDate => 'Next due date';
+
+  @override
+  String get fieldTitle => 'Title';
+
+  @override
+  String get fieldPriority => 'Priority';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldAmount => 'Amount';
 }
