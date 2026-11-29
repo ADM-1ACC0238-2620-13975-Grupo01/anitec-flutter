@@ -1052,6 +1052,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount'**
   String get fieldAmount;
+
+  /// No description provided for @subscriptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get subscriptionsTitle;
+
+  /// No description provided for @subscriptionsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get subscriptionsCurrent;
+
+  /// No description provided for @subscriptionsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have an active plan yet. Choose one below.'**
+  String get subscriptionsNone;
+
+  /// No description provided for @subscriptionsUnknownPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Active plan'**
+  String get subscriptionsUnknownPlan;
+
+  /// No description provided for @subscriptionsSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String subscriptionsSince(String date);
+
+  /// No description provided for @subscriptionsStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subscriptionsStatusActive;
+
+  /// No description provided for @subscriptionsPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Available plans'**
+  String get subscriptionsPlans;
+
+  /// No description provided for @subscriptionsPlansEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no plans available right now.'**
+  String get subscriptionsPlansEmpty;
+
+  /// No description provided for @subscriptionsPriceMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per month'**
+  String subscriptionsPriceMonth(String price);
+
+  /// No description provided for @subscriptionsAnimalsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal limit: {count}'**
+  String subscriptionsAnimalsLimit(int count);
+
+  /// No description provided for @subscriptionsCurrentPlanTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current plan'**
+  String get subscriptionsCurrentPlanTag;
+
+  /// No description provided for @subscriptionsSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get subscriptionsSubscribe;
+
+  /// No description provided for @subscriptionsSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to this plan'**
+  String get subscriptionsSwitch;
+
+  /// No description provided for @subscriptionsCheckoutNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will pay on Stripe\'s secure page, in your browser. Then you come back to AniTec.'**
+  String get subscriptionsCheckoutNote;
+
+  /// No description provided for @subscriptionsNoBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'No browser is available to complete the payment.'**
+  String get subscriptionsNoBrowser;
+
+  /// No description provided for @subscriptionsPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get subscriptionsPayments;
+
+  /// No description provided for @subscriptionsPaymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no payments yet.'**
+  String get subscriptionsPaymentsEmpty;
+
+  /// No description provided for @subscriptionsPaymentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get subscriptionsPaymentPaid;
+
+  /// No description provided for @subscriptionsPaymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get subscriptionsPaymentPending;
+
+  /// No description provided for @subscriptionsPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get subscriptionsPaymentFailed;
+
+  /// No description provided for @subscriptionsPaymentRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get subscriptionsPaymentRefunded;
+
+  /// No description provided for @subscriptionsPaymentOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get subscriptionsPaymentOther;
+
+  /// No description provided for @subscriptionsResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscriptionsResultTitle;
+
+  /// No description provided for @subscriptionsResultConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your payment…'**
+  String get subscriptionsResultConfirming;
+
+  /// No description provided for @subscriptionsResultSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get subscriptionsResultSuccess;
+
+  /// No description provided for @subscriptionsResultSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plan} plan is now active.'**
+  String subscriptionsResultSuccessBody(String plan);
+
+  /// No description provided for @subscriptionsResultSuccessBodyGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription is now active.'**
+  String get subscriptionsResultSuccessBodyGeneric;
+
+  /// No description provided for @subscriptionsResultCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment cancelled'**
+  String get subscriptionsResultCancelled;
+
+  /// No description provided for @subscriptionsResultCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You were not charged.'**
+  String get subscriptionsResultCancelledBody;
+
+  /// No description provided for @subscriptionsResultMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment could not be identified. Open Subscriptions to check your plan.'**
+  String get subscriptionsResultMissing;
+
+  /// No description provided for @subscriptionsResultNotCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripe has not confirmed this payment yet. If you already paid, try again in a moment.'**
+  String get subscriptionsResultNotCompleted;
+
+  /// No description provided for @subscriptionsResultRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get subscriptionsResultRetry;
+
+  /// No description provided for @subscriptionsResultDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to subscriptions'**
+  String get subscriptionsResultDone;
+
+  /// No description provided for @scannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan animal tag'**
+  String get scannerTitle;
+
+  /// No description provided for @scannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the code on the animal tag (QR or barcode).'**
+  String get scannerHint;
+
+  /// No description provided for @scannerPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is needed to read tag codes. You can also type the code below.'**
+  String get scannerPermission;
+
+  /// No description provided for @scannerDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access was denied. You can allow it, or type the code below.'**
+  String get scannerDenied;
+
+  /// No description provided for @scannerUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is not available on this device. Type the tag code below.'**
+  String get scannerUnavailable;
+
+  /// No description provided for @scannerGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera'**
+  String get scannerGrant;
+
+  /// No description provided for @scannerFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal found'**
+  String get scannerFound;
+
+  /// No description provided for @scannerNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No animal with the code \"{code}\" in your records.'**
+  String scannerNotFound(String code);
+
+  /// No description provided for @scannerOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open record'**
+  String get scannerOpen;
+
+  /// No description provided for @scannerAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get scannerAgain;
+
+  /// No description provided for @scannerManualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type the code'**
+  String get scannerManualTitle;
+
+  /// No description provided for @scannerManualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag code'**
+  String get scannerManualLabel;
+
+  /// No description provided for @scannerLookup.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up'**
+  String get scannerLookup;
+
+  /// No description provided for @scannerStatusHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get scannerStatusHealthy;
+
+  /// No description provided for @scannerStatusObservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Under observation'**
+  String get scannerStatusObservation;
+
+  /// No description provided for @scannerStatusInTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'In treatment'**
+  String get scannerStatusInTreatment;
+
+  /// No description provided for @scannerStatusSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get scannerStatusSold;
+
+  /// No description provided for @scannerStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get scannerStatusArchived;
 }
 
 class _AppLocalizationsDelegate

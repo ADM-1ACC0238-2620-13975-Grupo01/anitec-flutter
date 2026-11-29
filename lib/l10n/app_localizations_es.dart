@@ -530,6 +530,179 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fieldAmount => 'Monto';
+
+  @override
+  String get subscriptionsTitle => 'Suscripciones';
+
+  @override
+  String get subscriptionsCurrent => 'Plan actual';
+
+  @override
+  String get subscriptionsNone =>
+      'Aún no tienes un plan activo. Elige uno abajo.';
+
+  @override
+  String get subscriptionsUnknownPlan => 'Plan activo';
+
+  @override
+  String subscriptionsSince(String date) {
+    return 'Desde $date';
+  }
+
+  @override
+  String get subscriptionsStatusActive => 'Activo';
+
+  @override
+  String get subscriptionsPlans => 'Planes disponibles';
+
+  @override
+  String get subscriptionsPlansEmpty => 'No hay planes disponibles por ahora.';
+
+  @override
+  String subscriptionsPriceMonth(String price) {
+    return '$price al mes';
+  }
+
+  @override
+  String subscriptionsAnimalsLimit(int count) {
+    return 'Límite de animales: $count';
+  }
+
+  @override
+  String get subscriptionsCurrentPlanTag => 'Tu plan actual';
+
+  @override
+  String get subscriptionsSubscribe => 'Suscribirme';
+
+  @override
+  String get subscriptionsSwitch => 'Cambiar a este plan';
+
+  @override
+  String get subscriptionsCheckoutNote =>
+      'Pagarás en la página segura de Stripe, en tu navegador. Después vuelves a AniTec.';
+
+  @override
+  String get subscriptionsNoBrowser =>
+      'No hay un navegador disponible para completar el pago.';
+
+  @override
+  String get subscriptionsPayments => 'Historial de pagos';
+
+  @override
+  String get subscriptionsPaymentsEmpty => 'Aún no hay pagos.';
+
+  @override
+  String get subscriptionsPaymentPaid => 'Pagado';
+
+  @override
+  String get subscriptionsPaymentPending => 'Pendiente';
+
+  @override
+  String get subscriptionsPaymentFailed => 'Fallido';
+
+  @override
+  String get subscriptionsPaymentRefunded => 'Reembolsado';
+
+  @override
+  String get subscriptionsPaymentOther => 'No completado';
+
+  @override
+  String get subscriptionsResultTitle => 'Suscripción';
+
+  @override
+  String get subscriptionsResultConfirming => 'Confirmando tu pago…';
+
+  @override
+  String get subscriptionsResultSuccess => 'Pago confirmado';
+
+  @override
+  String subscriptionsResultSuccessBody(String plan) {
+    return 'Tu plan $plan ya está activo.';
+  }
+
+  @override
+  String get subscriptionsResultSuccessBodyGeneric =>
+      'Tu suscripción ya está activa.';
+
+  @override
+  String get subscriptionsResultCancelled => 'Pago cancelado';
+
+  @override
+  String get subscriptionsResultCancelledBody => 'No se te cobró nada.';
+
+  @override
+  String get subscriptionsResultMissing =>
+      'No se pudo identificar el pago. Abre Suscripciones para revisar tu plan.';
+
+  @override
+  String get subscriptionsResultNotCompleted =>
+      'Stripe aún no confirmó este pago. Si ya pagaste, vuelve a intentarlo en un momento.';
+
+  @override
+  String get subscriptionsResultRetry => 'Reintentar';
+
+  @override
+  String get subscriptionsResultDone => 'Volver a suscripciones';
+
+  @override
+  String get scannerTitle => 'Escanear arete';
+
+  @override
+  String get scannerHint =>
+      'Apunta la cámara al código del arete del animal (QR o código de barras).';
+
+  @override
+  String get scannerPermission =>
+      'Se necesita la cámara para leer los códigos. También puedes escribir el código abajo.';
+
+  @override
+  String get scannerDenied =>
+      'Se denegó el acceso a la cámara. Puedes permitirlo o escribir el código abajo.';
+
+  @override
+  String get scannerUnavailable =>
+      'La cámara no está disponible en este dispositivo. Escribe el código del arete abajo.';
+
+  @override
+  String get scannerGrant => 'Permitir cámara';
+
+  @override
+  String get scannerFound => 'Animal encontrado';
+
+  @override
+  String scannerNotFound(String code) {
+    return 'No hay ningún animal con el código \"$code\" en tus registros.';
+  }
+
+  @override
+  String get scannerOpen => 'Abrir ficha';
+
+  @override
+  String get scannerAgain => 'Escanear de nuevo';
+
+  @override
+  String get scannerManualTitle => 'O escribe el código';
+
+  @override
+  String get scannerManualLabel => 'Código del arete';
+
+  @override
+  String get scannerLookup => 'Buscar';
+
+  @override
+  String get scannerStatusHealthy => 'Saludable';
+
+  @override
+  String get scannerStatusObservation => 'En observación';
+
+  @override
+  String get scannerStatusInTreatment => 'En tratamiento';
+
+  @override
+  String get scannerStatusSold => 'Vendido';
+
+  @override
+  String get scannerStatusArchived => 'Archivado';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
