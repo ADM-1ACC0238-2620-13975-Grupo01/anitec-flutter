@@ -2,10 +2,12 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/i18n/error_messages.dart';
 import '../../core/network/app_error.dart';
+import '../../core/sync/sync_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../domain/media_url.dart';
 
@@ -128,4 +130,18 @@ Future<bool> runWrite(
       ..showSnackBar(SnackBar(content: Text(success)));
   }
   return true;
+}
+
+/// Refreshes every cached module (pull to refresh, and when a list opens). A failure shows its message
+/// and leaves the cached data in place.
+Future<void> refreshLivestock(BuildContext context, WidgetRef ref) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await ref.read(dataRefresherProvider).refreshAll();
+  } on AppException catch (e) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(appErrorMessage(l10n, e.error))));
+  }
 }

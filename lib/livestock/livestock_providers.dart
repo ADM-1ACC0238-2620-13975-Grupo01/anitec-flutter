@@ -6,6 +6,7 @@ import '../core/database/app_database.dart';
 import '../core/network/network_providers.dart';
 import '../core/session/session_providers.dart';
 import '../core/sync/sync_providers.dart';
+import 'data/animal_photo_picker.dart';
 import 'data/livestock_repository_impl.dart';
 import 'domain/livestock.dart';
 import 'domain/livestock_repository.dart';
@@ -33,4 +34,9 @@ final corralsProvider = StreamProvider.autoDispose<List<Corral>>(
 /// The cached animals, archived and offline ones included, live.
 final animalsProvider = StreamProvider.autoDispose<List<Animal>>(
   (ref) => ref.watch(livestockRepositoryProvider).watchAnimals(),
+);
+
+/// Where the photo of an animal comes from (camera or gallery). Tests replace it.
+final animalPhotoPickerProvider = Provider<AnimalPhotoPicker>(
+  (ref) => ImagePickerPhotoPicker(),
 );
