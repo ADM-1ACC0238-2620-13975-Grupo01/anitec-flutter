@@ -1970,4 +1970,178 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get devicesCancel => 'Cancel';
+
+  @override
+  String get subscriptionsTitle => 'Subscriptions';
+
+  @override
+  String get subscriptionsCurrent => 'Current plan';
+
+  @override
+  String get subscriptionsNone =>
+      'You do not have an active plan yet. Choose one below.';
+
+  @override
+  String get subscriptionsUnknownPlan => 'Active plan';
+
+  @override
+  String subscriptionsSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get subscriptionsStatusActive => 'Active';
+
+  @override
+  String get subscriptionsPlans => 'Available plans';
+
+  @override
+  String get subscriptionsPlansEmpty =>
+      'There are no plans available right now.';
+
+  @override
+  String subscriptionsPriceMonth(String price) {
+    return '$price per month';
+  }
+
+  @override
+  String subscriptionsAnimalsLimit(int count) {
+    return 'Animal limit: $count';
+  }
+
+  @override
+  String get subscriptionsCurrentPlanTag => 'Your current plan';
+
+  @override
+  String get subscriptionsSubscribe => 'Subscribe';
+
+  @override
+  String get subscriptionsSwitch => 'Switch to this plan';
+
+  @override
+  String get subscriptionsCheckoutNote =>
+      'You will pay on Stripe\'s secure page, in your browser. Then you come back to AniTec.';
+
+  @override
+  String get subscriptionsNoBrowser =>
+      'No browser is available to complete the payment.';
+
+  @override
+  String get subscriptionsPayments => 'Payment history';
+
+  @override
+  String get subscriptionsPaymentsEmpty => 'There are no payments yet.';
+
+  @override
+  String get subscriptionsPaymentPaid => 'Paid';
+
+  @override
+  String get subscriptionsPaymentPending => 'Pending';
+
+  @override
+  String get subscriptionsPaymentFailed => 'Failed';
+
+  @override
+  String get subscriptionsPaymentRefunded => 'Refunded';
+
+  @override
+  String get subscriptionsPaymentOther => 'Not completed';
+
+  @override
+  String get subscriptionsResultTitle => 'Subscription';
+
+  @override
+  String get subscriptionsResultConfirming => 'Confirming your payment…';
+
+  @override
+  String get subscriptionsResultSuccess => 'Payment confirmed';
+
+  @override
+  String subscriptionsResultSuccessBody(String plan) {
+    return 'Your $plan plan is now active.';
+  }
+
+  @override
+  String get subscriptionsResultSuccessBodyGeneric =>
+      'Your subscription is now active.';
+
+  @override
+  String get subscriptionsResultCancelled => 'Payment cancelled';
+
+  @override
+  String get subscriptionsResultCancelledBody => 'You were not charged.';
+
+  @override
+  String get subscriptionsResultMissing =>
+      'The payment could not be identified. Open Subscriptions to check your plan.';
+
+  @override
+  String get subscriptionsResultNotCompleted =>
+      'Stripe has not confirmed this payment yet. If you already paid, try again in a moment.';
+
+  @override
+  String get subscriptionsResultRetry => 'Try again';
+
+  @override
+  String get subscriptionsResultDone => 'Back to subscriptions';
+
+  @override
+  String get scannerTitle => 'Scan animal tag';
+
+  @override
+  String get scannerHint =>
+      'Point the camera at the code on the animal tag (QR or barcode).';
+
+  @override
+  String get scannerPermission =>
+      'The camera is needed to read tag codes. You can also type the code below.';
+
+  @override
+  String get scannerDenied =>
+      'Camera access was denied. You can allow it, or type the code below.';
+
+  @override
+  String get scannerUnavailable =>
+      'The camera is not available on this device. Type the tag code below.';
+
+  @override
+  String get scannerGrant => 'Allow camera';
+
+  @override
+  String get scannerFound => 'Animal found';
+
+  @override
+  String scannerNotFound(String code) {
+    return 'No animal with the code \"$code\" in your records.';
+  }
+
+  @override
+  String get scannerOpen => 'Open record';
+
+  @override
+  String get scannerAgain => 'Scan again';
+
+  @override
+  String get scannerManualTitle => 'Or type the code';
+
+  @override
+  String get scannerManualLabel => 'Tag code';
+
+  @override
+  String get scannerLookup => 'Look up';
+
+  @override
+  String get scannerStatusHealthy => 'Healthy';
+
+  @override
+  String get scannerStatusObservation => 'Under observation';
+
+  @override
+  String get scannerStatusInTreatment => 'In treatment';
+
+  @override
+  String get scannerStatusSold => 'Sold';
+
+  @override
+  String get scannerStatusArchived => 'Archived';
 }
