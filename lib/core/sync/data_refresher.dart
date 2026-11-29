@@ -6,6 +6,7 @@ import '../../financial/domain/financial_repository.dart';
 import '../../livestock/domain/livestock_repository.dart';
 import '../../sanitary/domain/sanitary_repository.dart';
 import '../../veterinary/domain/veterinary_repository.dart';
+import '../network/app_error.dart';
 import '../session/session_reader.dart';
 
 /// Refreshes the local cache from the API.
@@ -42,11 +43,19 @@ class DataRefresher {
 
   Future<void> _run() async {
     if (session() == null) return;
-    await veterinary.refresh();
-    await livestock.refresh();
-    await sanitary.refresh();
-    await activities.refresh();
-    await financial.refresh();
-    await devices.refresh();
+    try {
+      await veterinary.refresh();
+      await livestock.refresh();
+      await sanitary.refresh();
+      await activities.refresh();
+      await financial.refresh();
+      await devices.refresh();
+    } on AppException {
+      rethrow;
+    } catch (error) {
+      // A failure of the local database, not of the network. Report it like any other failed refresh,
+      // so the screens show an error they can retry instead of waiting forever.
+      throw AppException(UnknownError(error.toString()));
+    }
   }
 }

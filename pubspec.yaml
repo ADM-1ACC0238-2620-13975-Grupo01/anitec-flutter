@@ -2,7 +2,7 @@ name: anitec_flutter
 description: "AniTec rancher dashboard (Flutter). Livestock management for ranchers and veterinarians."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.13.5
@@ -32,7 +32,6 @@ dependencies:
   url_launcher: ^6.3.3
   app_links: ^7.2.2
   workmanager: ^0.10.10
-
 dev_dependencies:
   flutter_test:
     sdk: flutter

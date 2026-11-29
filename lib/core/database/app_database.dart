@@ -30,7 +30,17 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   /// Opens the database file of the app.
-  factory AppDatabase.open() => AppDatabase(driftDatabase(name: 'anitec'));
+  ///
+  /// Two isolates use this file: the app and the background sync that WorkManager starts while the app
+  /// is closed or opening. Two connections to one SQLite file fail with "database is locked" as soon
+  /// as both write (the first start after an update did), and waiting does not help, so the isolates
+  /// share one connection instead.
+  factory AppDatabase.open() => AppDatabase(
+    driftDatabase(
+      name: 'anitec',
+      native: const DriftNativeOptions(shareAcrossIsolates: true),
+    ),
+  );
 
   @override
   int get schemaVersion => 1;

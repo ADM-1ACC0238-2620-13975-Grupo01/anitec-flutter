@@ -119,6 +119,8 @@ class WorkmanagerSyncScheduler implements BackgroundSyncScheduler {
       backgroundSyncTask,
       // 15 minutes is the shortest period the platform allows.
       frequency: const Duration(minutes: 15),
+      // Not right away: the app is starting and opens the same database at this moment.
+      initialDelay: const Duration(minutes: 15),
       constraints: _connected,
       existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
       backoffPolicy: BackoffPolicy.exponential,

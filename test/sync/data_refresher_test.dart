@@ -94,4 +94,26 @@ void main() {
 
     verify(repos.devices.refresh).called(2);
   });
+
+  test(
+    'a failure of the local database is reported as a failed refresh',
+    () async {
+      when(repos.livestock.refresh).thenThrow(StateError('database is locked'));
+      final refresher = repos.refresher();
+
+      await expectLater(
+        refresher.refreshAll(),
+        throwsA(
+          isA<AppException>().having(
+            (e) => e.error,
+            'error',
+            isA<UnknownError>(),
+          ),
+        ),
+      );
+      // The run is over, so a retry starts a new one.
+      when(repos.livestock.refresh).thenAnswer((_) async {});
+      await refresher.refreshAll();
+    },
+  );
 }
