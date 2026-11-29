@@ -1052,6 +1052,744 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount'**
   String get fieldAmount;
+
+  /// No description provided for @financialNavTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get financialNavTitle;
+
+  /// No description provided for @financialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial management'**
+  String get financialTitle;
+
+  /// No description provided for @financialSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Income, expenses and profitability.'**
+  String get financialSubtitle;
+
+  /// No description provided for @financialNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New transaction'**
+  String get financialNew;
+
+  /// No description provided for @financialEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No financial transactions registered.'**
+  String get financialEmpty;
+
+  /// No description provided for @financialEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions match the filters.'**
+  String get financialEmptyFiltered;
+
+  /// No description provided for @financialIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get financialIncome;
+
+  /// No description provided for @financialExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get financialExpenses;
+
+  /// No description provided for @financialBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get financialBalance;
+
+  /// No description provided for @financialSummaryFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals of the filtered transactions'**
+  String get financialSummaryFiltered;
+
+  /// No description provided for @financialType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get financialType;
+
+  /// No description provided for @financialCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get financialCategory;
+
+  /// No description provided for @financialAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get financialAmount;
+
+  /// No description provided for @financialDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get financialDate;
+
+  /// No description provided for @financialDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get financialDescription;
+
+  /// No description provided for @financialDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction detail, receipt or reason'**
+  String get financialDescriptionHint;
+
+  /// No description provided for @financialDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get financialDetail;
+
+  /// No description provided for @financialDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction detail'**
+  String get financialDetailTitle;
+
+  /// No description provided for @financialConfirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm deletion'**
+  String get financialConfirmDeleteTitle;
+
+  /// No description provided for @financialConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete this transaction?'**
+  String get financialConfirmDelete;
+
+  /// No description provided for @financialFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Register transaction'**
+  String get financialFormNew;
+
+  /// No description provided for @financialFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get financialFormEdit;
+
+  /// No description provided for @financialFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record income or expenses to keep the production balance updated.'**
+  String get financialFormSubtitle;
+
+  /// No description provided for @financialAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0 with up to two decimals.'**
+  String get financialAmountInvalid;
+
+  /// No description provided for @financialTypeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get financialTypeIncome;
+
+  /// No description provided for @financialTypeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get financialTypeExpense;
+
+  /// No description provided for @financialCategoryMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk sales'**
+  String get financialCategoryMilk;
+
+  /// No description provided for @financialCategoryLivestock.
+  ///
+  /// In en, this message translates to:
+  /// **'Livestock sales'**
+  String get financialCategoryLivestock;
+
+  /// No description provided for @financialCategoryFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed'**
+  String get financialCategoryFeed;
+
+  /// No description provided for @financialCategoryVeterinary.
+  ///
+  /// In en, this message translates to:
+  /// **'Veterinary'**
+  String get financialCategoryVeterinary;
+
+  /// No description provided for @financialCategoryTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get financialCategoryTransport;
+
+  /// No description provided for @financialCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get financialCategoryOther;
+
+  /// No description provided for @financialEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get financialEdit;
+
+  /// No description provided for @financialDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get financialDelete;
+
+  /// No description provided for @financialSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get financialSave;
+
+  /// No description provided for @financialClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get financialClose;
+
+  /// No description provided for @financialFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get financialFilterTitle;
+
+  /// No description provided for @financialFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get financialFilterAll;
+
+  /// No description provided for @financialFilterDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get financialFilterDates;
+
+  /// No description provided for @financialFilterRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String financialFilterRange(String from, String to);
+
+  /// No description provided for @financialFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get financialFilterClear;
+
+  /// No description provided for @financialCurrencyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'S/ {amount}'**
+  String financialCurrencyAmount(String amount);
+
+  /// No description provided for @financialSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection: the transaction is saved on this device and will be sent later.'**
+  String get financialSavedOffline;
+
+  /// No description provided for @analyticsNavTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get analyticsNavTitle;
+
+  /// No description provided for @analyticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get analyticsTitle;
+
+  /// No description provided for @analyticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicators and traceability.'**
+  String get analyticsSubtitle;
+
+  /// No description provided for @analyticsAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered animals'**
+  String get analyticsAnimals;
+
+  /// No description provided for @analyticsAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Health alerts'**
+  String get analyticsAlerts;
+
+  /// No description provided for @analyticsRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Health records'**
+  String get analyticsRecords;
+
+  /// No description provided for @analyticsClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned clients'**
+  String get analyticsClients;
+
+  /// No description provided for @analyticsPatients.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitored patients'**
+  String get analyticsPatients;
+
+  /// No description provided for @analyticsActiveFarms.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active farms'**
+  String analyticsActiveFarms(int count);
+
+  /// No description provided for @analyticsHealthyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} healthy'**
+  String analyticsHealthyCount(int count);
+
+  /// No description provided for @analyticsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String analyticsBalance(String amount);
+
+  /// No description provided for @analyticsFarmsFollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} farms followed'**
+  String analyticsFarmsFollowed(int count);
+
+  /// No description provided for @analyticsNeedAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} need attention'**
+  String analyticsNeedAttention(int count);
+
+  /// No description provided for @analyticsPendingFollowUps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending follow-ups'**
+  String analyticsPendingFollowUps(int count);
+
+  /// No description provided for @analyticsChipProduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Production'**
+  String get analyticsChipProduction;
+
+  /// No description provided for @analyticsChipHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get analyticsChipHealth;
+
+  /// No description provided for @analyticsChipClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get analyticsChipClients;
+
+  /// No description provided for @analyticsChipFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get analyticsChipFinance;
+
+  /// No description provided for @analyticsChipActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get analyticsChipActivities;
+
+  /// No description provided for @analyticsHerdStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Herd status'**
+  String get analyticsHerdStatus;
+
+  /// No description provided for @analyticsRecordsByType.
+  ///
+  /// In en, this message translates to:
+  /// **'Records by type'**
+  String get analyticsRecordsByType;
+
+  /// No description provided for @analyticsRecordsOverTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Health records over time'**
+  String get analyticsRecordsOverTime;
+
+  /// No description provided for @analyticsFinances.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses'**
+  String get analyticsFinances;
+
+  /// No description provided for @analyticsVisitsByHerd.
+  ///
+  /// In en, this message translates to:
+  /// **'Health visits by farm'**
+  String get analyticsVisitsByHerd;
+
+  /// No description provided for @analyticsActivitiesByStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities by status'**
+  String get analyticsActivitiesByStatus;
+
+  /// No description provided for @analyticsKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get analyticsKindOther;
+
+  /// No description provided for @analyticsNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet.'**
+  String get analyticsNoData;
+
+  /// No description provided for @analyticsStatusHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get analyticsStatusHealthy;
+
+  /// No description provided for @analyticsStatusObservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Under observation'**
+  String get analyticsStatusObservation;
+
+  /// No description provided for @analyticsStatusInTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'In treatment'**
+  String get analyticsStatusInTreatment;
+
+  /// No description provided for @analyticsChartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {values}'**
+  String analyticsChartSummary(String title, String values);
+
+  /// No description provided for @devicesNavTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'IoT devices'**
+  String get devicesNavTitle;
+
+  /// No description provided for @devicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'IoT devices'**
+  String get devicesTitle;
+
+  /// No description provided for @devicesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic readings from sensors linked to farms or livestock animals.'**
+  String get devicesSubtitle;
+
+  /// No description provided for @devicesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add device'**
+  String get devicesNew;
+
+  /// No description provided for @devicesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices linked to your farms or animals.'**
+  String get devicesEmpty;
+
+  /// No description provided for @devicesSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial number'**
+  String get devicesSerial;
+
+  /// No description provided for @devicesLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get devicesLocation;
+
+  /// No description provided for @devicesLocationFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm: {name}'**
+  String devicesLocationFarm(String name);
+
+  /// No description provided for @devicesLocationAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal: {name}'**
+  String devicesLocationAnimal(String name);
+
+  /// No description provided for @devicesUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get devicesUnassigned;
+
+  /// No description provided for @devicesReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get devicesReadings;
+
+  /// No description provided for @devicesReadingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} registered'**
+  String devicesReadingsCount(int count);
+
+  /// No description provided for @devicesLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get devicesLatest;
+
+  /// No description provided for @devicesNoReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'No readings'**
+  String get devicesNoReadings;
+
+  /// No description provided for @devicesLatestReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading'**
+  String get devicesLatestReading;
+
+  /// No description provided for @devicesHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get devicesHistory;
+
+  /// No description provided for @devicesHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading history'**
+  String get devicesHistoryTitle;
+
+  /// No description provided for @devicesHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has not reported any readings yet.'**
+  String get devicesHistoryEmpty;
+
+  /// No description provided for @devicesConfirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm deletion'**
+  String get devicesConfirmDeleteTitle;
+
+  /// No description provided for @devicesConfirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the device \"{name}\"? This cannot be undone.'**
+  String devicesConfirmDelete(String name);
+
+  /// No description provided for @devicesFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add IoT device'**
+  String get devicesFormNew;
+
+  /// No description provided for @devicesFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit IoT device'**
+  String get devicesFormEdit;
+
+  /// No description provided for @devicesFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register the device and assign it to a farm or livestock animal.'**
+  String get devicesFormSubtitle;
+
+  /// No description provided for @devicesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get devicesName;
+
+  /// No description provided for @devicesNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. Sensor collar 01'**
+  String get devicesNameHint;
+
+  /// No description provided for @devicesType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get devicesType;
+
+  /// No description provided for @devicesSerialHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. IOT-ANI-001'**
+  String get devicesSerialHint;
+
+  /// No description provided for @devicesStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get devicesStatus;
+
+  /// No description provided for @devicesAssignTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to'**
+  String get devicesAssignTo;
+
+  /// No description provided for @devicesFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get devicesFarm;
+
+  /// No description provided for @devicesAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal'**
+  String get devicesAnimal;
+
+  /// No description provided for @devicesSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get devicesSelect;
+
+  /// No description provided for @devicesTypeScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get devicesTypeScale;
+
+  /// No description provided for @devicesTypeCollar.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart collar'**
+  String get devicesTypeCollar;
+
+  /// No description provided for @devicesTypeEarTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Identification ear tag'**
+  String get devicesTypeEarTag;
+
+  /// No description provided for @devicesTypeThermalCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Thermal camera'**
+  String get devicesTypeThermalCamera;
+
+  /// No description provided for @devicesTypeWeatherStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather station'**
+  String get devicesTypeWeatherStation;
+
+  /// No description provided for @devicesTypeEnvironmental.
+  ///
+  /// In en, this message translates to:
+  /// **'Environmental sensor'**
+  String get devicesTypeEnvironmental;
+
+  /// No description provided for @devicesStatusOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get devicesStatusOnline;
+
+  /// No description provided for @devicesStatusMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get devicesStatusMaintenance;
+
+  /// No description provided for @devicesStatusOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get devicesStatusOffline;
+
+  /// No description provided for @devicesMetricWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get devicesMetricWeight;
+
+  /// No description provided for @devicesMetricTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get devicesMetricTemperature;
+
+  /// No description provided for @devicesMetricHumidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity'**
+  String get devicesMetricHumidity;
+
+  /// No description provided for @devicesMetricHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get devicesMetricHeartRate;
+
+  /// No description provided for @devicesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get devicesEdit;
+
+  /// No description provided for @devicesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get devicesDelete;
+
+  /// No description provided for @devicesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get devicesSave;
+
+  /// No description provided for @devicesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get devicesCancel;
 }
 
 class _AppLocalizationsDelegate
