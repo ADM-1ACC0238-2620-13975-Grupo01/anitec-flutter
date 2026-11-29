@@ -1,5 +1,4 @@
 import 'package:anitec_flutter/sanitary/domain/health_event.dart';
-import 'package:anitec_flutter/activities/domain/activity.dart';
 import 'package:anitec_flutter/analytics/analytics_routes.dart';
 import 'package:anitec_flutter/analytics/domain/analytics.dart';
 import 'package:anitec_flutter/core/database/app_database.dart';
