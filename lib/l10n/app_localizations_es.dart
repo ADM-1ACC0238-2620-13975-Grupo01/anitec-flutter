@@ -530,6 +530,43 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fieldAmount => 'Monto';
+
+  @override
+  String get sanitaryEmpty => 'Aún no hay registros sanitarios.';
+
+  @override
+  String get sanitaryNoMatches => 'Ningún registro coincide con los filtros.';
+
+  @override
+  String get sanitaryNew => 'Nuevo registro';
+
+  @override
+  String get sanitaryFilterAllTypes => 'Todos';
+
+  @override
+  String get sanitaryFilterAnimal => 'Animal';
+
+  @override
+  String get sanitaryFilterAllAnimals => 'Todos los animales';
+
+  @override
+  String get sanitaryEdit => 'Editar';
+
+  @override
+  String get sanitaryDelete => 'Eliminar';
+
+  @override
+  String get sanitaryMoreActions => 'Más acciones';
+
+  @override
+  String get sanitaryDeleteTitle => 'Confirmar eliminación';
+
+  @override
+  String get sanitaryDeleteConfirm =>
+      '¿Eliminar este registro sanitario? Esta acción no se puede deshacer.';
+
+  @override
+  String get sanitaryDeleted => 'Registro eliminado';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

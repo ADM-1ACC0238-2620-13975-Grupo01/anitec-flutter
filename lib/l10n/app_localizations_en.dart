@@ -530,4 +530,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldAmount => 'Amount';
+
+  @override
+  String get sanitaryEmpty => 'No health records yet.';
+
+  @override
+  String get sanitaryNoMatches => 'No records match the filters.';
+
+  @override
+  String get sanitaryNew => 'New record';
+
+  @override
+  String get sanitaryFilterAllTypes => 'All';
+
+  @override
+  String get sanitaryFilterAnimal => 'Animal';
+
+  @override
+  String get sanitaryFilterAllAnimals => 'All animals';
+
+  @override
+  String get sanitaryEdit => 'Edit';
+
+  @override
+  String get sanitaryDelete => 'Delete';
+
+  @override
+  String get sanitaryMoreActions => 'More actions';
+
+  @override
+  String get sanitaryDeleteTitle => 'Confirm deletion';
+
+  @override
+  String get sanitaryDeleteConfirm =>
+      'Delete this health record? This cannot be undone.';
+
+  @override
+  String get sanitaryDeleted => 'Record deleted';
 }

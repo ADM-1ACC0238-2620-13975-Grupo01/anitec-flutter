@@ -168,5 +168,18 @@
   "fieldTitle": "Título",
   "fieldPriority": "Prioridad",
   "fieldCategory": "Categoría",
-  "fieldAmount": "Monto"
+  "fieldAmount": "Monto",
+
+  "sanitaryEmpty": "Aún no hay registros sanitarios.",
+  "sanitaryNoMatches": "Ningún registro coincide con los filtros.",
+  "sanitaryNew": "Nuevo registro",
+  "sanitaryFilterAllTypes": "Todos",
+  "sanitaryFilterAnimal": "Animal",
+  "sanitaryFilterAllAnimals": "Todos los animales",
+  "sanitaryEdit": "Editar",
+  "sanitaryDelete": "Eliminar",
+  "sanitaryMoreActions": "Más acciones",
+  "sanitaryDeleteTitle": "Confirmar eliminación",
+  "sanitaryDeleteConfirm": "¿Eliminar este registro sanitario? Esta acción no se puede deshacer.",
+  "sanitaryDeleted": "Registro eliminado"
 }

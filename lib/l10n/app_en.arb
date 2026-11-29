@@ -174,5 +174,18 @@
   "fieldTitle": "Title",
   "fieldPriority": "Priority",
   "fieldCategory": "Category",
-  "fieldAmount": "Amount"
+  "fieldAmount": "Amount",
+
+  "sanitaryEmpty": "No health records yet.",
+  "sanitaryNoMatches": "No records match the filters.",
+  "sanitaryNew": "New record",
+  "sanitaryFilterAllTypes": "All",
+  "sanitaryFilterAnimal": "Animal",
+  "sanitaryFilterAllAnimals": "All animals",
+  "sanitaryEdit": "Edit",
+  "sanitaryDelete": "Delete",
+  "sanitaryMoreActions": "More actions",
+  "sanitaryDeleteTitle": "Confirm deletion",
+  "sanitaryDeleteConfirm": "Delete this health record? This cannot be undone.",
+  "sanitaryDeleted": "Record deleted"
 }

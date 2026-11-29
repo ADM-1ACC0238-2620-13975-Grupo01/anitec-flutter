@@ -1052,6 +1052,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount'**
   String get fieldAmount;
+
+  /// No description provided for @sanitaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No health records yet.'**
+  String get sanitaryEmpty;
+
+  /// No description provided for @sanitaryNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No records match the filters.'**
+  String get sanitaryNoMatches;
+
+  /// No description provided for @sanitaryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get sanitaryNew;
+
+  /// No description provided for @sanitaryFilterAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sanitaryFilterAllTypes;
+
+  /// No description provided for @sanitaryFilterAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal'**
+  String get sanitaryFilterAnimal;
+
+  /// No description provided for @sanitaryFilterAllAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'All animals'**
+  String get sanitaryFilterAllAnimals;
+
+  /// No description provided for @sanitaryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get sanitaryEdit;
+
+  /// No description provided for @sanitaryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get sanitaryDelete;
+
+  /// No description provided for @sanitaryMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get sanitaryMoreActions;
+
+  /// No description provided for @sanitaryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm deletion'**
+  String get sanitaryDeleteTitle;
+
+  /// No description provided for @sanitaryDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this health record? This cannot be undone.'**
+  String get sanitaryDeleteConfirm;
+
+  /// No description provided for @sanitaryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted'**
+  String get sanitaryDeleted;
 }
 
 class _AppLocalizationsDelegate
