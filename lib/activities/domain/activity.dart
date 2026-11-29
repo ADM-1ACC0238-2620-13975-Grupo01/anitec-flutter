@@ -138,6 +138,34 @@ abstract final class ActivityStatuses {
   static const all = [pending, scheduled, completed, cancelled];
 }
 
+/// Which activities the list shows.
+enum ActivityFilter {
+  all,
+  open,
+  attended,
+  cancelled;
+
+  bool matches(Activity activity) => switch (this) {
+    all => true,
+    open => activity.isOpen,
+    attended => activity.isCompleted,
+    cancelled => activity.isCancelled,
+  };
+}
+
+/// Upcoming activities first (soonest first), then the finished or past ones (most recent first).
+List<Activity> sortedForDisplay(List<Activity> activities, DateTime today) {
+  final upcoming = [
+    for (final activity in activities)
+      if (activity.isUpcoming(today)) activity,
+  ]..sort((a, b) => a.date.compareTo(b.date));
+  final others = [
+    for (final activity in activities)
+      if (!activity.isUpcoming(today)) activity,
+  ]..sort((a, b) => b.date.compareTo(a.date));
+  return [...upcoming, ...others];
+}
+
 /// Rules of the schedule the backend does not enforce.
 abstract final class ActivityRules {
   /// An open activity can only be moved to today or a later day (US-028).

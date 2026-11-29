@@ -621,4 +621,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String sanitaryFollowUpActivityTitle(String animal) {
     return 'Follow-up check: $animal';
   }
+
+  @override
+  String get activitiesEmpty => 'No activities scheduled.';
+
+  @override
+  String get activitiesNoMatches => 'No activities match the filter.';
+
+  @override
+  String get activitiesNew => 'New activity';
+
+  @override
+  String get activitiesFilterAll => 'All';
+
+  @override
+  String get activitiesFilterOpen => 'Open';
+
+  @override
+  String get activitiesFilterAttended => 'Attended';
+
+  @override
+  String get activitiesFilterCancelled => 'Cancelled';
+
+  @override
+  String get activitiesStatusCancelled => 'Cancelled';
+
+  @override
+  String get activitiesAttend => 'Mark as attended';
+
+  @override
+  String get activitiesReschedule => 'Reschedule';
+
+  @override
+  String get activitiesEdit => 'Edit';
+
+  @override
+  String get activitiesDelete => 'Delete';
+
+  @override
+  String get activitiesMoreActions => 'More actions';
+
+  @override
+  String get activitiesCancelAction => 'Cancel activity';
+
+  @override
+  String activitiesCancelConfirm(String title) {
+    return 'Cancel $title? It stays in your list as cancelled and you will get no more reminders for it.';
+  }
+
+  @override
+  String get activitiesKeep => 'Keep it';
+
+  @override
+  String get activitiesDeleteTitle => 'Confirm deletion';
+
+  @override
+  String activitiesDeleteConfirm(String title) {
+    return 'Delete the activity \"$title\"? This cannot be undone.';
+  }
+
+  @override
+  String get activitiesAttendedMessage => 'Activity marked as attended';
+
+  @override
+  String get activitiesRescheduledMessage => 'Activity rescheduled';
+
+  @override
+  String get activitiesCancelledMessage => 'Activity cancelled';
+
+  @override
+  String get activitiesDeletedMessage => 'Activity deleted';
+
+  @override
+  String get activitiesDatePast => 'The date cannot be in the past.';
+
+  @override
+  String get activitiesChooseDate => 'Choose date';
+
+  @override
+  String get activitiesFormNew => 'New activity';
+
+  @override
+  String get activitiesFormEdit => 'Edit activity';
+
+  @override
+  String get activitiesFormSubtitle =>
+      'Schedule a task for the farm or for a client.';
+
+  @override
+  String get activitiesTitleLabel => 'Title';
+
+  @override
+  String get activitiesDateLabel => 'Date';
+
+  @override
+  String get activitiesPriorityLabel => 'Priority';
+
+  @override
+  String get activitiesClientLabel => 'Client';
+
+  @override
+  String get activitiesSelect => 'Select';
+
+  @override
+  String get activitiesNoClients =>
+      'You have no active clients yet. A rancher must accept your request before you can schedule activities for them.';
+
+  @override
+  String get activitiesSave => 'Save';
+
+  @override
+  String get activitiesSaveError => 'The activity could not be saved.';
+
+  @override
+  String get activitiesSaved => 'Activity saved';
+
+  @override
+  String get activitiesSavedOffline =>
+      'Saved on this device. It will sync when you are back online.';
 }

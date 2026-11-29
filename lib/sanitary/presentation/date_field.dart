@@ -10,7 +10,29 @@ String isoDay(DateTime day) =>
     '${day.month.toString().padLeft(2, '0')}-'
     '${day.day.toString().padLeft(2, '0')}';
 
-/// A field that shows an API date (`yyyy-MM-dd`) and opens the calendar on tap. With [clearable] a
+/// Opens the calendar on [value], or on [startAt] and then today when there is no valid one, and returns
+/// the chosen day as an API date; null when the user dismisses it.
+Future<String?> pickApiDay(
+  BuildContext context, {
+  String value = '',
+  String startAt = '',
+}) async {
+  final first = DateTime(2000);
+  final last = DateTime(2100);
+  var initial = parseApiDay(value) ?? parseApiDay(startAt) ?? DateTime.now();
+  if (initial.isBefore(first)) initial = first;
+  if (initial.isAfter(last)) initial = last;
+  final picked = await showDatePicker(
+    context: context,
+    initialDate: initial,
+    firstDate: first,
+    lastDate: last,
+    initialEntryMode: DatePickerEntryMode.calendarOnly,
+  );
+  return picked == null ? null : isoDay(picked);
+}
+
+/// A field that shows an API date (`yyyy-MM-dd`) and opens the calendar on tap. With [clearTooltip] a
 /// button empties it, for optional dates.
 class DateField extends StatelessWidget {
   const DateField({
@@ -41,19 +63,8 @@ class DateField extends StatelessWidget {
   final String startAt;
 
   Future<void> _pick(BuildContext context) async {
-    final first = DateTime(2000);
-    final last = DateTime(2100);
-    var initial = parseApiDay(value) ?? parseApiDay(startAt) ?? DateTime.now();
-    if (initial.isBefore(first)) initial = first;
-    if (initial.isAfter(last)) initial = last;
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: first,
-      lastDate: last,
-      initialEntryMode: DatePickerEntryMode.calendarOnly,
-    );
-    if (picked != null) onChanged(isoDay(picked));
+    final picked = await pickApiDay(context, value: value, startAt: startAt);
+    if (picked != null) onChanged(picked);
   }
 
   @override

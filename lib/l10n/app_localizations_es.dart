@@ -621,6 +621,124 @@ class AppLocalizationsEs extends AppLocalizations {
   String sanitaryFollowUpActivityTitle(String animal) {
     return 'Control de seguimiento: $animal';
   }
+
+  @override
+  String get activitiesEmpty => 'No hay actividades programadas.';
+
+  @override
+  String get activitiesNoMatches => 'Ninguna actividad coincide con el filtro.';
+
+  @override
+  String get activitiesNew => 'Nueva actividad';
+
+  @override
+  String get activitiesFilterAll => 'Todas';
+
+  @override
+  String get activitiesFilterOpen => 'Abiertas';
+
+  @override
+  String get activitiesFilterAttended => 'Atendidas';
+
+  @override
+  String get activitiesFilterCancelled => 'Canceladas';
+
+  @override
+  String get activitiesStatusCancelled => 'Cancelado';
+
+  @override
+  String get activitiesAttend => 'Marcar como atendida';
+
+  @override
+  String get activitiesReschedule => 'Reprogramar';
+
+  @override
+  String get activitiesEdit => 'Editar';
+
+  @override
+  String get activitiesDelete => 'Eliminar';
+
+  @override
+  String get activitiesMoreActions => 'Más acciones';
+
+  @override
+  String get activitiesCancelAction => 'Cancelar actividad';
+
+  @override
+  String activitiesCancelConfirm(String title) {
+    return '¿Cancelar $title? Seguirá en tu lista como cancelada y no recibirás más recordatorios de ella.';
+  }
+
+  @override
+  String get activitiesKeep => 'Conservarla';
+
+  @override
+  String get activitiesDeleteTitle => 'Confirmar eliminación';
+
+  @override
+  String activitiesDeleteConfirm(String title) {
+    return '¿Eliminar la actividad \"$title\"? Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get activitiesAttendedMessage => 'Actividad marcada como atendida';
+
+  @override
+  String get activitiesRescheduledMessage => 'Actividad reprogramada';
+
+  @override
+  String get activitiesCancelledMessage => 'Actividad cancelada';
+
+  @override
+  String get activitiesDeletedMessage => 'Actividad eliminada';
+
+  @override
+  String get activitiesDatePast => 'La fecha no puede estar en el pasado.';
+
+  @override
+  String get activitiesChooseDate => 'Elegir fecha';
+
+  @override
+  String get activitiesFormNew => 'Nueva actividad';
+
+  @override
+  String get activitiesFormEdit => 'Editar actividad';
+
+  @override
+  String get activitiesFormSubtitle =>
+      'Programa una tarea para la finca o para un cliente.';
+
+  @override
+  String get activitiesTitleLabel => 'Título';
+
+  @override
+  String get activitiesDateLabel => 'Fecha';
+
+  @override
+  String get activitiesPriorityLabel => 'Prioridad';
+
+  @override
+  String get activitiesClientLabel => 'Cliente';
+
+  @override
+  String get activitiesSelect => 'Seleccionar';
+
+  @override
+  String get activitiesNoClients =>
+      'Aún no tienes clientes activos. Un ganadero debe aceptar tu solicitud antes de que puedas programarle actividades.';
+
+  @override
+  String get activitiesSave => 'Guardar';
+
+  @override
+  String get activitiesSaveError => 'No se pudo guardar la actividad.';
+
+  @override
+  String get activitiesSaved => 'Actividad guardada';
+
+  @override
+  String get activitiesSavedOffline =>
+      'Guardada en este dispositivo. Se sincronizará cuando vuelvas a tener conexión.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

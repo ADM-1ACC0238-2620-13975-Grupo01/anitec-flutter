@@ -1220,6 +1220,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow-up check: {animal}'**
   String sanitaryFollowUpActivityTitle(String animal);
+
+  /// No description provided for @activitiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities scheduled.'**
+  String get activitiesEmpty;
+
+  /// No description provided for @activitiesNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities match the filter.'**
+  String get activitiesNoMatches;
+
+  /// No description provided for @activitiesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity'**
+  String get activitiesNew;
+
+  /// No description provided for @activitiesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get activitiesFilterAll;
+
+  /// No description provided for @activitiesFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get activitiesFilterOpen;
+
+  /// No description provided for @activitiesFilterAttended.
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get activitiesFilterAttended;
+
+  /// No description provided for @activitiesFilterCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get activitiesFilterCancelled;
+
+  /// No description provided for @activitiesStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get activitiesStatusCancelled;
+
+  /// No description provided for @activitiesAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as attended'**
+  String get activitiesAttend;
+
+  /// No description provided for @activitiesReschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule'**
+  String get activitiesReschedule;
+
+  /// No description provided for @activitiesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get activitiesEdit;
+
+  /// No description provided for @activitiesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get activitiesDelete;
+
+  /// No description provided for @activitiesMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get activitiesMoreActions;
+
+  /// No description provided for @activitiesCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel activity'**
+  String get activitiesCancelAction;
+
+  /// No description provided for @activitiesCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {title}? It stays in your list as cancelled and you will get no more reminders for it.'**
+  String activitiesCancelConfirm(String title);
+
+  /// No description provided for @activitiesKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get activitiesKeep;
+
+  /// No description provided for @activitiesDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm deletion'**
+  String get activitiesDeleteTitle;
+
+  /// No description provided for @activitiesDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the activity \"{title}\"? This cannot be undone.'**
+  String activitiesDeleteConfirm(String title);
+
+  /// No description provided for @activitiesAttendedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity marked as attended'**
+  String get activitiesAttendedMessage;
+
+  /// No description provided for @activitiesRescheduledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity rescheduled'**
+  String get activitiesRescheduledMessage;
+
+  /// No description provided for @activitiesCancelledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity cancelled'**
+  String get activitiesCancelledMessage;
+
+  /// No description provided for @activitiesDeletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity deleted'**
+  String get activitiesDeletedMessage;
+
+  /// No description provided for @activitiesDatePast.
+  ///
+  /// In en, this message translates to:
+  /// **'The date cannot be in the past.'**
+  String get activitiesDatePast;
+
+  /// No description provided for @activitiesChooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get activitiesChooseDate;
+
+  /// No description provided for @activitiesFormNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity'**
+  String get activitiesFormNew;
+
+  /// No description provided for @activitiesFormEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit activity'**
+  String get activitiesFormEdit;
+
+  /// No description provided for @activitiesFormSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule a task for the farm or for a client.'**
+  String get activitiesFormSubtitle;
+
+  /// No description provided for @activitiesTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get activitiesTitleLabel;
+
+  /// No description provided for @activitiesDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get activitiesDateLabel;
+
+  /// No description provided for @activitiesPriorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get activitiesPriorityLabel;
+
+  /// No description provided for @activitiesClientLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get activitiesClientLabel;
+
+  /// No description provided for @activitiesSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get activitiesSelect;
+
+  /// No description provided for @activitiesNoClients.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active clients yet. A rancher must accept your request before you can schedule activities for them.'**
+  String get activitiesNoClients;
+
+  /// No description provided for @activitiesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get activitiesSave;
+
+  /// No description provided for @activitiesSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity could not be saved.'**
+  String get activitiesSaveError;
+
+  /// No description provided for @activitiesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity saved'**
+  String get activitiesSaved;
+
+  /// No description provided for @activitiesSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. It will sync when you are back online.'**
+  String get activitiesSavedOffline;
 }
 
 class _AppLocalizationsDelegate
