@@ -1437,6 +1437,18 @@ abstract class AppLocalizations {
   /// **'Records by type'**
   String get analyticsRecordsByType;
 
+  /// No description provided for @analyticsAnimalsBySpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals by species'**
+  String get analyticsAnimalsBySpecies;
+
+  /// No description provided for @analyticsChartTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Values of the chart'**
+  String get analyticsChartTable;
+
   /// No description provided for @analyticsRecordsOverTime.
   ///
   /// In en, this message translates to:
