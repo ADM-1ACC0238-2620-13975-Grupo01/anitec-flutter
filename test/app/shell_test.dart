@@ -85,8 +85,12 @@ void main() {
     ) async {
       await open(tester, veterinarianSession);
 
-      expect(find.text('Hello, Vera Vet'), findsNothing);
-      expect(find.text('This section is being built.'), findsOneWidget);
+      // The veterinarian gets their own dashboard, not the rancher's.
+      expect(find.text('Hello, Vera Vet'), findsOneWidget);
+      expect(
+        find.text('An overview of your clients and their animals.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('the scanner opens from the app bar and goes back', (

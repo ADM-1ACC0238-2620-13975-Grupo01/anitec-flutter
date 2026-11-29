@@ -48,6 +48,9 @@ Future<void> pumpRouted(
   List<Override> overrides = const [],
   Locale locale = const Locale('en'),
   double height = 2400,
+
+  /// Waits for the animations to end; a screen that shows a spinner never does.
+  bool settle = true,
 }) async {
   useTallScreen(tester, height: height);
   final base = await baseOverrides(repos: repos);
@@ -77,7 +80,11 @@ Future<void> pumpRouted(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 /// A rancher of the fixtures, for the add-client tests.
