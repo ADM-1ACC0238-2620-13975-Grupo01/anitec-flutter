@@ -97,8 +97,7 @@ void main() {
     final store = InMemorySessionStore(rancherSession);
     await pumpApp(tester, repos: stubRepositories(), auth: auth, store: store);
 
-    await tester.tap(find.byTooltip('More options'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'More');
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
 
@@ -134,9 +133,7 @@ void main() {
     expect(store.session, isNull);
   });
 
-  testWidgets('the terms are reachable from the dashboard menu', (
-    tester,
-  ) async {
+  testWidgets('the terms are reachable from the More tab', (tester) async {
     await pumpApp(
       tester,
       repos: stubRepositories(),
@@ -144,8 +141,7 @@ void main() {
       store: InMemorySessionStore(rancherSession),
     );
 
-    await tester.tap(find.byTooltip('More options'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'More');
     await tester.tap(find.text('Terms of Service'));
     await tester.pumpAndSettle();
 
@@ -163,27 +159,35 @@ void main() {
     );
     expect(find.text('Hello, Ana Pérez'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Language'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'More');
     await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<AppLanguage>, 'Español'),
+      find.descendant(
+        of: find.byType(SegmentedButton<AppLanguage>),
+        matching: find.text('Español'),
+      ),
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('Idioma'), findsOneWidget);
+    expect(container.read(languageControllerProvider), AppLanguage.spanish);
+    expect((await SharedPreferences.getInstance()).getString('language'), 'es');
+
+    await openTab(tester, 'Inicio');
     expect(find.text('Hola, Ana Pérez'), findsOneWidget);
     expect(find.text('Requieren atención'), findsOneWidget);
     // The farm selector shows its current choice in the new language too.
     expect(find.text('Todas las fincas'), findsOneWidget);
     expect(find.text('All farms'), findsNothing);
-    expect(container.read(languageControllerProvider), AppLanguage.spanish);
-    expect((await SharedPreferences.getInstance()).getString('language'), 'es');
 
-    await tester.tap(find.byTooltip('Idioma'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'Más');
     await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<AppLanguage>, 'English'),
+      find.descendant(
+        of: find.byType(SegmentedButton<AppLanguage>),
+        matching: find.text('English'),
+      ),
     );
     await tester.pumpAndSettle();
+    await openTab(tester, 'Home');
     expect(find.text('Hello, Ana Pérez'), findsOneWidget);
     expect(find.text('All farms'), findsOneWidget);
   });

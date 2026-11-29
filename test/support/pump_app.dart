@@ -3,6 +3,7 @@ import 'package:anitec_flutter/app/anitec_app.dart';
 import 'package:anitec_flutter/app/home/home_controller.dart';
 import 'package:anitec_flutter/core/database/app_database.dart';
 import 'package:anitec_flutter/core/designsystem/theme.dart';
+import 'package:anitec_flutter/core/sync/outbox_processor.dart';
 import 'package:anitec_flutter/core/sync/sync_providers.dart';
 import 'package:anitec_flutter/core/i18n/locale_controller.dart';
 import 'package:anitec_flutter/core/session/session_controller.dart';
@@ -16,6 +17,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes.dart';
@@ -41,6 +43,10 @@ Future<List<Override>> baseOverrides({
     sanitaryRepositoryProvider.overrideWithValue(repos.sanitary),
     activitiesRepositoryProvider.overrideWithValue(repos.activities),
     dataRefresherProvider.overrideWithValue(repos.refresher()),
+    // Nothing leaves the test: the processor only reports that there is nothing to send.
+    outboxProcessorProvider.overrideWithValue(_idleProcessor()),
+    // The real connectivity plugin does not exist in tests.
+    connectivityProvider.overrideWith((ref) => const Stream<bool>.empty()),
     // Signing out clears the local database; each test gets a private in-memory one.
     appDatabaseProvider.overrideWith((ref) {
       final database = AppDatabase(NativeDatabase.memory());
@@ -108,4 +114,20 @@ Future<ProviderContainer> pumpApp(
   );
   await tester.pumpAndSettle();
   return container;
+}
+
+/// Opens a tab of the bottom bar by its label.
+Future<void> openTab(WidgetTester tester, String label) async {
+  await tester.tap(
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+  );
+  await tester.pumpAndSettle();
+}
+
+MockOutboxProcessor _idleProcessor() {
+  final processor = MockOutboxProcessor();
+  when(processor.run).thenAnswer((_) async => SyncOutcome.done);
+  when(processor.retryFailed).thenAnswer((_) async {});
+  when(processor.discardFailed).thenAnswer((_) async {});
+  return processor;
 }

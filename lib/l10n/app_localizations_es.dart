@@ -321,6 +321,127 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get activityStatusCompleted => 'Completado';
+
+  @override
+  String get errorEmailTaken => 'Este correo ya está registrado.';
+
+  @override
+  String get errorUsernameTaken => 'Este nombre de usuario ya está en uso.';
+
+  @override
+  String get authCreateAccount => 'Crear una cuenta';
+
+  @override
+  String get authSignUpTitle => 'Crea tu cuenta';
+
+  @override
+  String get authSignUpSubtitle => 'Elige tu rol y completa tus datos.';
+
+  @override
+  String get authSignUpAction => 'Crear cuenta';
+
+  @override
+  String get authRoleLabel => 'Soy';
+
+  @override
+  String get authFullName => 'Nombre completo';
+
+  @override
+  String get authEmailOptional => 'Correo (opcional)';
+
+  @override
+  String get authConfirmPassword => 'Confirmar contraseña';
+
+  @override
+  String get authPasswordsDontMatch => 'Las contraseñas no coinciden.';
+
+  @override
+  String get authEmailInvalid => 'Ingresa un correo válido.';
+
+  @override
+  String get authAcceptTerms => 'Acepto los Términos de servicio';
+
+  @override
+  String get authTermsRequired => 'Debes aceptar los Términos de servicio.';
+
+  @override
+  String get authHaveAccount => 'Ya tengo una cuenta';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navAnimals => 'Animales';
+
+  @override
+  String get navPatients => 'Pacientes';
+
+  @override
+  String get navHealth => 'Sanidad';
+
+  @override
+  String get navActivities => 'Actividades';
+
+  @override
+  String get navMore => 'Más';
+
+  @override
+  String get scannerTooltip => 'Escanear el código de un animal';
+
+  @override
+  String get comingSoon => 'Esta sección está en construcción.';
+
+  @override
+  String get commonCancel => 'Cancelar';
+
+  @override
+  String get moreLanguage => 'Idioma';
+
+  @override
+  String get moreSignOutTitle => '¿Cerrar sesión?';
+
+  @override
+  String moreSignOutUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count cambios aún no se sincronizaron y se perderán si cierras sesión.',
+      one: '1 cambio aún no se sincronizó y se perderá si cierras sesión.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios esperando sincronizar',
+      one: '1 cambio esperando sincronizar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios no se pudieron sincronizar',
+      one: '1 cambio no se pudo sincronizar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncRetry => 'Reintentar';
+
+  @override
+  String get syncDiscard => 'Descartar';
+
+  @override
+  String get recordPendingSync => 'Pendiente de sincronizar';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

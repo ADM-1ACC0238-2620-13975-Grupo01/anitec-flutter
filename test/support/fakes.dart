@@ -5,6 +5,7 @@ import 'package:anitec_flutter/activities/domain/activities_repository.dart';
 import 'package:anitec_flutter/activities/domain/activity.dart';
 import 'package:anitec_flutter/core/session/session_controller.dart';
 import 'package:anitec_flutter/core/sync/data_refresher.dart';
+import 'package:anitec_flutter/core/sync/outbox_processor.dart';
 import 'package:anitec_flutter/devices/domain/devices_repository.dart';
 import 'package:anitec_flutter/financial/domain/financial_repository.dart';
 import 'package:anitec_flutter/veterinary/domain/veterinary_repository.dart';
@@ -25,6 +26,8 @@ class MockSanitaryRepository extends Mock implements SanitaryRepository {}
 class MockActivitiesRepository extends Mock implements ActivitiesRepository {}
 
 class MockAuthRepository extends Mock implements AuthRepository {}
+
+class MockOutboxProcessor extends Mock implements OutboxProcessor {}
 
 class MockVeterinaryRepository extends Mock implements VeterinaryRepository {}
 

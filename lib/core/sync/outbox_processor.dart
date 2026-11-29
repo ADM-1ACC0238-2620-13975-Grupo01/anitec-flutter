@@ -243,7 +243,9 @@ class OutboxProcessor {
               ? await _fail(operation, OutboxFailures.server)
               : await _retryLater(operation),
         ConflictError() ||
-        OutOfDateError() => await _fail(operation, OutboxFailures.conflict),
+        OutOfDateError() ||
+        EmailTakenError() ||
+        UsernameTakenError() => await _fail(operation, OutboxFailures.conflict),
         ForbiddenError() => await _fail(operation, OutboxFailures.forbidden),
         NotFoundError() => await _fail(operation, OutboxFailures.notFound),
         ValidationError() => await _fail(operation, OutboxFailures.rejected),

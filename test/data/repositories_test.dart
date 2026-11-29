@@ -220,6 +220,96 @@ void main() {
     },
   );
 
+  group('sign-up', () {
+    test('sends the account without an email when none is given', () async {
+      adapter.responses['POST authentication/sign-up'] = (
+        201,
+        {'message': 'ok'},
+      );
+
+      await AuthRepositoryImpl(dio).signUp(
+        username: 'ana',
+        password: 'secret',
+        fullName: 'Ana Pérez',
+        role: UserRole.rancher,
+      );
+
+      expect(adapter.requests.single.body, {
+        'username': 'ana',
+        'password': 'secret',
+        'fullName': 'Ana Pérez',
+        'role': 'Rancher',
+      });
+    });
+
+    test(
+      'sends the role as the API names it and the email when given',
+      () async {
+        adapter.responses['POST authentication/sign-up'] = (
+          201,
+          {'message': 'ok'},
+        );
+
+        await AuthRepositoryImpl(dio).signUp(
+          username: 'vera',
+          password: 'secret',
+          fullName: 'Vera Vet',
+          role: UserRole.veterinarian,
+          email: 'vera@example.com',
+        );
+
+        final body = adapter.requests.single.body as Map;
+        expect(body['role'], 'Veterinarian');
+        expect(body['email'], 'vera@example.com');
+      },
+    );
+
+    for (final (message, expected) in [
+      ('Email already registered', isA<EmailTakenError>()),
+      ('El correo ya existe', isA<EmailTakenError>()),
+      ('Username already exists', isA<UsernameTakenError>()),
+    ]) {
+      test('a 409 saying "$message" tells which field is taken', () async {
+        adapter.responses['POST authentication/sign-up'] = (
+          409,
+          {'message': message},
+        );
+
+        await expectLater(
+          AuthRepositoryImpl(dio).signUp(
+            username: 'ana',
+            password: 'secret',
+            fullName: 'Ana',
+            role: UserRole.rancher,
+          ),
+          throwsA(
+            isA<AppException>().having((e) => e.error, 'error', expected),
+          ),
+        );
+      });
+    }
+
+    test('other failures keep their kind', () async {
+      adapter.responses['POST authentication/sign-up'] = (500, null);
+
+      await expectLater(
+        AuthRepositoryImpl(dio).signUp(
+          username: 'ana',
+          password: 'secret',
+          fullName: 'Ana',
+          role: UserRole.rancher,
+        ),
+        throwsA(
+          isA<AppException>().having(
+            (e) => e.error,
+            'error',
+            isA<ServerError>(),
+          ),
+        ),
+      );
+    });
+  });
+
   group('sign-in', () {
     test('returns the session of the API user', () async {
       adapter.responses['POST authentication/sign-in'] = (

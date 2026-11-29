@@ -321,4 +321,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityStatusCompleted => 'Completed';
+
+  @override
+  String get errorEmailTaken => 'This email is already registered.';
+
+  @override
+  String get errorUsernameTaken => 'This username is already taken.';
+
+  @override
+  String get authCreateAccount => 'Create an account';
+
+  @override
+  String get authSignUpTitle => 'Create your account';
+
+  @override
+  String get authSignUpSubtitle => 'Choose your role and fill in your details.';
+
+  @override
+  String get authSignUpAction => 'Create account';
+
+  @override
+  String get authRoleLabel => 'I am a';
+
+  @override
+  String get authFullName => 'Full name';
+
+  @override
+  String get authEmailOptional => 'Email (optional)';
+
+  @override
+  String get authConfirmPassword => 'Confirm password';
+
+  @override
+  String get authPasswordsDontMatch => 'The passwords do not match.';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get authAcceptTerms => 'I accept the Terms of Service';
+
+  @override
+  String get authTermsRequired => 'You must accept the Terms of Service.';
+
+  @override
+  String get authHaveAccount => 'I already have an account';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navAnimals => 'Animals';
+
+  @override
+  String get navPatients => 'Patients';
+
+  @override
+  String get navHealth => 'Health';
+
+  @override
+  String get navActivities => 'Activities';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get scannerTooltip => 'Scan an animal tag';
+
+  @override
+  String get comingSoon => 'This section is being built.';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get moreLanguage => 'Language';
+
+  @override
+  String get moreSignOutTitle => 'Sign out?';
+
+  @override
+  String moreSignOutUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count changes are not synced yet and will be lost if you sign out.',
+      one: '1 change is not synced yet and will be lost if you sign out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting to sync',
+      one: '1 change waiting to sync',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes could not be synced',
+      one: '1 change could not be synced',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncRetry => 'Retry';
+
+  @override
+  String get syncDiscard => 'Discard';
+
+  @override
+  String get recordPendingSync => 'Pending sync';
 }

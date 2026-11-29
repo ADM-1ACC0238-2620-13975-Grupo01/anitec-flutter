@@ -14,8 +14,6 @@ import 'package:mocktail/mocktail.dart';
 import '../support/db.dart';
 import '../support/fakes.dart';
 
-class MockOutboxProcessor extends Mock implements OutboxProcessor {}
-
 void main() {
   late AppDatabase db;
   late MockOutboxProcessor processor;

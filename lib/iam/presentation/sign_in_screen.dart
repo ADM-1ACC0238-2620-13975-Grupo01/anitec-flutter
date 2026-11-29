@@ -11,8 +11,8 @@ import '../../core/session/session_controller.dart';
 import '../../l10n/app_localizations.dart';
 import 'sign_in_controller.dart';
 
-/// Sign-in screen for ranchers, with the language menu. It tells the user when the previous
-/// session expired and when a veterinarian account tries to sign in.
+/// Sign-in screen with the language menu and a link to create an account. It tells the user when the
+/// previous session expired.
 class SignInScreen extends ConsumerStatefulWidget {
   const SignInScreen({super.key});
 
@@ -137,6 +137,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         ],
                       ),
                     ),
+                  ),
+                  TextButton(
+                    onPressed: () => context.go('/sign-up'),
+                    child: Text(l10n.authCreateAccount),
                   ),
                   TextButton(
                     onPressed: () => context.push('/terms'),

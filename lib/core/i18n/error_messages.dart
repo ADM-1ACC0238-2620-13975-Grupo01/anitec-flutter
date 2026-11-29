@@ -10,6 +10,8 @@ String appErrorMessage(AppLocalizations l10n, AppError error) =>
       NotFoundError() => l10n.errorNotFound,
       ConflictError() => l10n.errorConflict,
       OutOfDateError() => l10n.errorOutOfDate,
+      EmailTakenError() => l10n.errorEmailTaken,
+      UsernameTakenError() => l10n.errorUsernameTaken,
       // Sign-in turns a 400 into its own wrong-credentials message; elsewhere it gets the generic text.
       ValidationError() => l10n.errorUnknown,
       ServerError() => l10n.errorServer,

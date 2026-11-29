@@ -686,6 +686,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed'**
   String get activityStatusCompleted;
+
+  /// No description provided for @errorEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered.'**
+  String get errorEmailTaken;
+
+  /// No description provided for @errorUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is already taken.'**
+  String get errorUsernameTaken;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authSignUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your role and fill in your details.'**
+  String get authSignUpSubtitle;
+
+  /// No description provided for @authSignUpAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authSignUpAction;
+
+  /// No description provided for @authRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I am a'**
+  String get authRoleLabel;
+
+  /// No description provided for @authFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get authFullName;
+
+  /// No description provided for @authEmailOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get authEmailOptional;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authPasswordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get authPasswordsDontMatch;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authAcceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the Terms of Service'**
+  String get authAcceptTerms;
+
+  /// No description provided for @authTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'You must accept the Terms of Service.'**
+  String get authTermsRequired;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get authHaveAccount;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get navAnimals;
+
+  /// No description provided for @navPatients.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients'**
+  String get navPatients;
+
+  /// No description provided for @navHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get navHealth;
+
+  /// No description provided for @navActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get navActivities;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
+
+  /// No description provided for @scannerTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan an animal tag'**
+  String get scannerTooltip;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This section is being built.'**
+  String get comingSoon;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @moreLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get moreLanguage;
+
+  /// No description provided for @moreSignOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get moreSignOutTitle;
+
+  /// No description provided for @moreSignOutUnsynced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is not synced yet and will be lost if you sign out.} other{{count} changes are not synced yet and will be lost if you sign out.}}'**
+  String moreSignOutUnsynced(int count);
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change waiting to sync} other{{count} changes waiting to sync}}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change could not be synced} other{{count} changes could not be synced}}'**
+  String syncFailed(int count);
+
+  /// No description provided for @syncRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get syncRetry;
+
+  /// No description provided for @syncDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get syncDiscard;
+
+  /// No description provided for @recordPendingSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending sync'**
+  String get recordPendingSync;
 }
 
 class _AppLocalizationsDelegate

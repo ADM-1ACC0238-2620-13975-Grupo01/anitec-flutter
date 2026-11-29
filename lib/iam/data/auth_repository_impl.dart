@@ -10,6 +10,42 @@ class AuthRepositoryImpl implements AuthRepository {
 
   final Dio _dio;
 
+  @override
+  Future<void> signUp({
+    required String username,
+    required String password,
+    required String fullName,
+    required UserRole role,
+    String? email,
+  }) => guardApi(() async {
+    try {
+      await _dio.post<Object?>(
+        'authentication/sign-up',
+        data: {
+          'username': username,
+          'password': password,
+          'fullName': fullName,
+          'role': role.apiValue,
+          'email': ?email,
+        },
+      );
+    } on DioException catch (e) {
+      // The server tells which field is taken only in its message, so this is the one place that reads it.
+      if (e.response?.statusCode == 409) {
+        final data = e.response?.data;
+        final text = (data is Map ? data['message'] : data)
+            .toString()
+            .toLowerCase();
+        throw AppException(
+          text.contains('mail') || text.contains('correo')
+              ? const EmailTakenError()
+              : const UsernameTakenError(),
+        );
+      }
+      rethrow;
+    }
+  });
+
   /// Signs in and builds the [UserSession]. Fails with [UnknownError] for a role the app does not know,
   /// and falls back to the username when the account has no full name.
   @override

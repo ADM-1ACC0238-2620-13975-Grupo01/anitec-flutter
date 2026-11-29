@@ -2,13 +2,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../activities/presentation/activity_card.dart';
 import '../../core/designsystem/components.dart';
 import '../../core/designsystem/status_colors.dart';
 import '../../core/i18n/error_messages.dart';
-import '../../core/i18n/language_menu.dart';
 import '../../core/network/app_error.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/session/user_session.dart';
@@ -17,16 +15,13 @@ import '../../sanitary/presentation/health_record_card.dart';
 import 'home_controller.dart';
 import 'home_summary.dart';
 
-enum _MenuAction { terms, signOut }
-
 /// Rancher dashboard: farm filter, counters, upcoming activities and recent health records.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
-  /// Builds the main screen UI containing the app bar with user actions, language selection,
-  /// and a refreshable dashboard body or placeholder depending on data availability.
+  /// Builds the refreshable dashboard, or the first-load placeholder while there is nothing to show.
+  /// The app bar belongs to the shell.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
     final session = switch (ref.watch(sessionControllerProvider)) {
       SignedIn(:final session) => session,
       _ => null,
@@ -36,33 +31,6 @@ class HomeScreen extends ConsumerWidget {
     final summary = state.summary;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.appName),
-        actions: [
-          const LanguageMenu(),
-          PopupMenuButton<_MenuAction>(
-            tooltip: l10n.menuMore,
-            onSelected: (action) {
-              switch (action) {
-                case _MenuAction.terms:
-                  context.push('/terms');
-                case _MenuAction.signOut:
-                  ref.read(sessionControllerProvider.notifier).signOut();
-              }
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: _MenuAction.terms,
-                child: Text(l10n.menuTerms),
-              ),
-              PopupMenuItem(
-                value: _MenuAction.signOut,
-                child: Text(l10n.menuSignOut),
-              ),
-            ],
-          ),
-        ],
-      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refresh,

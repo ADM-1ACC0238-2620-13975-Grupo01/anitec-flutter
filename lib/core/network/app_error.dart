@@ -32,6 +32,16 @@ final class ConflictError extends AppError {
   const ConflictError();
 }
 
+/// HTTP 409 on sign-up, because the email belongs to another account.
+final class EmailTakenError extends AppError {
+  const EmailTakenError();
+}
+
+/// HTTP 409 on sign-up, because the username belongs to another account.
+final class UsernameTakenError extends AppError {
+  const UsernameTakenError();
+}
+
 /// HTTP 412: the record changed on the server after the user opened it (US-032). Nothing was saved.
 final class OutOfDateError extends AppError {
   const OutOfDateError({
