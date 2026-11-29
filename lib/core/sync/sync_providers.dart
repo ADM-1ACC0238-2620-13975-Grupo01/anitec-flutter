@@ -13,6 +13,7 @@ import '../database/app_database.dart';
 import '../network/network_providers.dart';
 import '../outbox/outbox.dart';
 import '../session/session_providers.dart';
+import 'background_sync_providers.dart';
 import 'data_refresher.dart';
 import 'outbox_processor.dart';
 import 'sync_controller.dart';
@@ -47,6 +48,10 @@ final outboxProcessorProvider = Provider<OutboxProcessor>(
 final outboxQueueProvider = Provider<OutboxQueue>(
   (ref) => OutboxQueue(
     ref.watch(appDatabaseProvider),
-    onEnqueue: () => ref.read(syncControllerProvider.notifier).syncNow(),
+    onEnqueue: () {
+      ref.read(syncControllerProvider.notifier).syncNow();
+      // If the app is closed before the connection returns, the platform sends the change then.
+      ref.read(backgroundSyncSchedulerProvider).syncSoon();
+    },
   ),
 );
