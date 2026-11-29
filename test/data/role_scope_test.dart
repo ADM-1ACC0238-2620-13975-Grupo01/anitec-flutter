@@ -1,5 +1,6 @@
 import 'package:anitec_flutter/activities/data/activities_repository_impl.dart';
 import 'package:anitec_flutter/core/database/app_database.dart';
+import 'package:anitec_flutter/core/outbox/outbox.dart';
 import 'package:anitec_flutter/devices/data/devices_repository_impl.dart';
 import 'package:anitec_flutter/financial/data/financial_repository_impl.dart';
 import 'package:anitec_flutter/livestock/data/livestock_repository_impl.dart';
@@ -187,6 +188,7 @@ void main() {
       dio,
       db,
       () => veterinarianSession,
+      OutboxQueue(db),
     );
 
     await financial.refresh();
@@ -200,6 +202,7 @@ void main() {
       fakeDio(adapter),
       db,
       () => rancherSession,
+      OutboxQueue(db),
     );
 
     await financial.refresh();
