@@ -22,6 +22,8 @@ dependencies:
   drift_flutter: ^0.3.1
   uuid: ^4.6.0
   connectivity_plus: ^7.3.2
+  image_picker: ^1.2.1
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:
