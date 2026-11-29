@@ -2354,6 +2354,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today · {type} · {priority} priority'**
   String remindersText(String type, String priority);
+
+  /// No description provided for @consentMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Veterinarians'**
+  String get consentMoreTitle;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Veterinarian access'**
+  String get consentTitle;
+
+  /// No description provided for @consentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide which veterinarians can see and record data about your animals.'**
+  String get consentSubtitle;
+
+  /// No description provided for @consentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No veterinarian has asked for access yet.'**
+  String get consentEmpty;
+
+  /// No description provided for @consentSectionPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get consentSectionPending;
+
+  /// No description provided for @consentSectionActive.
+  ///
+  /// In en, this message translates to:
+  /// **'With access'**
+  String get consentSectionActive;
+
+  /// No description provided for @consentSectionClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get consentSectionClosed;
+
+  /// No description provided for @consentRequestedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested on {date}'**
+  String consentRequestedOn(String date);
+
+  /// No description provided for @consentAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get consentAccept;
+
+  /// No description provided for @consentReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get consentReject;
+
+  /// No description provided for @consentRevoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke access'**
+  String get consentRevoke;
+
+  /// No description provided for @consentRevokeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke the access of {name}? They will stop seeing and recording data about your animals. What they recorded before stays.'**
+  String consentRevokeConfirm(String name);
+
+  /// No description provided for @consentAcceptedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Request accepted'**
+  String get consentAcceptedMessage;
+
+  /// No description provided for @consentRejectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected'**
+  String get consentRejectedMessage;
+
+  /// No description provided for @consentRevokedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Access revoked'**
+  String get consentRevokedMessage;
+
+  /// No description provided for @consentStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get consentStatusPending;
+
+  /// No description provided for @consentStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Has access'**
+  String get consentStatusAccepted;
+
+  /// No description provided for @consentStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get consentStatusRejected;
+
+  /// No description provided for @consentStatusRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get consentStatusRevoked;
+
+  /// No description provided for @consentStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get consentStatusClosed;
+
+  /// No description provided for @veterinaryHomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An overview of your clients and their animals.'**
+  String get veterinaryHomeSubtitle;
+
+  /// No description provided for @veterinaryRequestAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Request access'**
+  String get veterinaryRequestAccess;
+
+  /// No description provided for @veterinaryReviewRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Review records'**
+  String get veterinaryReviewRecords;
+
+  /// No description provided for @veterinarySelectClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get veterinarySelectClient;
+
+  /// No description provided for @veterinaryAllClients.
+  ///
+  /// In en, this message translates to:
+  /// **'All clients'**
+  String get veterinaryAllClients;
+
+  /// No description provided for @veterinaryMetricClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get veterinaryMetricClients;
+
+  /// No description provided for @veterinaryMetricAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Need attention'**
+  String get veterinaryMetricAttention;
+
+  /// No description provided for @veterinaryMetricRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical records'**
+  String get veterinaryMetricRecords;
+
+  /// No description provided for @veterinaryMetricFollowUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending follow-ups'**
+  String get veterinaryMetricFollowUps;
+
+  /// No description provided for @veterinaryMetricUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming activities'**
+  String get veterinaryMetricUpcoming;
+
+  /// No description provided for @veterinaryOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your clients'**
+  String get veterinaryOverviewTitle;
+
+  /// No description provided for @veterinaryViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get veterinaryViewAll;
+
+  /// No description provided for @veterinaryClientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get veterinaryClientsTitle;
+
+  /// No description provided for @veterinaryClientsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranchers whose animals you look after.'**
+  String get veterinaryClientsSubtitle;
+
+  /// No description provided for @veterinaryClientsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no clients yet. Ask a rancher for access to start.'**
+  String get veterinaryClientsEmpty;
+
+  /// No description provided for @veterinaryAddClientSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a rancher for access to see their farms and animals. They decide whether to accept.'**
+  String get veterinaryAddClientSubtitle;
+
+  /// No description provided for @veterinarySearchRanchers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or username'**
+  String get veterinarySearchRanchers;
+
+  /// No description provided for @veterinaryNoRanchers.
+  ///
+  /// In en, this message translates to:
+  /// **'No ranchers available to ask.'**
+  String get veterinaryNoRanchers;
+
+  /// No description provided for @veterinaryRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. You will see their data once they accept.'**
+  String get veterinaryRequestSent;
+
+  /// No description provided for @veterinaryWaitingAcceptance.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the rancher to accept.'**
+  String get veterinaryWaitingAcceptance;
+
+  /// No description provided for @veterinaryRequestClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The rancher did not grant access.'**
+  String get veterinaryRequestClosed;
+
+  /// No description provided for @veterinaryWithdrawRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw request'**
+  String get veterinaryWithdrawRequest;
+
+  /// No description provided for @veterinaryConfirmWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your request to {name}?'**
+  String veterinaryConfirmWithdraw(String name);
+
+  /// No description provided for @veterinaryRemoveClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove client'**
+  String get veterinaryRemoveClient;
+
+  /// No description provided for @veterinaryConfirmRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from your clients? You will stop seeing their farms, animals and records.'**
+  String veterinaryConfirmRemove(String name);
+
+  /// No description provided for @veterinaryNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts'**
+  String get veterinaryNoAlerts;
+
+  /// No description provided for @veterinaryNoFarms.
+  ///
+  /// In en, this message translates to:
+  /// **'No farms'**
+  String get veterinaryNoFarms;
+
+  /// No description provided for @veterinaryViewPatients.
+  ///
+  /// In en, this message translates to:
+  /// **'View patients'**
+  String get veterinaryViewPatients;
+
+  /// No description provided for @veterinaryFarmsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 farm} other{{count} farms}}'**
+  String veterinaryFarmsCount(int count);
+
+  /// No description provided for @veterinaryAnimalsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 animal} other{{count} animals}}'**
+  String veterinaryAnimalsCount(int count);
+
+  /// No description provided for @veterinaryAlertsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 alert} other{{count} alerts}}'**
+  String veterinaryAlertsCount(int count);
+
+  /// No description provided for @veterinarySpeciesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 species} other{{count} species}}'**
+  String veterinarySpeciesCount(int count);
+
+  /// No description provided for @veterinaryRecordsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record} other{{count} records}}'**
+  String veterinaryRecordsCount(int count);
+
+  /// No description provided for @veterinaryFollowUpsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 follow-up} other{{count} follow-ups}}'**
+  String veterinaryFollowUpsCount(int count);
+
+  /// No description provided for @veterinaryRanchersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 rancher found} other{{count} ranchers found}}'**
+  String veterinaryRanchersFound(int count);
+
+  /// No description provided for @veterinaryPatientsPickClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a client to see their patients.'**
+  String get veterinaryPatientsPickClient;
+
+  /// No description provided for @veterinaryPatientsContext.
+  ///
+  /// In en, this message translates to:
+  /// **'{farms} · {animals} shown'**
+  String veterinaryPatientsContext(String farms, String animals);
+
+  /// No description provided for @veterinaryPatientsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No patients match.'**
+  String get veterinaryPatientsEmpty;
+
+  /// No description provided for @veterinarySearchPatients.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, tag or breed'**
+  String get veterinarySearchPatients;
+
+  /// No description provided for @veterinaryViewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View history'**
+  String get veterinaryViewHistory;
+
+  /// No description provided for @veterinaryHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical history'**
+  String get veterinaryHistoryTitle;
+
+  /// No description provided for @veterinaryHistoryRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health records'**
+  String get veterinaryHistoryRecordsTitle;
+
+  /// No description provided for @veterinaryHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This animal has no health records yet.'**
+  String get veterinaryHistoryEmpty;
+
+  /// No description provided for @veterinaryHistoryActivitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Client activities'**
+  String get veterinaryHistoryActivitiesTitle;
+
+  /// No description provided for @veterinaryHistoryActivitiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities scheduled for this client.'**
+  String get veterinaryHistoryActivitiesEmpty;
+
+  /// No description provided for @veterinaryHistoryNewRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get veterinaryHistoryNewRecord;
+
+  /// No description provided for @veterinaryHistoryNewActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity'**
+  String get veterinaryHistoryNewActivity;
+
+  /// No description provided for @veterinaryHistoryNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This animal is not available.'**
+  String get veterinaryHistoryNotFound;
+
+  /// No description provided for @veterinaryWeightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight} kg'**
+  String veterinaryWeightKg(String weight);
+
+  /// No description provided for @veterinaryAnimalStatusHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get veterinaryAnimalStatusHealthy;
+
+  /// No description provided for @veterinaryAnimalStatusObservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Under observation'**
+  String get veterinaryAnimalStatusObservation;
+
+  /// No description provided for @veterinaryAnimalStatusInTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'In treatment'**
+  String get veterinaryAnimalStatusInTreatment;
+
+  /// No description provided for @veterinaryAnimalStatusSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get veterinaryAnimalStatusSold;
+
+  /// No description provided for @veterinaryAnimalStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get veterinaryAnimalStatusArchived;
 }
 
 class _AppLocalizationsDelegate

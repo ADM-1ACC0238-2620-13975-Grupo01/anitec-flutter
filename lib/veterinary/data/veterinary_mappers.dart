@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../../core/database/app_database.dart';
 import '../../core/network/json_reader.dart';
+import '../domain/available_rancher.dart';
 import '../domain/vet_client.dart';
 
 /// Reads a client of `veterinarian/{id}/clients`.
@@ -14,6 +15,16 @@ VetClient vetClientFromJson(Map<String, dynamic> json) => VetClient(
   herds: json.intOrNull('herds') ?? 0,
   animals: json.intOrNull('animals') ?? 0,
 );
+
+/// Reads a rancher of `veterinarian/{id}/available-ranchers`.
+AvailableRancher availableRancherFromJson(Map<String, dynamic> json) =>
+    AvailableRancher(
+      id: json.intOf('id'),
+      username: json.stringOf('username'),
+      fullName: json.stringOf('fullName'),
+      herds: json.intOrNull('herds') ?? 0,
+      animals: json.intOrNull('animals') ?? 0,
+    );
 
 extension ClientRowMapper on ClientRow {
   VetClient toDomain() => VetClient(
