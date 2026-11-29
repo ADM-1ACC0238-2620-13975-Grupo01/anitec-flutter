@@ -57,9 +57,58 @@ class Activity {
     return day != null && day.isBefore(_dayOf(today));
   }
 
+  /// The values of this activity as a draft, to change its [status] or [date] against the version the
+  /// user is looking at: an edit made elsewhere meanwhile is reported as a conflict, not overwritten.
+  ActivityDraft toDraft({String? status, String? date}) => ActivityDraft(
+    ownerId: ownerId,
+    veterinarianId: veterinarianId,
+    title: title,
+    type: type,
+    date: date ?? this.date,
+    priority: priority,
+    status: status ?? this.status,
+    baseVersion: version,
+  );
+
   /// Strips the time component from a [DateTime], returning a new instance set to midnight (00:00:00) of that day.
   static DateTime _dayOf(DateTime value) =>
       DateTime(value.year, value.month, value.day);
+}
+
+/// Values of an activity before it is saved (create or edit).
+class ActivityDraft {
+  const ActivityDraft({
+    required this.ownerId,
+    required this.veterinarianId,
+    required this.title,
+    required this.type,
+    required this.date,
+    required this.priority,
+    required this.status,
+    this.baseVersion,
+  });
+
+  final int? ownerId;
+  final int? veterinarianId;
+  final String title;
+  final String type;
+  final String date;
+  final String priority;
+  final String status;
+
+  /// Version of the record the edit started from; null for a new record.
+  final int? baseVersion;
+
+  /// The JSON body of `farm-events`. Every field is always sent; the server rejects a missing one.
+  Map<String, dynamic> toJson() => {
+    'ownerId': ownerId,
+    'veterinarianId': veterinarianId,
+    'title': title,
+    'type': type,
+    'date': date,
+    'priority': priority,
+    'status': status,
+  };
 }
 
 /// Activity types offered by the web; the API stores them as free text.
