@@ -1,4 +1,4 @@
-// Feature context: IoT device domain data.
+// IoT model enforces exclusive farm-or-animal placement and keeps the most recent telemetry reading.
 
 /// An IoT device attached to a farm or an animal, with its latest reading.
 class Device {
