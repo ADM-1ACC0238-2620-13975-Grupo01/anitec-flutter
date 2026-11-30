@@ -1,4 +1,4 @@
-// Feature context: queue of changes made offline (TS-007).
+// Durable offline queue: sequence order preserves dependencies and stored keys make retries idempotent.
 
 import 'dart:convert';
 import 'dart:math' as math;
