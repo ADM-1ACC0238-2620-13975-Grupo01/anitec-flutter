@@ -1,4 +1,4 @@
-// Maintenance context: shared API client responsibilities.
+// Repositories share this client so token injection and expired-session handling stay consistent.
 
 import 'package:dio/dio.dart';
 
