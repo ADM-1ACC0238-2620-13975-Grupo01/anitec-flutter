@@ -1,4 +1,4 @@
-// Feature context: edit conflicts (US-032). The server refuses an edit made over an outdated version.
+// Conflict adapter: preserves both the local draft and the server copy after an If-Match rejection (US-032).
 
 import 'app_error.dart';
 
