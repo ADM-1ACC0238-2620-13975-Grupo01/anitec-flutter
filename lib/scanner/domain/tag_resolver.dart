@@ -1,4 +1,4 @@
-// Feature context: finds the animal of a scanned or typed tag among the animals in the local cache.
+// Normalizes raw codes, deep links, and tag query parameters before searching the local animal cache.
 
 import '../../core/session/user_session.dart';
 import '../../livestock/domain/livestock.dart';
