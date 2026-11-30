@@ -1,4 +1,4 @@
-// Feature context: sending the changes made offline (TS-007, US-031).
+// Sequential outbox dispatcher: preserves creation dependencies and classifies failures for retry or review.
 
 import 'dart:convert';
 
