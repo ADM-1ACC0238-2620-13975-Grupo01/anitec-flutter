@@ -1,4 +1,4 @@
-// Feature context: scheduled activity domain data.
+// Activity model keeps API status text while deriving open, upcoming, and overdue states consistently.
 
 import '../../core/session/user_session.dart';
 import '../../core/util/iso_date.dart';
