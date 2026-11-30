@@ -1,4 +1,4 @@
-// Feature context: names of the animals of a batch (US-010).
+// Client-side preview of the backend batch naming convention (US-010).
 
 /// How the animals of a batch are named: the base name the rancher typed, a dash and a three-digit number.
 abstract final class BatchNaming {
