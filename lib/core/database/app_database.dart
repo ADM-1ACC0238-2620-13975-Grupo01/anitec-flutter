@@ -1,4 +1,4 @@
-// Feature context: local database (TS-006), the source of truth of the screens.
+// Disposable local source of truth: screens observe SQLite while refresh and sync reconcile server state.
 
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
