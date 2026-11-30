@@ -1,4 +1,4 @@
-// Feature context: which reminders must exist for the cached activities (TS-009, US-026, US-027, US-028).
+// Pure reminder plan: only future, open activities produce one device-local notification each.
 
 import '../../activities/domain/activity.dart';
 import '../../core/util/iso_date.dart';
