@@ -120,4 +120,4 @@ Tap targets of at least 48 dp, labels on every tappable element, text contrast o
 to 200 % without overflow, checked by `test/app/accessibility_test.dart`. Small green text uses
 `AniTecColors.greenText`, because the primary green does not reach 4.5:1 on the cream background.
 
-<!-- Revision de contenido: README; ronda 5. -->
+<!-- Revision de contenido: README; ronda 6. -->
