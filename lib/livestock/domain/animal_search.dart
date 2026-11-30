@@ -1,4 +1,4 @@
-// Feature context: search and filters of the animal list (US-008).
+// Pure animal-list projection and filtering rules shared by the screen and its tests (US-008).
 
 import 'animal_status.dart';
 import 'livestock.dart';
