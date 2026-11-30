@@ -113,7 +113,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get termsIntro =>
-      'Al crear una cuenta de AniTec aceptas los siguientes términos. Este texto es un borrador de trabajo preparado por el equipo y debe revisarse antes de su publicación.';
+      'Al crear una cuenta de AniTec aceptas los siguientes términos.';
 
   @override
   String get termsSectionUseTitle => '1. Finalidad';

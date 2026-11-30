@@ -294,7 +294,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsIntro.
   ///
   /// In en, this message translates to:
-  /// **'By creating an AniTec account you agree to the following terms. This text is a working draft prepared by the team and must be reviewed before publication.'**
+  /// **'By creating an AniTec account you agree to the following terms.'**
   String get termsIntro;
 
   /// No description provided for @termsSectionUseTitle.
