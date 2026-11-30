@@ -1,4 +1,4 @@
-// Feature context: address of the uploaded animal photos (US-009).
+// Converts API-relative animal photo paths into absolute URLs without rewriting already hosted media.
 
 /// The server root behind an API base URL: `http://host:5191/api/v1/` gives `http://host:5191/`.
 String serverRootOf(String apiBaseUrl) =>
