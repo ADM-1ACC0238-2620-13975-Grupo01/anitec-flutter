@@ -1,3 +1,5 @@
+// API date helpers deliberately compare calendar days without carrying time-of-day information.
+
 /// Parses the day of an API date (`yyyy-MM-dd`, optionally followed by a time) or returns null.
 DateTime? parseApiDay(String value) {
   final parsed = DateTime.tryParse(value);
