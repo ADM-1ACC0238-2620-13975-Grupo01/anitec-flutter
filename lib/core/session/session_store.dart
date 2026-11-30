@@ -21,6 +21,7 @@ class SecureSessionStore implements SessionStore {
   SecureSessionStore([FlutterSecureStorage? storage])
     : _storage = storage ?? const FlutterSecureStorage();
 
+  // One atomic JSON entry prevents observing a token and user profile from different sessions.
   static const _key = 'session';
 
   final FlutterSecureStorage _storage;
