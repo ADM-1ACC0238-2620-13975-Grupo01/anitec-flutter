@@ -1,4 +1,4 @@
-// Feature context: consent of a rancher over the veterinarians who ask for access to their data.
+// Consent state machine: only accepted veterinarian links grant access; unknown states remain closed by default.
 
 /// State of a veterinarian's request, as the API names it. Only [accepted] gives access.
 /// A request starts as [pending]; the rancher accepts or rejects it, and can later revoke an accepted one.
