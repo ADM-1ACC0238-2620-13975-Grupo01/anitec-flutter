@@ -56,6 +56,7 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> _restore() async {
     final session = await ref.read(sessionStoreProvider).read();
+    // Ignore a late restore when an explicit sign-in or sign-out already replaced the loading state.
     if (state is! SessionLoading) return;
     state = session == null ? const SignedOut() : SignedIn(session);
   }
