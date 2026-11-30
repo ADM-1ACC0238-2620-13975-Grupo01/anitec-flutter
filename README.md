@@ -1,6 +1,6 @@
 # AniTec Flutter
 
-AniTec (course 1ACC0238, UPC) built with Flutter. Version **1.1.0** has the same scope as the native Android app
+AniTec (course 1ACC0238, UPC) built with Flutter. Version **1.1.1** has the same scope as the native Android app
 (`anitec-android` 0.3.0) for both roles, `Rancher` and `Veterinarian`: farms, corrals and animals (with photo and
 batch registration), health records, activities with reminders, finances, analytics, IoT devices, veterinarian
 clients and consent, subscriptions paid with Stripe, and a QR scanner for animal tags. It works offline: what the
@@ -50,7 +50,7 @@ Copy `android/key.properties.example` to `android/key.properties` (git ignores i
 flutter build apk --release      # build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Raise the number after `+` in `version:` of `pubspec.yaml` before every new upload (1.1.0 is `1.1.0+2`; the update installs over 1.0.0 and keeps the session). The APK is distributed through Firebase App Distribution with the app `com.anitec.platform.flutter`; the steps (project, upload, testers, invite link) are in the README of `anitec-android`, section *Release build and distribution*.
+Raise the number after `+` in `version:` of `pubspec.yaml` before every new upload (1.1.1 is `1.1.1+3`; the update installs over 1.0.0 and keeps the session). The APK is distributed through Firebase App Distribution with the app `com.anitec.platform.flutter`; the steps (project, upload, testers, invite link) are in the README of `anitec-android`, section *Release build and distribution*.
 
 Public invite links of the group `Equipo AniTec` (shared with the native app; Firebase lists the same links from both apps):
 
