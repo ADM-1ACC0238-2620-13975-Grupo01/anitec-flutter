@@ -1,5 +1,7 @@
 # Testing
 
+<!-- Documentation review: testing guide; pass 1. -->
+
 `flutter analyze` and `flutter test` must pass before every commit. Version 1.1.0 has about 690 automated
 tests (Sprint 3, TS-014) plus a manual pass on the emulator for what a test cannot reach.
 
