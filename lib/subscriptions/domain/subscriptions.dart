@@ -1,4 +1,4 @@
-// Feature context: subscriptions and Stripe checkout, plain domain rules.
+// Subscription and payment models translate provider status text into stable screen-facing domain states.
 
 import '../../core/session/user_session.dart';
 
