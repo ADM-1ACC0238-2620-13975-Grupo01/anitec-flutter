@@ -68,4 +68,4 @@ Not covered: the notification being shown when 08:00 comes, and decoding a real 
 The first request can take about a minute. Stripe runs in test mode there: the test card is `4242 4242 4242 4242`
 with any future date and CVC.
 
-<!-- Revision de contenido: testing; ronda 1. -->
+<!-- Revision de contenido: testing; ronda 2. -->
