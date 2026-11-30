@@ -1,4 +1,4 @@
-// Feature context: application routes and navigation guards.
+// Navigation is derived from session state so authentication transitions share one redirect policy.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
