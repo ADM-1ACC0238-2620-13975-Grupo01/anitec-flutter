@@ -1,4 +1,4 @@
-// Feature context: placement and batch rules the backend does not enforce yet (US-009, US-010).
+// Client-side placement and batch safeguards applied before submitting livestock commands (US-009, US-010).
 
 import 'livestock.dart';
 
