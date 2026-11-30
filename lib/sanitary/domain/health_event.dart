@@ -1,4 +1,4 @@
-// Feature context: animal health event domain data.
+// Health-event model retains clinical free text and the server version used for conflict-safe edits.
 
 import '../../core/util/iso_date.dart';
 
