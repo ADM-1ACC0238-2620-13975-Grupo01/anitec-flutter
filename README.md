@@ -1,6 +1,6 @@
 # AniTec Flutter
 
-<!-- Documentation review: Flutter app overview; pass 3. -->
+<!-- Documentation review: Flutter app overview; pass 4. -->
 
 AniTec (course 1ACC0238, UPC) built with Flutter. Version **1.1.1** has the same scope as the native Android app
 (`anitec-android` 0.3.0) for both roles, `Rancher` and `Veterinarian`: farms, corrals and animals (with photo and
