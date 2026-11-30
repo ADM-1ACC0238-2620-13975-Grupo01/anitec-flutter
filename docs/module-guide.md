@@ -1,6 +1,6 @@
 # Module guide
 
-<!-- Documentation review: feature module guide; pass 2. -->
+<!-- Documentation review: feature module guide; pass 3. -->
 
 How a feature module plugs into the Flutter app. Read it before building or changing a module; every
 rule here exists so that modules can be built in parallel without touching each other's files.
