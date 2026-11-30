@@ -111,3 +111,5 @@ from two branches.
 
 Conventional Commits in English, one logical change each (`feat(livestock): ...`, `test(sanitary): ...`),
 referencing the story (`US-011`, `TS-009`). No co-author lines. Do not push.
+
+<!-- Revision de contenido: module-guide; ronda 1. -->
