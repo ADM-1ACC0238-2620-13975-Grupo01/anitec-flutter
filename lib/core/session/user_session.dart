@@ -1,3 +1,5 @@
+// Serializable session identity shared by secure storage, routing, and authenticated repositories.
+
 /// Roles exactly as the API names them.
 enum UserRole {
   rancher('Rancher'),
