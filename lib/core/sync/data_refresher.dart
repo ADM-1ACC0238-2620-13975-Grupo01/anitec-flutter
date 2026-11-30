@@ -1,4 +1,4 @@
-// Feature context: refresh of every cached module in dependency order.
+// Cache refresh coordinator: consent and livestock data must arrive before their dependent modules.
 
 import '../../activities/domain/activities_repository.dart';
 import '../../devices/domain/devices_repository.dart';
