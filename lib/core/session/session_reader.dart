@@ -1,4 +1,4 @@
-// Feature context: read access to the signed-in user for the data layer.
+// Riverpod-free session lookup injected into repositories to avoid retaining stale authentication state.
 
 import 'user_session.dart';
 
