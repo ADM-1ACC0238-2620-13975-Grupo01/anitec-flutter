@@ -1,4 +1,4 @@
-// Feature context: create a record online, or park it in the outbox when there is no connection.
+// Online-first creation boundary that reuses one idempotency key when a network failure falls back to the outbox.
 
 import 'package:dio/dio.dart';
 
