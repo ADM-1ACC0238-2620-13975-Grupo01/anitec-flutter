@@ -1,4 +1,4 @@
-// Feature context: session access for the data layer.
+// Provider bridge that exposes the current controller state through the data-layer SessionReader port.
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
