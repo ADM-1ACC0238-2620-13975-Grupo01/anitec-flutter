@@ -1,4 +1,4 @@
-// Feature context: what a veterinarian sees of their clients, computed from the local cache.
+// Read-only veterinary projections derived from accepted clients and the locally authorized cache.
 
 import '../../activities/domain/activity.dart';
 import '../../livestock/domain/livestock.dart';
