@@ -1,3 +1,5 @@
+// Central HTTP dependency: every repository receives the same authentication and 401-handling policy.
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
