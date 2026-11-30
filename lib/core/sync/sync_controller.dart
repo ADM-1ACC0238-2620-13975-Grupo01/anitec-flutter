@@ -1,4 +1,4 @@
-// Feature context: state and triggers of the offline synchronization (US-031).
+// Synchronization coordinator for queue changes, restored connectivity, startup work, and manual retries (US-031).
 
 import 'dart:async';
 
