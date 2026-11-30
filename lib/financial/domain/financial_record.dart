@@ -1,4 +1,4 @@
-// Feature context: income and expense domain data.
+// Financial model normalizes API types for calculations while preserving the original persisted text.
 
 /// An income or an expense of a rancher. Dates are ISO (`yyyy-MM-dd`).
 class FinancialRecord {
