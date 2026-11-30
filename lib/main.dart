@@ -1,4 +1,4 @@
-// Feature context: application startup and dependency initialization.
+// Preferences are resolved before runApp so locale-dependent providers never observe an uninitialized store.
 
 import 'dart:io' show Platform;
 
