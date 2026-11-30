@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 /// Failures the UI can react to.
 ///
 /// Decided from the HTTP status (or the transport failure), never by parsing server text.
+/// Keeping variants typed lets screens localize errors without depending on backend wording.
 sealed class AppError {
   const AppError();
 }
