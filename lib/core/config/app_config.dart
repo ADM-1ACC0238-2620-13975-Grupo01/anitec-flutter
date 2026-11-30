@@ -11,6 +11,7 @@ abstract final class AppConfig {
   static const String releaseBaseUrl =
       'https://anitec-backend-android.onrender.com/api/v1/';
 
+  // Compile-time override; callers can rely on a stable URL for the whole process lifetime.
   static const String _override = String.fromEnvironment('API_BASE_URL');
 
   /// URL every request uses: the `API_BASE_URL` define when given, otherwise the one for the build mode.
