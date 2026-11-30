@@ -1,4 +1,4 @@
-// Feature context: request headers of the sync contract (Idempotency-Key and If-Match).
+// Sync contract headers: stable idempotency keys prevent duplicate creates and If-Match protects edits.
 
 import 'package:dio/dio.dart';
 import 'package:uuid/uuid.dart';
